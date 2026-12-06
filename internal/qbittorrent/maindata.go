@@ -86,7 +86,11 @@ func (sm *SyncManager) ReadCachedConnectionStatus(ctx context.Context, instanceI
 		return ""
 	}
 
-	state := resolveServerState(syncManager, mainDataServerState(mainData))
+	var stateProv serverStateProvider
+	if syncManager != nil {
+		stateProv = syncManager
+	}
+	state := resolveServerState(stateProv, mainDataServerState(mainData))
 	if state == nil {
 		return ""
 	}

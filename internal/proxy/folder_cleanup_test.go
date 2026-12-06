@@ -68,7 +68,7 @@ func newProxyRigWorker(t *testing.T, start bool) *proxyRig {
 	r.db = db
 	instanceStore, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(t, err)
-	instance, err := instanceStore.Create(t.Context(), "test", r.stub.URL, "", "", nil, nil, false, new(true))
+	instance, err := instanceStore.Create(t.Context(), "test", r.stub.URL, "", "", nil, nil, false, new(true), "qbittorrent")
 	require.NoError(t, err)
 	r.instanceID = instance.ID
 

@@ -23,6 +23,7 @@ import (
 
 	mediainfo "github.com/autobrr/go-mediainfo"
 	qbt "github.com/autobrr/go-qbittorrent"
+	"github.com/autobrr/qui/internal/clients"
 	"github.com/go-chi/chi/v5"
 	"github.com/rs/zerolog/log"
 
@@ -61,7 +62,7 @@ type torrentDeleter interface {
 }
 
 type TorrentsHandler struct {
-	syncManager   *qbittorrent.SyncManager
+	syncManager   clients.TorrentSync
 	instanceStore *models.InstanceStore
 
 	torrentAdder      torrentAdder
@@ -150,15 +151,15 @@ type SortedPeersResponse struct {
 	SortedPeers []SortedPeer `json:"sorted_peers,omitempty"`
 }
 
-func NewTorrentsHandler(syncManager *qbittorrent.SyncManager, jackettService *jackett.Service, instanceStore *models.InstanceStore, crossSeedService *crossseed.Service) *TorrentsHandler {
+func NewTorrentsHandler(syncManager *qbittorrent.SyncManager, backend clients.TorrentSync, jackettService *jackett.Service, instanceStore *models.InstanceStore, crossSeedService *crossseed.Service) *TorrentsHandler {
 	h := &TorrentsHandler{
-		syncManager:     syncManager,
+		syncManager:     backend,
 		instanceStore:   instanceStore,
-		torrentAdder:    syncManager,
-		contentResolver: syncManager,
-		archiveExporter: syncManager,
+		torrentAdder:    backend,
+		contentResolver: backend,
+		archiveExporter: backend,
 		deleteMatches:   crossSeedService,
-		deleter:         syncManager,
+		deleter:         backend,
 		unregistered:    syncUnregisteredSource{syncManager: syncManager},
 	}
 	if jackettService != nil {

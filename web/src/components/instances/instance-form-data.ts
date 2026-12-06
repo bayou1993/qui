@@ -16,6 +16,14 @@ export function isInstanceAuthType(value: string): value is InstanceAuthType {
   return INSTANCE_AUTH_TYPES.some(type => type === value)
 }
 
+export const INSTANCE_CLIENT_TYPES = ["qbittorrent", "transmission"] as const
+
+export type InstanceClientType = typeof INSTANCE_CLIENT_TYPES[number]
+
+export function isInstanceClientType(value: string): value is InstanceClientType {
+  return INSTANCE_CLIENT_TYPES.some(type => type === value)
+}
+
 export function instanceAuthTypeOf(instance?: Instance): InstanceAuthType {
   if (!instance) return "usernamePassword"
   return instance.hasApiKey ? "apiKey" : instance.username ? "usernamePassword" : "none"
@@ -34,6 +42,7 @@ export function instanceFormDefaults(instance?: Instance): InstanceFormData {
     hasLocalFilesystemAccess: instance?.hasLocalFilesystemAccess ?? false,
     reannounceSettings: instance?.reannounceSettings ?? DEFAULT_REANNOUNCE_SETTINGS,
     publicPeerAddress: instance?.publicPeerAddress ?? "",
+    clientType: instance?.clientType ?? "qbittorrent",
   }
 }
 

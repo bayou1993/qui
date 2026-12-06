@@ -27,7 +27,7 @@ func TestOrphanScanSettings_CategoryPathsRequireDefaultSavePath(t *testing.T) {
 	db := testdb.NewMigratedSQLite(t, "orphan-scan-settings")
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	instance, err := instances.Create(t.Context(), "test", "http://example.invalid", "", "", nil, nil, false, new(true))
+	instance, err := instances.Create(t.Context(), "test", "http://example.invalid", "", "", nil, nil, false, new(true), "qbittorrent")
 	require.NoError(t, err)
 	store := models.NewOrphanScanStore(db)
 	handler := NewOrphanScanHandler(store, instances, nil)
@@ -88,7 +88,7 @@ func TestOrphanScanSettings_IgnorePathsUseTheBackendDialect(t *testing.T) {
 func newOrphanScanInstance(t *testing.T, instances *models.InstanceStore, mode models.FilesystemMode) *models.Instance {
 	t.Helper()
 
-	instance, err := instances.Create(t.Context(), "test", "http://example.invalid", "", "", nil, nil, false, new(mode == models.FilesystemModeLocal))
+	instance, err := instances.Create(t.Context(), "test", "http://example.invalid", "", "", nil, nil, false, new(mode == models.FilesystemModeLocal), "qbittorrent")
 	require.NoError(t, err)
 	if mode == models.FilesystemModeRemote {
 		require.NoError(t, instances.SetSSHCredentials(t.Context(), instance.ID, "box.example", 22, "qui", sshtest.PrivateKey("")))

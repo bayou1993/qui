@@ -48,10 +48,11 @@ func TestGetInstanceCapabilitiesPreservesBackoffMessage(t *testing.T) {
 		nil,
 		false,
 		nil,
+		"qbittorrent",
 	)
 	require.NoError(t, err)
 
-	handler := NewInstancesHandler(instanceStore, nil, nil, clientPool, nil, nil, nil, nil)
+	handler := NewInstancesHandler(instanceStore, nil, nil, clientPool, nil, nil, nil, nil, nil, nil)
 	t.Cleanup(handler.connectionTests.Wait)
 	router := chi.NewRouter()
 	router.Get("/api/instances/{instanceID}/capabilities", handler.GetInstanceCapabilities)
@@ -107,10 +108,10 @@ func TestUpdateInstanceClearsConnectionBackoff(t *testing.T) {
 	require.NoError(t, err)
 	t.Cleanup(func() { _ = clientPool.Close() })
 
-	instance, err := instanceStore.Create(t.Context(), "instance", oldServer.URL, "admin", "password", nil, nil, false, nil)
+	instance, err := instanceStore.Create(t.Context(), "instance", oldServer.URL, "admin", "password", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
-	handler := NewInstancesHandler(instanceStore, nil, nil, clientPool, nil, nil, nil, nil)
+	handler := NewInstancesHandler(instanceStore, nil, nil, clientPool, nil, nil, nil, nil, nil, nil)
 	t.Cleanup(handler.connectionTests.Wait)
 	router := chi.NewRouter()
 	router.Put("/api/instances/{instanceID}", handler.UpdateInstance)
@@ -161,10 +162,10 @@ func TestUpdateInstanceKeepsThePublicPeerAddress(t *testing.T) {
 	clientPool, err := internalqbittorrent.NewClientPool(instanceStore, models.NewInstanceErrorStore(db), time.Second)
 	require.NoError(t, err)
 	t.Cleanup(func() { _ = clientPool.Close() })
-	instance, err := instanceStore.Create(t.Context(), "seedbox", stub.URL, "", "", nil, nil, false, new(false))
+	instance, err := instanceStore.Create(t.Context(), "seedbox", stub.URL, "", "", nil, nil, false, new(false), "qbittorrent")
 	require.NoError(t, err)
 
-	handler := NewInstancesHandler(instanceStore, nil, nil, clientPool, internalqbittorrent.NewSyncManager(clientPool, nil), nil, nil, nil)
+	handler := NewInstancesHandler(instanceStore, nil, nil, clientPool, internalqbittorrent.NewSyncManager(clientPool, nil), nil, nil, nil, nil, nil)
 	t.Cleanup(handler.connectionTests.Wait)
 	router := chi.NewRouter()
 	router.Get("/api/instances", handler.ListInstances)

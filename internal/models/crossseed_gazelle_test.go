@@ -155,7 +155,7 @@ func checkSearchRunGazelleSummary(t *testing.T, db *database.DB) {
 	require.NoError(t, err)
 	instances, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(t, err)
-	instance, err := instances.Create(ctx, "Test", "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+	instance, err := instances.Create(ctx, "Test", "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	run, err := store.CreateSearchRun(ctx, &models.CrossSeedSearchRun{InstanceID: instance.ID, Status: models.CrossSeedSearchRunStatusRunning})
@@ -185,7 +185,7 @@ func TestCrossSeedStore_SearchRunDropsRetiredGazelleReasons(t *testing.T) {
 	require.NoError(t, err)
 	instances, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(t, err)
-	instance, err := instances.Create(ctx, "Test", "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+	instance, err := instances.Create(ctx, "Test", "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	run, err := store.CreateSearchRun(ctx, &models.CrossSeedSearchRun{InstanceID: instance.ID, Status: models.CrossSeedSearchRunStatusRunning})
 	require.NoError(t, err)

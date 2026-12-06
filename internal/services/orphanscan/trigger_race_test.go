@@ -55,7 +55,7 @@ func runConcurrentTriggers(t *testing.T, newDB func(testing.TB, string) *databas
 	const rounds, triggers = 10, 8
 	instanceIDs := make([]int, 0, rounds)
 	for range rounds {
-		instance, err := instances.Create(ctx, "test", "http://example.invalid", "user", "pass", nil, nil, false, nil)
+		instance, err := instances.Create(ctx, "test", "http://example.invalid", "user", "pass", nil, nil, false, nil, "qbittorrent")
 		require.NoError(t, err)
 		instanceIDs = append(instanceIDs, instance.ID)
 

@@ -58,7 +58,7 @@ func fuzzSnapshots(f *testing.F) func(t *testing.T, maindata fuzzMaindata) *qbt.
 		}
 	}))
 	f.Cleanup(srv.Close)
-	client, err := NewClientWithTimeout(1, srv.URL, "", "", "", nil, nil, false, time.Second, time.Second)
+	client, err := NewClientWithTimeout(1, srv.URL, "", "", "", nil, nil, false, time.Second, time.Second, "qbittorrent")
 	if err != nil {
 		f.Fatal(err)
 	}

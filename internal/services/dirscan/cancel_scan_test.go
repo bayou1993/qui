@@ -32,7 +32,7 @@ func TestService_CancelScan_QueuedRunBumpsLastScanAt(t *testing.T) {
 	require.NoError(t, err)
 
 	localFS := true
-	instance, err := instanceStore.Create(ctx, "Test", "http://localhost:8080", "user", "pass", nil, nil, false, &localFS)
+	instance, err := instanceStore.Create(ctx, "Test", "http://localhost:8080", "user", "pass", nil, nil, false, &localFS, "qbittorrent")
 	require.NoError(t, err)
 
 	store := models.NewDirScanStore(db)
@@ -182,7 +182,7 @@ func TestService_Start_PrunesLegacyRunHistory(t *testing.T) {
 	require.NoError(t, err)
 
 	localFS := true
-	instance, err := instanceStore.Create(ctx, "Test", "http://localhost:8080", "user", "pass", nil, nil, false, &localFS)
+	instance, err := instanceStore.Create(ctx, "Test", "http://localhost:8080", "user", "pass", nil, nil, false, &localFS, "qbittorrent")
 	require.NoError(t, err)
 
 	store := models.NewDirScanStore(db)

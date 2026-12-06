@@ -63,7 +63,9 @@
       "basicAuthUsername": "Basic-Auth-Benutzername",
       "basicAuthPassword": "Basic-Auth-Passwort",
       "authType": "Authentifizierungstyp",
-      "authTypeDescription": "Wähle aus, wie sich qui bei qBittorrent authentifizieren soll."
+      "authTypeDescription": "Wähle aus, wie sich qui bei qBittorrent authentifizieren soll.",
+      "clientType": "Client",
+      "clientTypeDescription": "Wähle den Torrent-Client-Backend für diese Instanz."
     },
     "placeholders": {
       "instanceName": "z. B. Hauptserver oder Heim-qBittorrent",
@@ -94,6 +96,10 @@
       "none": "Keine",
       "usernamePassword": "Benutzername und Passwort",
       "apiKey": "API-Key"
+    },
+    "clientType": {
+      "qbittorrent": "qBittorrent",
+      "transmission": "Transmission"
     },
     "sshAfterSave": "Der SSH-Zugriff auf die Dateien der Instanz wird nach dem Speichern in den Instanz-Einstellungen eingerichtet.",
     "addTitle": "Instanz hinzufügen",

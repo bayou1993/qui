@@ -232,7 +232,7 @@ func TestRewriteLegacyCredentialsKeepsNullColumnsNull(t *testing.T) {
 
 	seedStore, err := models.NewInstanceStore(db, legacyKey)
 	require.NoError(t, err)
-	instance, err := seedStore.Create(t.Context(), "no-basic-auth", "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+	instance, err := seedStore.Create(t.Context(), "no-basic-auth", "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	writeLegacyCredentials(t, db, "instances", int64(instance.ID), legacyKey, map[string]string{"password_encrypted": "pass"})
 
@@ -303,7 +303,7 @@ func TestRewriteLegacyCredentialsKeepsEmptyColumnsEmpty(t *testing.T) {
 
 				store, err := models.NewInstanceStore(db, key)
 				require.NoError(t, err)
-				instance, err := store.Create(t.Context(), "no-api-key", "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+				instance, err := store.Create(t.Context(), "no-api-key", "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 				require.NoError(t, err)
 				return int64(instance.ID)
 			},

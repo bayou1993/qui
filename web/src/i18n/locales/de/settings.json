@@ -477,6 +477,69 @@
       }
     }
   },
+  "loginSecurity": {
+    "title": "Anmeldesicherheit",
+    "description": "Sperrt eine IP-Adresse, die zu oft fehlgeschlagen anmeldet.",
+    "rules": {
+      "autoBan": {
+        "label": "IP-Adressen automatisch sperren",
+        "description": "Blockiert eine IP-Adresse, die das Fehlerlimit erreicht."
+      },
+      "maxFailures": {
+        "label": "Fehlgeschlagene Anmeldungen",
+        "description": "Wie viele fehlgeschlagene Anmeldungen eine Sperre auslösen."
+      },
+      "windowMinutes": {
+        "label": "Fehlerfenster (Minuten)",
+        "description": "Wie weit retrospekt die fehlgeschlagenen Anmeldungen zählen."
+      },
+      "banMinutes": {
+        "label": "Sperrdauer (Minuten)",
+        "description": "Wie lange eine gesperrte IP-Adresse blockiert bleibt."
+      },
+      "save": "Regeln speichern",
+      "validation": {
+        "number": "Gib eine ganze Zahl ein.",
+        "range": "Gib eine ganze Zahl von {{min}} bis {{max}} ein."
+      }
+    },
+    "failures": {
+      "title": "Fehlgeschlagene Anmeldungen",
+      "description": "Die 100 neuesten fehlgeschlagenen Anmeldungen.",
+      "clear": "Leeren",
+      "empty": "Noch keine fehlgeschlagene Anmeldung.",
+      "columns": {
+        "time": "Zeitpunkt",
+        "ip": "IP-Adresse",
+        "username": "Benutzername",
+        "reason": "Grund"
+      },
+      "toasts": {
+        "cleared": "Fehlgeschlagene Anmeldungen geleert",
+        "failed": "Fehlgeschlagene Anmeldungen konnten nicht geleert werden"
+      }
+    },
+    "bans": {
+      "title": "Sperren",
+      "description": "IP-Adressen, die gerade blockiert sind.",
+      "unban": "Entsperren",
+      "empty": "Keine IP-Adresse ist gesperrt.",
+      "columns": {
+        "ip": "IP-Adresse",
+        "bannedUntil": "Gesperrt bis",
+        "reason": "Grund",
+        "actions": "Aktionen"
+      },
+      "toasts": {
+        "removed": "Sperre aufgehoben",
+        "failed": "Sperre konnte nicht aufgehoben werden"
+      }
+    },
+    "toasts": {
+      "rulesSaved": "Anmelderegeln gespeichert",
+      "rulesSaveFailed": "Anmelderegeln konnten nicht gespeichert werden"
+    }
+  },
   "logs": {
     "description": "Live-Protokolle ansehen und Protokolleinstellungen konfigurieren",
     "configuration": {

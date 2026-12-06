@@ -65,7 +65,7 @@ func TestTryMatchAndInject_PreAddCheck(t *testing.T) {
 			instanceStore, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 			require.NoError(t, err)
 			localFS := true
-			instance, err := instanceStore.Create(ctx, "Test", "http://127.0.0.1:8080", "user", "pass", nil, nil, false, &localFS)
+			instance, err := instanceStore.Create(ctx, "Test", "http://127.0.0.1:8080", "user", "pass", nil, nil, false, &localFS, "qbittorrent")
 			require.NoError(t, err)
 
 			indexerStore, err := models.NewTorznabIndexerStore(db, []byte("01234567890123456789012345678901"))
@@ -194,7 +194,7 @@ func dirScanRoutes(t *testing.T, db *database.DB, link dirScanLink) *crossseedro
 		t.Cleanup(down.Close)
 		host = down.URL
 	}
-	linked, err := instances.Create(ctx, "linked", host, "user", "pass", nil, nil, false, nil)
+	linked, err := instances.Create(ctx, "linked", host, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	require.Equal(t, 2, linked.ID)
 	if link.state == "disabled" {

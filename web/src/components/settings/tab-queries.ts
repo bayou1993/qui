@@ -22,6 +22,11 @@ export const mcpSettingsQuery = queryOptions({
   queryFn: () => api.getMcpSettings(),
 })
 
+export const securityQuery = queryOptions({
+  queryKey: ["security"],
+  queryFn: () => api.getSecurity(),
+})
+
 export const logFilesQuery = queryOptions({
   queryKey: ["log-files"],
   queryFn: () => api.getLogFiles(),

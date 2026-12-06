@@ -63,7 +63,9 @@
       "basicAuthUsername": "Basic auth username",
       "basicAuthPassword": "Basic auth password",
       "authType": "Authentication",
-      "authTypeDescription": "Select how qui should authenticate to qBittorrent."
+      "authTypeDescription": "Select how qui should authenticate to qBittorrent.",
+      "clientType": "Client",
+      "clientTypeDescription": "Select the torrent client backend for this instance."
     },
     "placeholders": {
       "instanceName": "e.g., Main Server or Home qBittorrent",
@@ -94,6 +96,10 @@
       "none": "None",
       "usernamePassword": "Username and password",
       "apiKey": "API key"
+    },
+    "clientType": {
+      "qbittorrent": "qBittorrent",
+      "transmission": "Transmission"
     },
     "sshAfterSave": "SSH access to the instance's files is set up in the instance's settings after you save.",
     "addTitle": "Add instance",

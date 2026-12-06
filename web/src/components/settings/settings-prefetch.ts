@@ -21,6 +21,7 @@ import {
   logSettingsQuery,
   mcpSettingsQuery,
   searchCacheStatsQuery,
+  securityQuery,
   transferHistoryStatusQuery,
   updateChannelQuery
 } from "@/components/settings/tab-queries"
@@ -40,6 +41,9 @@ export function prefetchSettingsSection(client: QueryClient, tab: SettingsTab): 
       return
     case "mcp":
       void client.prefetchQuery(mcpSettingsQuery)
+      return
+    case "security":
+      void client.prefetchQuery(securityQuery)
       return
     case "logs":
       void client.prefetchQuery(logSettingsQuery)

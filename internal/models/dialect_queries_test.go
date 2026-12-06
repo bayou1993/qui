@@ -65,7 +65,7 @@ func createDialectTestInstance(t *testing.T, db *database.DB, name string) int {
 	t.Helper()
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	instance, err := instances.Create(t.Context(), name, "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+	instance, err := instances.Create(t.Context(), name, "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	return instance.ID
 }

@@ -20,6 +20,7 @@ import (
 	"github.com/rs/zerolog/log"
 
 	"github.com/autobrr/qui/internal/api/middleware"
+	"github.com/autobrr/qui/internal/clients"
 	"github.com/autobrr/qui/internal/domain"
 	"github.com/autobrr/qui/internal/fsops"
 	"github.com/autobrr/qui/internal/models"
@@ -29,6 +30,7 @@ import (
 	"github.com/autobrr/qui/internal/services/peeraddress"
 	"github.com/autobrr/qui/internal/services/reannounce"
 	"github.com/autobrr/qui/internal/sshpool"
+	"github.com/autobrr/qui/internal/transmission"
 )
 
 type InstancesHandler struct {
@@ -40,6 +42,8 @@ type InstancesHandler struct {
 	reannounceSvc   *reannounce.Service
 	sshDialer       *sshpool.Dialer
 	sshPool         *sshpool.Pool
+	clientRouter    *clients.Router
+	trManager       *transmission.Manager
 	orphanScan      orphanScanGuard
 	routes          *crossseedroute.Service
 	peers           *peeraddress.Resolver
@@ -87,7 +91,7 @@ func (h *InstancesHandler) changeSSH(ctx context.Context, instanceID int, change
 	return h.orphanScan.ChangeSSH(ctx, instanceID, change)
 }
 
-func NewInstancesHandler(instanceStore *models.InstanceStore, reannounceStore *models.InstanceReannounceStore, reannounceCache *reannounce.SettingsCache, clientPool *internalqbittorrent.ClientPool, syncManager *internalqbittorrent.SyncManager, svc *reannounce.Service, sshDialer *sshpool.Dialer, sshPool *sshpool.Pool) *InstancesHandler {
+func NewInstancesHandler(instanceStore *models.InstanceStore, reannounceStore *models.InstanceReannounceStore, reannounceCache *reannounce.SettingsCache, clientPool *internalqbittorrent.ClientPool, syncManager *internalqbittorrent.SyncManager, svc *reannounce.Service, sshDialer *sshpool.Dialer, sshPool *sshpool.Pool, clientRouter *clients.Router, trManager *transmission.Manager) *InstancesHandler {
 	h := &InstancesHandler{
 		instanceStore:   instanceStore,
 		reannounceStore: reannounceStore,
@@ -97,6 +101,8 @@ func NewInstancesHandler(instanceStore *models.InstanceStore, reannounceStore *m
 		reannounceSvc:   svc,
 		sshDialer:       sshDialer,
 		sshPool:         sshPool,
+		clientRouter:    clientRouter,
+		trManager:       trManager,
 	}
 	if syncManager != nil {
 		h.peers = peeraddress.New(instanceStore, syncManager)
@@ -127,11 +133,13 @@ func (h *InstancesHandler) GetInstanceCapabilities(w http.ResponseWriter, r *htt
 		}
 	}
 
-	if err := client.EnsureCapabilities(ctx); err != nil {
-		log.Error().
-			Err(err).
-			Int("instanceID", instanceID).
-			Msg("Unable to refresh qBittorrent capabilities during request")
+	if !client.IsTransmission() {
+		if err := client.EnsureCapabilities(ctx); err != nil {
+			log.Error().
+				Err(err).
+				Int("instanceID", instanceID).
+				Msg("Unable to refresh qBittorrent capabilities during request")
+		}
 	}
 
 	capabilities := NewInstanceCapabilitiesResponse(client)
@@ -320,6 +328,7 @@ func (h *InstancesHandler) buildInstanceResponsesParallel(ctx context.Context, i
 				Name:                     instances[i].Name,
 				Host:                     instances[i].Host,
 				Username:                 instances[i].Username,
+				ClientType:               instances[i].ClientType,
 				HasAPIKey:                instances[i].APIKeyEncrypted != "",
 				BasicUsername:            instances[i].BasicUsername,
 				TLSSkipVerify:            instances[i].TLSSkipVerify,
@@ -356,7 +365,16 @@ func (h *InstancesHandler) buildInstanceResponsesParallel(ctx context.Context, i
 
 func (h *InstancesHandler) buildInstanceResponse(ctx context.Context, instance *models.Instance) InstanceResponse {
 	client, _ := h.clientPool.GetClientOffline(ctx, instance.ID)
-	healthy := client != nil && client.IsHealthy() && instance.IsActive
+	healthy := instance.IsActive
+	if healthy && instance.ClientType == "transmission" && h.trManager != nil {
+		// Transmission instances have no qBittorrent sync loop, so the
+		// pool client's health flag says nothing about the live RPC.
+		pingCtx, cancel := context.WithTimeout(ctx, 3*time.Second)
+		defer cancel()
+		healthy = h.trManager.Ping(pingCtx, instance.ID) == nil
+	} else if healthy {
+		healthy = client != nil && client.IsHealthy()
+	}
 
 	var connectionStatus string
 	if !instance.IsActive {
@@ -375,6 +393,7 @@ func (h *InstancesHandler) buildInstanceResponse(ctx context.Context, instance *
 		Name:                      instance.Name,
 		Host:                      instance.Host,
 		Username:                  instance.Username,
+		ClientType:                instance.ClientType,
 		HasAPIKey:                 instance.APIKeyEncrypted != "",
 		BasicUsername:             instance.BasicUsername,
 		TLSSkipVerify:             instance.TLSSkipVerify,
@@ -425,6 +444,7 @@ func (h *InstancesHandler) buildQuickInstanceResponse(instance *models.Instance)
 		Name:                     instance.Name,
 		Host:                     instance.Host,
 		Username:                 instance.Username,
+		ClientType:               instance.ClientType,
 		HasAPIKey:                instance.APIKeyEncrypted != "",
 		BasicUsername:            instance.BasicUsername,
 		TLSSkipVerify:            instance.TLSSkipVerify,
@@ -493,12 +513,27 @@ func (h *InstancesHandler) testConnectionAsync(instanceID int) {
 		return
 	}
 
-	if err := client.HealthCheck(ctx); err != nil {
+	if err := h.probeHealth(ctx, instanceID, client); err != nil {
 		log.Debug().Err(err).Int("instanceID", instanceID).Msg("Async health check failed")
 		return
 	}
 
 	log.Debug().Int("instanceID", instanceID).Msg("Async connection test succeeded")
+}
+
+// probeHealth checks the backend that actually serves the instance: the
+// qBittorrent webapi for qbit instances, the Transmission RPC for transmission
+// instances, whose qBittorrent client would just answer 401.
+func (h *InstancesHandler) probeHealth(ctx context.Context, instanceID int, client *internalqbittorrent.Client) error {
+	if h.trManager != nil {
+		if inst, err := h.instanceStore.Get(ctx, instanceID); err == nil && inst != nil && inst.ClientType == "transmission" {
+			return h.trManager.Ping(ctx, instanceID)
+		}
+	}
+	if client == nil {
+		return errors.New("client unavailable")
+	}
+	return client.HealthCheck(ctx)
 }
 
 func (h *InstancesHandler) loadReannounceSettings(ctx context.Context, instanceID int) *models.InstanceReannounceSettings {
@@ -551,6 +586,7 @@ type CreateInstanceRequest struct {
 	BasicPassword            *string                            `json:"basicPassword,omitempty"`
 	TLSSkipVerify            bool                               `json:"tlsSkipVerify,omitempty"`
 	HasLocalFilesystemAccess *bool                              `json:"hasLocalFilesystemAccess,omitempty"`
+	ClientType               string                             `json:"clientType,omitempty"`
 	ReannounceSettings       *InstanceReannounceSettingsPayload `json:"reannounceSettings,omitempty"`
 }
 
@@ -567,6 +603,7 @@ type UpdateInstanceRequest struct {
 	UseHardlinks             *bool                              `json:"useHardlinks,omitempty"`
 	HardlinkBaseDir          *string                            `json:"hardlinkBaseDir,omitempty"`
 	HardlinkDirPreset        *string                            `json:"hardlinkDirPreset,omitempty"`
+	ClientType               *string                            `json:"clientType,omitempty"`
 	UseReflinks              *bool                              `json:"useReflinks,omitempty"`
 	FallbackToRegularMode    *bool                              `json:"fallbackToRegularMode,omitempty"`
 	ReannounceSettings       *InstanceReannounceSettingsPayload `json:"reannounceSettings,omitempty"`
@@ -582,6 +619,7 @@ type InstanceResponse struct {
 	Name                      string                            `json:"name"`
 	Host                      string                            `json:"host"`
 	Username                  string                            `json:"username"`
+	ClientType                string                            `json:"clientType"`
 	HasAPIKey                 bool                              `json:"hasApiKey"`
 	BasicUsername             *string                           `json:"basicUsername,omitempty"`
 	TLSSkipVerify             bool                              `json:"tlsSkipVerify"`
@@ -781,11 +819,23 @@ func (h *InstancesHandler) CreateInstance(w http.ResponseWriter, r *http.Request
 		return
 	}
 
-	instance, err := h.instanceStore.Create(r.Context(), req.Name, req.Host, req.Username, req.Password, req.BasicUsername, req.BasicPassword, req.TLSSkipVerify, req.HasLocalFilesystemAccess, req.APIKey)
+	if req.ClientType == "" {
+		req.ClientType = "qbittorrent"
+	}
+	if req.ClientType != "qbittorrent" && req.ClientType != "transmission" {
+		RespondError(w, http.StatusBadRequest, "Unknown client type: "+req.ClientType)
+		return
+	}
+
+	instance, err := h.instanceStore.Create(r.Context(), req.Name, req.Host, req.Username, req.Password, req.BasicUsername, req.BasicPassword, req.TLSSkipVerify, req.HasLocalFilesystemAccess, req.ClientType, req.APIKey)
 	if err != nil {
 		log.Error().Err(err).Msg("Failed to create instance")
 		RespondError(w, http.StatusInternalServerError, "Failed to create instance")
 		return
+	}
+
+	if instance.ClientType == "transmission" && h.clientRouter != nil && h.trManager != nil {
+		h.clientRouter.Register(instance.ID, instance.ClientType, h.trManager)
 	}
 
 	settings, err := h.persistReannounceSettings(r.Context(), instance.ID, req.ReannounceSettings)
@@ -863,6 +913,7 @@ func (h *InstancesHandler) UpdateInstance(w http.ResponseWriter, r *http.Request
 		UseReflinks:              req.UseReflinks,
 		FallbackToRegularMode:    req.FallbackToRegularMode,
 		PublicPeerAddress:        req.PublicPeerAddress,
+		ClientType:               req.ClientType,
 	}
 	instance, err := h.instanceStore.Update(r.Context(), instanceID, req.Name, req.Host, req.Username, req.Password, req.BasicUsername, req.BasicPassword, updateParams, req.APIKey)
 	if err != nil {
@@ -873,6 +924,14 @@ func (h *InstancesHandler) UpdateInstance(w http.ResponseWriter, r *http.Request
 		log.Error().Err(err).Msg("Failed to update instance")
 		RespondError(w, http.StatusInternalServerError, "Failed to update instance")
 		return
+	}
+
+	if h.clientRouter != nil && req.ClientType != nil {
+		if *req.ClientType == "transmission" && h.trManager != nil {
+			h.clientRouter.Register(instanceID, *req.ClientType, h.trManager)
+		} else if *req.ClientType != "transmission" && h.clientRouter.ClientType(instanceID) == "transmission" {
+			h.clientRouter.Unregister(instanceID)
+		}
 	}
 
 	h.clientPool.RemoveClient(instanceID)
@@ -980,6 +1039,9 @@ func (h *InstancesHandler) DeleteInstance(w http.ResponseWriter, r *http.Request
 
 	h.clientPool.RemoveClient(instanceID)
 	h.sshPool.Remove(instanceID)
+	if h.clientRouter != nil {
+		h.clientRouter.Unregister(instanceID)
+	}
 
 	response := DeleteInstanceResponse{
 		Message: "Instance deleted successfully",
@@ -1049,7 +1111,7 @@ func (h *InstancesHandler) TestConnection(w http.ResponseWriter, r *http.Request
 		return
 	}
 
-	if err := client.HealthCheck(r.Context()); err != nil {
+	if err := h.probeHealth(r.Context(), instanceID, client); err != nil {
 		response := TestConnectionResponse{
 			Connected: false,
 			Error:     err.Error(),

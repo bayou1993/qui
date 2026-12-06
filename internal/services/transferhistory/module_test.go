@@ -526,9 +526,9 @@ func TestStatusKeepsTheNameOfARemovedInstancePostgresIntegration(t *testing.T) {
 		db := newDB(t)
 		instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 		require.NoError(t, err)
-		recorded, err := instances.Create(t.Context(), "Seedbox", "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+		recorded, err := instances.Create(t.Context(), "Seedbox", "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 		require.NoError(t, err)
-		_, err = instances.Create(t.Context(), "Idle", "http://localhost:8081", "user", "pass", nil, nil, false, nil)
+		_, err = instances.Create(t.Context(), "Idle", "http://localhost:8081", "user", "pass", nil, nil, false, nil, "qbittorrent")
 		require.NoError(t, err)
 
 		module := transferhistory.New(db, models.NewTrackerCustomizationStore(db), systemnotice.New(nil))

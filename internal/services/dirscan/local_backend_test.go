@@ -190,7 +190,7 @@ func newLocalModeRun(t *testing.T) (*models.DirScanStore, *models.DirScanDirecto
 	db := setupDirScanServiceTestDB(t)
 	instanceStore, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	instance, err := instanceStore.Create(ctx, "Test", "http://localhost:8080", "user", "pass", nil, nil, false, new(true))
+	instance, err := instanceStore.Create(ctx, "Test", "http://localhost:8080", "user", "pass", nil, nil, false, new(true), "qbittorrent")
 	require.NoError(t, err)
 	store := models.NewDirScanStore(db)
 	dir, err := store.CreateDirectory(ctx, &models.DirScanDirectory{

@@ -477,6 +477,69 @@
       }
     }
   },
+  "loginSecurity": {
+    "title": "Login security",
+    "description": "Ban an IP address that fails too many sign-ins.",
+    "rules": {
+      "autoBan": {
+        "label": "Ban IPs automatically",
+        "description": "Block an IP address that reaches the failure limit."
+      },
+      "maxFailures": {
+        "label": "Failed sign-ins",
+        "description": "How many failed sign-ins trigger a ban."
+      },
+      "windowMinutes": {
+        "label": "Failure window (minutes)",
+        "description": "How far back the failed sign-ins count."
+      },
+      "banMinutes": {
+        "label": "Ban length (minutes)",
+        "description": "How long a banned IP address stays blocked."
+      },
+      "save": "Save rules",
+      "validation": {
+        "number": "Enter a whole number.",
+        "range": "Enter a whole number from {{min}} to {{max}}."
+      }
+    },
+    "failures": {
+      "title": "Failed logins",
+      "description": "The 100 most recent failed sign-ins.",
+      "clear": "Clear",
+      "empty": "No failed sign-ins recorded.",
+      "columns": {
+        "time": "Time",
+        "ip": "IP address",
+        "username": "Username",
+        "reason": "Reason"
+      },
+      "toasts": {
+        "cleared": "Failed sign-ins cleared",
+        "failed": "Could not clear the failed sign-ins"
+      }
+    },
+    "bans": {
+      "title": "Bans",
+      "description": "IP addresses blocked right now.",
+      "unban": "Unban",
+      "empty": "No IP addresses are banned.",
+      "columns": {
+        "ip": "IP address",
+        "bannedUntil": "Banned until",
+        "reason": "Reason",
+        "actions": "Actions"
+      },
+      "toasts": {
+        "removed": "Ban removed",
+        "failed": "Could not remove the ban"
+      }
+    },
+    "toasts": {
+      "rulesSaved": "Login rules saved",
+      "rulesSaveFailed": "Could not save the login rules"
+    }
+  },
   "logs": {
     "description": "View live logs and configure log settings",
     "configuration": {

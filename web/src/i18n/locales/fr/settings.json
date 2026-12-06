@@ -477,6 +477,69 @@
       }
     }
   },
+  "loginSecurity": {
+    "title": "Sécurité de connexion",
+    "description": "Bannit une adresse IP qui échoue trop souvent à se connecter.",
+    "rules": {
+      "autoBan": {
+        "label": "Bannir les adresses IP automatiquement",
+        "description": "Bloque une adresse IP qui atteint la limite d'échecs."
+      },
+      "maxFailures": {
+        "label": "Échecs de connexion",
+        "description": "Nombre d'échecs de connexion qui déclenche un bannissement."
+      },
+      "windowMinutes": {
+        "label": "Fenêtre d'échecs (minutes)",
+        "description": "De combien de temps remontent les échecs de connexion."
+      },
+      "banMinutes": {
+        "label": "Durée du bannissement (minutes)",
+        "description": "Pendant combien de temps une adresse IP bannie reste bloquée."
+      },
+      "save": "Enregistrer les règles",
+      "validation": {
+        "number": "Saisissez un nombre entier.",
+        "range": "Saisissez un nombre entier de {{min}} à {{max}}."
+      }
+    },
+    "failures": {
+      "title": "Connexions échouées",
+      "description": "Les 100 dernières connexions échouées.",
+      "clear": "Vider",
+      "empty": "Aucune connexion échouée enregistrée.",
+      "columns": {
+        "time": "Heure",
+        "ip": "Adresse IP",
+        "username": "Nom d'utilisateur",
+        "reason": "Motif"
+      },
+      "toasts": {
+        "cleared": "Connexions échouées vidées",
+        "failed": "Impossible de vider les connexions échouées"
+      }
+    },
+    "bans": {
+      "title": "Bannissements",
+      "description": "Adresses IP bloquées pour le moment.",
+      "unban": "Débannir",
+      "empty": "Aucune adresse IP bannie.",
+      "columns": {
+        "ip": "Adresse IP",
+        "bannedUntil": "Bannie jusqu'au",
+        "reason": "Motif",
+        "actions": "Actions"
+      },
+      "toasts": {
+        "removed": "Bannissement levé",
+        "failed": "Impossible de lever le bannissement"
+      }
+    },
+    "toasts": {
+      "rulesSaved": "Règles de connexion enregistrées",
+      "rulesSaveFailed": "Impossible d'enregistrer les règles de connexion"
+    }
+  },
   "logs": {
     "description": "Affichez les journaux en direct et configurez les paramètres de log",
     "configuration": {

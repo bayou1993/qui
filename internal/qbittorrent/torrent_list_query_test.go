@@ -186,7 +186,7 @@ func newRuleTestClient(t *testing.T, instanceID int, mainData map[string]any) *C
 		}
 	}))
 	t.Cleanup(srv.Close)
-	client, err := NewClientWithTimeout(instanceID, srv.URL, "", "", "", nil, nil, false, time.Second, time.Second)
+	client, err := NewClientWithTimeout(instanceID, srv.URL, "", "", "", nil, nil, false, time.Second, time.Second, "qbittorrent")
 	require.NoError(t, err)
 	t.Cleanup(client.optimisticUpdates.Close)
 	require.NoError(t, client.SyncOwner().Sync(t.Context()))
@@ -230,7 +230,7 @@ func TestListTorrentsFollowsOneRule(t *testing.T) {
 	clients := map[int]*Client{}
 	ids := make([]int, 0, 2)
 	for _, name := range []string{"a", "b"} {
-		instance, err := store.Create(t.Context(), name, "http://127.0.0.1:8080", "", "", nil, nil, false, nil)
+		instance, err := store.Create(t.Context(), name, "http://127.0.0.1:8080", "", "", nil, nil, false, nil, "qbittorrent")
 		require.NoError(t, err)
 		clients[instance.ID] = newRuleTestClient(t, instance.ID, ruleTestLibrary())
 		ids = append(ids, instance.ID)

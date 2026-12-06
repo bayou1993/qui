@@ -159,7 +159,7 @@ func newHeldRig(t *testing.T, libraries ...*heldLibrary) *heldRig {
 		instances: map[int]*models.Instance{}, libraries: map[int]*heldLibrary{}, clients: map[int]*qbittorrent.Client{},
 	}
 	for i, library := range libraries {
-		instance, err := instanceStore.Create(t.Context(), "instance"+string(rune('a'+i)), library.url, "user", "pass", nil, nil, false, nil)
+		instance, err := instanceStore.Create(t.Context(), "instance"+string(rune('a'+i)), library.url, "user", "pass", nil, nil, false, nil, "qbittorrent")
 		require.NoError(t, err)
 		rig.instances[instance.ID] = instance
 		rig.libraries[instance.ID] = library
@@ -182,7 +182,7 @@ func awaitPendingSyncs(owner *syncowner.Owner) {
 
 func (r *heldRig) newClient(instanceID int) *qbittorrent.Client {
 	r.t.Helper()
-	client, err := qbittorrent.NewClientWithTimeout(instanceID, r.libraries[instanceID].url, "", "", "", nil, nil, false, time.Minute, time.Minute)
+	client, err := qbittorrent.NewClientWithTimeout(instanceID, r.libraries[instanceID].url, "", "", "", nil, nil, false, time.Minute, time.Minute, "qbittorrent")
 	require.NoError(r.t, err)
 	waitForSyncsAtCleanup(r.t, client)
 	return client
@@ -206,7 +206,7 @@ func (r *heldRig) reconnect(instanceID int) {
 
 func (r *heldRig) add(library *heldLibrary) int {
 	r.t.Helper()
-	instance, err := r.store.Create(r.t.Context(), "instance"+string(rune('a'+len(r.instances))), "http://qbt.example.invalid", "user", "pass", nil, nil, false, nil)
+	instance, err := r.store.Create(r.t.Context(), "instance"+string(rune('a'+len(r.instances))), "http://qbt.example.invalid", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(r.t, err)
 	r.instances[instance.ID] = instance
 	r.libraries[instance.ID] = library

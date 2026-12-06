@@ -376,7 +376,7 @@ func TestStreamManagerServeInstanceValidationError(t *testing.T) {
 	store := newTestInstanceStore(t)
 
 	ctx := context.Background()
-	_, err := store.Create(ctx, "Test Instance", "http://localhost:8080", "user", "password", nil, nil, false, nil)
+	_, err := store.Create(ctx, "Test Instance", "http://localhost:8080", "user", "password", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err, "failed to seed instance")
 
 	manager := NewStreamManager(nil, nil, nil, store)

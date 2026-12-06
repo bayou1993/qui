@@ -150,11 +150,11 @@ func newUnregisteredWarningHandler(t *testing.T, torrents []qbt.Torrent) (*Torre
 		_, _ = w.Write([]byte("Ok."))
 	}))
 	t.Cleanup(srv.Close)
-	instance, err := instanceStore.Create(t.Context(), "alpha", srv.URL, "user", "pass", nil, nil, false, nil)
+	instance, err := instanceStore.Create(t.Context(), "alpha", srv.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	testutil.SetUnexportedField(t, clientPool, "clients", map[int]*qbittorrent.Client{instance.ID: newStaleCachedClient(t, srv.URL, torrents)})
 
-	return NewTorrentsHandler(qbittorrent.NewSyncManager(clientPool, nil), nil, instanceStore, nil), instance.ID
+	return NewTorrentsHandler(qbittorrent.NewSyncManager(clientPool, nil), qbittorrent.NewSyncManager(clientPool, nil), nil, instanceStore, nil), instance.ID
 }
 
 func TestUnregisteredDeleteWarning_CountsATorrentPickedByAnyOfItsHashesOnce(t *testing.T) {

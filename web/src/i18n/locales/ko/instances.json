@@ -63,7 +63,9 @@
       "basicAuthUsername": "기본 인증 사용자 이름",
       "basicAuthPassword": "기본 인증 비밀번호",
       "authType": "인증 유형",
-      "authTypeDescription": "qui가 qBittorrent에 인증하는 방식을 선택하세요."
+      "authTypeDescription": "qui가 qBittorrent에 인증하는 방식을 선택하세요.",
+      "clientType": "클라이언트",
+      "clientTypeDescription": "이 인스턴스의 토렌트 클라이언트 백엔드를 선택합니다."
     },
     "placeholders": {
       "instanceName": "예: 메인 서버 또는 홈 qBittorrent",
@@ -94,6 +96,10 @@
       "none": "없음",
       "usernamePassword": "사용자 이름 및 비밀번호",
       "apiKey": "API 키"
+    },
+    "clientType": {
+      "qbittorrent": "qBittorrent",
+      "transmission": "Transmission"
     },
     "sshAfterSave": "인스턴스 파일에 대한 SSH 접근은 저장 후 인스턴스 설정에서 구성합니다.",
     "addTitle": "인스턴스 추가",

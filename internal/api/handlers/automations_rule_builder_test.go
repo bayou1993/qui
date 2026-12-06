@@ -59,7 +59,7 @@ func TestAutomationCheckAcceptsEveryRuleBuilderCondition(t *testing.T) {
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
 	localAccess := true
-	instance, err := instances.Create(t.Context(), "test", "http://example.invalid", "", "", nil, nil, false, &localAccess)
+	instance, err := instances.Create(t.Context(), "test", "http://example.invalid", "", "", nil, nil, false, &localAccess, "qbittorrent")
 	require.NoError(t, err)
 	handler := NewAutomationHandler(models.NewAutomationStore(db), nil, instances, nil, &automations.Service{})
 

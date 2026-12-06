@@ -35,7 +35,7 @@ func newHelperRig(t *testing.T) (*SyncManager, *qbtstub.Server, string) {
 		stub.Add(qbtstub.Torrent{Hash: hash, Name: "Show.S01E01-GRP", SavePath: filepath.Join(root, hash),
 			Layout: qbtstub.NoRootFolder, Files: []string{"Show.S01E01.mkv"}, Tags: []string{"qui-transfer"}})
 	}
-	client, err := NewClientWithTimeout(1, stub.URL, "", "", "", nil, nil, false, time.Second, time.Second)
+	client, err := NewClientWithTimeout(1, stub.URL, "", "", "", nil, nil, false, time.Second, time.Second, "qbittorrent")
 	require.NoError(t, err)
 	t.Cleanup(client.optimisticUpdates.Close)
 	require.NoError(t, client.SyncOwner().Sync(t.Context()))
@@ -96,7 +96,7 @@ func TestDeleteWithFilesRefusesAHybridHelperTorrentByOtherHash(t *testing.T) {
 		Name: "Show.S01E01-GRP", SavePath: filepath.Join(root, hybridV1),
 		Layout: qbtstub.NoRootFolder, Files: []string{"Show.S01E01.mkv"},
 	})
-	client, err := NewClientWithTimeout(1, stub.URL, "", "", "", nil, nil, false, time.Second, time.Second)
+	client, err := NewClientWithTimeout(1, stub.URL, "", "", "", nil, nil, false, time.Second, time.Second, "qbittorrent")
 	require.NoError(t, err)
 	t.Cleanup(client.optimisticUpdates.Close)
 	require.NoError(t, client.SyncOwner().Sync(t.Context()))
@@ -112,7 +112,7 @@ func TestDeleteWithFilesRefusesAHybridHelperTorrentByOtherHash(t *testing.T) {
 	sm.SetHelperTorrents(fakeHelpers{hybridV2: "transfer"})
 	require.ErrorIs(t, sm.CheckChange(t.Context(), 1, Change{Kind: ChangeDeleteWithFiles}.On([]string{"all"}), userActor), ErrHelperTorrentFiles)
 
-	unsynced, err := NewClientWithTimeout(1, stub.URL, "", "", "", nil, nil, false, time.Second, time.Second)
+	unsynced, err := NewClientWithTimeout(1, stub.URL, "", "", "", nil, nil, false, time.Second, time.Second, "qbittorrent")
 	require.NoError(t, err)
 	t.Cleanup(unsynced.optimisticUpdates.Close)
 	smFresh := NewSyncManager(&ClientPool{clients: map[int]*Client{1: unsynced}, creationLocks: map[int]instanceLock{}}, nil)
@@ -135,7 +135,7 @@ func TestDeleteWithFilesRefusesAHybridHelperTorrentByOtherHash(t *testing.T) {
 		}
 	}))
 	t.Cleanup(badSrv.Close)
-	down, err := NewClientWithTimeout(1, badSrv.URL, "", "", "", nil, nil, false, time.Second, time.Second)
+	down, err := NewClientWithTimeout(1, badSrv.URL, "", "", "", nil, nil, false, time.Second, time.Second, "qbittorrent")
 	require.NoError(t, err)
 	t.Cleanup(down.optimisticUpdates.Close)
 	require.NoError(t, down.SyncOwner().Sync(t.Context()))
@@ -163,7 +163,7 @@ func TestRefuseHelperFilesSeesAHelperRegisteredDuringTheFreshSync(t *testing.T) 
 	t.Parallel()
 	const goneHelper = "cccccccccccccccccccccccccccccccccccccccc"
 	sm, stub, _ := newHelperRig(t)
-	unsynced, err := NewClientWithTimeout(1, stub.URL, "", "", "", nil, nil, false, time.Second, time.Second)
+	unsynced, err := NewClientWithTimeout(1, stub.URL, "", "", "", nil, nil, false, time.Second, time.Second, "qbittorrent")
 	require.NoError(t, err)
 	t.Cleanup(unsynced.optimisticUpdates.Close)
 	smFresh := NewSyncManager(&ClientPool{clients: map[int]*Client{1: unsynced}, creationLocks: map[int]instanceLock{}}, nil)

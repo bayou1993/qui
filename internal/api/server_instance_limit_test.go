@@ -46,7 +46,7 @@ func newInstanceLimitRig(t *testing.T) *instanceLimitRig {
 
 func (rig *instanceLimitRig) addInstance(t *testing.T, name string) int {
 	t.Helper()
-	inst, err := rig.instances.Create(t.Context(), name, "http://127.0.0.1:1", "admin", "secret", nil, nil, false, nil)
+	inst, err := rig.instances.Create(t.Context(), name, "http://127.0.0.1:1", "admin", "secret", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	return inst.ID
 }

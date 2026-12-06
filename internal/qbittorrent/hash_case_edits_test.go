@@ -84,7 +84,7 @@ func newCaseEditRig(t *testing.T) *caseEditRig {
 
 	pool := setupTestPool(t)
 	t.Cleanup(func() { _ = pool.Close() })
-	inst, err := pool.instanceStore.Create(t.Context(), "mock", srv.URL, "user", "pass", nil, nil, false, nil)
+	inst, err := pool.instanceStore.Create(t.Context(), "mock", srv.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	qbtClient := qbt.NewClient(qbt.Config{Host: srv.URL, Timeout: 60})

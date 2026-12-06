@@ -8269,6 +8269,106 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
+  /api/security:
+    get:
+      tags:
+        - Security
+      summary: Load the security overview
+      description: Returns the auto-ban rules, the recorded failed logins (newest first, at most 100) and the active bans. Only a signed-in browser may call it.
+      responses:
+        '200':
+          description: The security overview
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SecurityOverview'
+        '500':
+          description: The overview could not be read
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/security/settings:
+    put:
+      tags:
+        - Security
+      summary: Save the auto-ban rules
+      description: Saves the auto-ban rules the body gives and returns the updated overview. Out-of-range values answer 400. Only a signed-in browser may call it.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SecuritySettingsUpdate'
+      responses:
+        '200':
+          description: The saved rules with the current records
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SecurityOverview'
+        '400':
+          description: The body is invalid or a rule is out of range
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: The rules could not be saved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/security/failures:
+    delete:
+      tags:
+        - Security
+      summary: Clear the failed login records
+      description: Deletes every recorded failed login. Bans stay until they expire or are removed. Only a signed-in browser may call it.
+      responses:
+        '200':
+          description: The records are gone
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        '500':
+          description: The records could not be cleared
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/security/bans/{ip}:
+    delete:
+      tags:
+        - Security
+      summary: Remove one ban
+      description: Lifts the ban the path names early. Unknown ips answer 200 with the same message. Only a signed-in browser may call it.
+      parameters:
+        - name: ip
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The ban is gone
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        '500':
+          description: The ban could not be removed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
   /api/application/info:
     get:
       tags:
@@ -13492,6 +13592,74 @@ components:
           type: string
           description: Why brrbin refused the sign-in, for example discord_not_member. Present when the state is refused.
 
+    AuthSecuritySettings:
+      type: object
+      properties:
+        banEnabled:
+          type: boolean
+          description: Whether repeat failed logins ban the ip.
+        maxFailures:
+          type: integer
+          description: Failed logins inside the window that trigger a ban.
+        windowMinutes:
+          type: integer
+          description: How many minutes the failed logins count back.
+        banMinutes:
+          type: integer
+          description: How many minutes a ban lasts.
+    LoginFailureRow:
+      type: object
+      properties:
+        id:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+        ip:
+          type: string
+        username:
+          type: string
+        userAgent:
+          type: string
+        reason:
+          type: string
+    IPBanRow:
+      type: object
+      properties:
+        ip:
+          type: string
+        bannedAt:
+          type: string
+          format: date-time
+        bannedUntil:
+          type: string
+          format: date-time
+        reason:
+          type: string
+    SecurityOverview:
+      type: object
+      properties:
+        settings:
+          $ref: '#/components/schemas/AuthSecuritySettings'
+        failures:
+          type: array
+          items:
+            $ref: '#/components/schemas/LoginFailureRow'
+        bans:
+          type: array
+          items:
+            $ref: '#/components/schemas/IPBanRow'
+    SecuritySettingsUpdate:
+      type: object
+      properties:
+        banEnabled:
+          type: boolean
+        maxFailures:
+          type: integer
+        windowMinutes:
+          type: integer
+        banMinutes:
+          type: integer
     MCPSettings:
       type: object
       required:
@@ -16936,6 +17104,8 @@ components:
 tags:
   - name: Authentication
     description: User authentication and session management
+  - name: Security
+    description: Login failure audit and auto-ban rules
   - name: API Keys
     description: API key management
   - name: Notifications

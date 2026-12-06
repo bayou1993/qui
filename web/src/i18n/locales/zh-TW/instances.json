@@ -63,7 +63,9 @@
       "basicAuthUsername": "基本認證使用者名稱",
       "basicAuthPassword": "基本認證密碼",
       "authType": "認證方式",
-      "authTypeDescription": "選擇 qui 連線 qBittorrent 時使用的認證方式。"
+      "authTypeDescription": "選擇 qui 連線 qBittorrent 時使用的認證方式。",
+      "clientType": "客戶端",
+      "clientTypeDescription": "選擇該實例使用的下載器後端。"
     },
     "placeholders": {
       "instanceName": "例如：主伺服器 或 家用 qBittorrent",
@@ -94,6 +96,10 @@
       "none": "無",
       "usernamePassword": "使用者名稱和密碼",
       "apiKey": "API 金鑰"
+    },
+    "clientType": {
+      "qbittorrent": "qBittorrent",
+      "transmission": "Transmission"
     },
     "sshAfterSave": "儲存後，可在實例設定中設定透過 SSH 存取該實例的檔案。",
     "addTitle": "新增實例",

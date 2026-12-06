@@ -44,6 +44,7 @@ const testInstanceSchema = `
 		ssh_tier TEXT NOT NULL DEFAULT 'sftp',
 		ssh_hardlink BOOLEAN,
 		public_peer_address TEXT NOT NULL DEFAULT '',
+		client_type TEXT NOT NULL DEFAULT 'qbittorrent',
 		FOREIGN KEY (name_id) REFERENCES string_pool(id),
 		FOREIGN KEY (host_id) REFERENCES string_pool(id),
 		FOREIGN KEY (username_id) REFERENCES string_pool(id),
@@ -76,7 +77,8 @@ const testInstanceSchema = `
 		i.ssh_host_key_encrypted,
 		i.ssh_tier,
 		i.ssh_hardlink,
-		i.public_peer_address
+		i.public_peer_address,
+		i.client_type
 	FROM instances i
 	LEFT JOIN string_pool sp_name ON i.name_id = sp_name.id
 	LEFT JOIN string_pool sp_host ON i.host_id = sp_host.id
@@ -191,7 +193,7 @@ func TestInstanceStoreWithHost(t *testing.T) {
 	_, err = db.ExecContext(ctx, testInstanceSchema)
 	require.NoError(t, err, "Failed to create test schema")
 
-	instance, err := store.Create(ctx, "Test Instance", "http://localhost:8080", "testuser", "testpass", nil, nil, false, nil)
+	instance, err := store.Create(ctx, "Test Instance", "http://localhost:8080", "testuser", "testpass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err, "Failed to create instance")
 	assert.Equal(t, "http://localhost:8080", instance.Host, "host should match")
 	assert.False(t, instance.TLSSkipVerify)
@@ -242,7 +244,7 @@ func TestInstanceStoreWithEmptyUsername(t *testing.T) {
 	_, err = db.ExecContext(ctx, `INSERT INTO string_pool (value) VALUES ('')`)
 	require.NoError(t, err, "Failed to insert empty string")
 
-	instance, err := store.Create(ctx, "Test Instance", "http://localhost:8080", "", "", nil, nil, false, nil)
+	instance, err := store.Create(ctx, "Test Instance", "http://localhost:8080", "", "", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err, "Failed to create instance with empty username")
 	assert.Empty(t, instance.Username, "username should be empty")
 	assert.Equal(t, "http://localhost:8080", instance.Host, "host should match")
@@ -280,7 +282,7 @@ func TestInstanceStoreEmptyUsernameSelfHealing(t *testing.T) {
 	_, err = db.ExecContext(ctx, testInstanceSchema)
 	require.NoError(t, err, "Failed to create test schema")
 
-	instance, err := store.Create(ctx, "Bypass Auth Instance", "http://localhost:8080", "", "", nil, nil, false, nil)
+	instance, err := store.Create(ctx, "Bypass Auth Instance", "http://localhost:8080", "", "", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err, "Create with empty username should work even when empty string not pre-inserted")
 	assert.Empty(t, instance.Username, "username should be empty")
 	password, err := store.GetDecryptedPassword(instance)
@@ -312,7 +314,7 @@ func TestInstanceStoreUpdateEmptyUsernameSelfHealing(t *testing.T) {
 	_, err = db.ExecContext(ctx, testInstanceSchema)
 	require.NoError(t, err, "Failed to create test schema")
 
-	instance, err := store.Create(ctx, "Regular Instance", "http://localhost:8080", "admin", "pass", nil, nil, false, nil)
+	instance, err := store.Create(ctx, "Regular Instance", "http://localhost:8080", "admin", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err, "Create with non-empty username should work")
 	assert.Equal(t, "admin", instance.Username, "username should be admin")
 
@@ -349,9 +351,9 @@ func TestInstanceStoreUpdateOrder(t *testing.T) {
 	_, err = db.ExecContext(ctx, testInstanceSchema)
 	require.NoError(t, err, "Failed to create test schema")
 
-	first, err := store.Create(ctx, "First", "http://first.local", "user1", "pass1", nil, nil, false, nil)
+	first, err := store.Create(ctx, "First", "http://first.local", "user1", "pass1", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
-	second, err := store.Create(ctx, "Second", "http://second.local", "user2", "pass2", nil, nil, false, nil)
+	second, err := store.Create(ctx, "Second", "http://second.local", "user2", "pass2", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	assert.Equal(t, 0, first.SortOrder)
@@ -396,7 +398,7 @@ func TestInstanceStoreAPIKeyAuth(t *testing.T) {
 	_, err = db.ExecContext(ctx, testInstanceSchema)
 	require.NoError(t, err, "Failed to create test schema")
 
-	instance, err := store.Create(ctx, "API Key Instance", "http://localhost:8080", "admin", "password", nil, nil, false, nil, "api-key-123")
+	instance, err := store.Create(ctx, "API Key Instance", "http://localhost:8080", "admin", "password", nil, nil, false, nil, "qbittorrent", "api-key-123")
 	require.NoError(t, err)
 	assert.Empty(t, instance.Username)
 
@@ -413,7 +415,7 @@ func TestInstanceStoreCreateWithoutAPIKeyLeavesEncryptedFieldEmpty(t *testing.T)
 	ctx := t.Context()
 	store := newInstanceStoreWithAPIKeySchema(t)
 
-	instance, err := store.Create(ctx, "Password Instance", "http://localhost:8080", "admin", "password", nil, nil, false, nil)
+	instance, err := store.Create(ctx, "Password Instance", "http://localhost:8080", "admin", "password", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	assert.Empty(t, instance.APIKeyEncrypted)
@@ -423,7 +425,7 @@ func TestInstanceStoreUpdatePreservesAPIKeyWhenOmitted(t *testing.T) {
 	ctx := t.Context()
 	store := newInstanceStoreWithAPIKeySchema(t)
 
-	instance, err := store.Create(ctx, "API Key Instance", "http://localhost:8080", "admin", "password", nil, nil, false, nil, "api-key-123")
+	instance, err := store.Create(ctx, "API Key Instance", "http://localhost:8080", "admin", "password", nil, nil, false, nil, "qbittorrent", "api-key-123")
 	require.NoError(t, err)
 
 	updated, err := store.Update(ctx, instance.ID, "Renamed Instance", "http://localhost:8080", "", "", nil, nil, nil)
@@ -438,7 +440,7 @@ func TestInstanceStoreUpdateClearsAPIKeyWhenEmptyStringProvided(t *testing.T) {
 	ctx := t.Context()
 	store := newInstanceStoreWithAPIKeySchema(t)
 
-	instance, err := store.Create(ctx, "API Key Instance", "http://localhost:8080", "admin", "password", nil, nil, false, nil, "api-key-123")
+	instance, err := store.Create(ctx, "API Key Instance", "http://localhost:8080", "admin", "password", nil, nil, false, nil, "qbittorrent", "api-key-123")
 	require.NoError(t, err)
 
 	apiKey := ""

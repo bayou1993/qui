@@ -352,7 +352,7 @@ func (r *seasonPackRig) blockPack(instanceID int) {
 
 func (r *seasonPackRig) addEpisodeInstance(name string) *models.Instance {
 	r.t.Helper()
-	inst, err := r.instances.Create(r.t.Context(), name, qbtstub.New(r.t, r.t.TempDir()).URL, "user", "pass", nil, nil, false, new(true))
+	inst, err := r.instances.Create(r.t.Context(), name, qbtstub.New(r.t, r.t.TempDir()).URL, "user", "pass", nil, nil, false, new(true), "qbittorrent")
 	require.NoError(r.t, err)
 	inst, err = r.instances.Update(r.t.Context(), inst.ID, inst.Name, inst.Host, inst.Username, "", nil, nil,
 		&models.InstanceUpdateParams{UseHardlinks: new(true), HardlinkBaseDir: new(filepath.Join(filepath.Dir(r.links), name))})

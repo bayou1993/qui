@@ -680,7 +680,7 @@ func newScanTestService(t *testing.T, version string, torrents map[string]qbt.To
 	db := testdb.NewMigratedSQLite(t, "reannounce-scan")
 	instances, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(t, err)
-	instance, err := instances.Create(t.Context(), "Reannounce stub", server.URL, "", "", nil, nil, false, new(true))
+	instance, err := instances.Create(t.Context(), "Reannounce stub", server.URL, "", "", nil, nil, false, new(true), "qbittorrent")
 	require.NoError(t, err)
 	pool, err := qbittorrent.NewClientPool(instances, models.NewInstanceErrorStore(db), time.Second)
 	require.NoError(t, err)

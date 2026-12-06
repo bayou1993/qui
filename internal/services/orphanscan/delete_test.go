@@ -462,11 +462,11 @@ func TestOrphanScan_RecoverStuckRuns_FailsEveryInterruptedRun(t *testing.T) {
 	if err != nil {
 		t.Fatalf("instance store: %v", err)
 	}
-	interrupted, err := instances.Create(ctx, "interrupted", "http://127.0.0.1:8080", "u", "p", nil, nil, false, nil)
+	interrupted, err := instances.Create(ctx, "interrupted", "http://127.0.0.1:8080", "u", "p", nil, nil, false, nil, "qbittorrent")
 	if err != nil {
 		t.Fatalf("create instance: %v", err)
 	}
-	previewed, err := instances.Create(ctx, "previewed", "http://127.0.0.1:8081", "u", "p", nil, nil, false, nil)
+	previewed, err := instances.Create(ctx, "previewed", "http://127.0.0.1:8081", "u", "p", nil, nil, false, nil, "qbittorrent")
 	if err != nil {
 		t.Fatalf("create instance: %v", err)
 	}

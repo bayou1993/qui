@@ -69,7 +69,7 @@ func newDirScanTestService(t *testing.T) (*Service, *models.DirScanStore, *model
 	instanceStore, err := models.NewInstanceStore(db, []byte("0123456789abcdef0123456789abcdef"))
 	require.NoError(t, err)
 	localAccess := true
-	instance, err := instanceStore.Create(ctx, "test", "http://localhost:8080", "", "", nil, nil, false, &localAccess)
+	instance, err := instanceStore.Create(ctx, "test", "http://localhost:8080", "", "", nil, nil, false, &localAccess, "qbittorrent")
 	require.NoError(t, err)
 
 	store := models.NewDirScanStore(db)

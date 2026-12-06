@@ -32,11 +32,11 @@ func newWebhookFixture(t *testing.T, host *webhookHost) *webhookFixture {
 	db := testdb.NewMigratedSQLite(t, "dirscan-remote-webhook")
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	remote, err := instances.Create(ctx, "remote", "http://localhost:8080", "", "", nil, nil, false, new(false))
+	remote, err := instances.Create(ctx, "remote", "http://localhost:8080", "", "", nil, nil, false, new(false), "qbittorrent")
 	require.NoError(t, err)
 	require.NoError(t, instances.SetSSHCredentials(ctx, remote.ID, "box.example", 22, "qui", sshtest.PrivateKey("")))
 	require.NoError(t, instances.SetHostKeyPin(ctx, remote.ID, "box.example", 22, sshtest.NewSigner().PublicKey().Marshal()))
-	local, err := instances.Create(ctx, "local", "http://localhost:8080", "", "", nil, nil, false, new(true))
+	local, err := instances.Create(ctx, "local", "http://localhost:8080", "", "", nil, nil, false, new(true), "qbittorrent")
 	require.NoError(t, err)
 
 	pool := fsops.NewPoolWithRemote(instances, localbackend.NewBackend(), func(*models.Instance) fsops.Backend { return host })

@@ -44,14 +44,14 @@ func newDiskRouter(t *testing.T, name, savePath string, localAccess bool) (*chi.
 	db := testdb.NewMigratedSQLite(t, name)
 	instanceStore, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(t, err)
-	instance, err := instanceStore.Create(t.Context(), name, server.URL, "", "", nil, nil, false, &localAccess)
+	instance, err := instanceStore.Create(t.Context(), name, server.URL, "", "", nil, nil, false, &localAccess, "qbittorrent")
 	require.NoError(t, err)
 
 	clientPool, err := quiqbt.NewClientPool(instanceStore, models.NewInstanceErrorStore(db), time.Second)
 	require.NoError(t, err)
 	t.Cleanup(func() { _ = clientPool.Close() })
 
-	handler := NewInstancesHandler(instanceStore, nil, nil, clientPool, quiqbt.NewSyncManager(clientPool, nil), nil, nil, nil)
+	handler := NewInstancesHandler(instanceStore, nil, nil, clientPool, quiqbt.NewSyncManager(clientPool, nil), nil, nil, nil, nil, nil)
 	handler.SetFilesystem(fsops.NewPool(instanceStore, local.NewBackend()))
 	t.Cleanup(handler.connectionTests.Wait)
 	router := chi.NewRouter()

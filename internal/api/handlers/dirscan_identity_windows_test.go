@@ -39,7 +39,7 @@ func TestWebhookTriggerScan_WindowsDirectoryIdentity(t *testing.T) {
 			db := testdb.NewMigratedSQLite(t, "windows-directory-identity")
 			instances, err := models.NewInstanceStore(db, []byte("0123456789abcdef0123456789abcdef"))
 			require.NoError(t, err)
-			instance, err := instances.Create(ctx, "synthetic", "http://localhost:8080", "", "", nil, nil, false, new(true))
+			instance, err := instances.Create(ctx, "synthetic", "http://localhost:8080", "", "", nil, nil, false, new(true), "qbittorrent")
 			require.NoError(t, err)
 			service, scan := newSingleDirScanRun(db, fsops.NewPool(instances, localbackend.NewBackend()))
 			created, err := service.CreateDirectory(ctx, &models.DirScanDirectory{

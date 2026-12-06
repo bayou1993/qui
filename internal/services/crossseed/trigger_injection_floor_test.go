@@ -82,7 +82,7 @@ func newFloorRig(t *testing.T) *floorRig {
 	db := testdb.NewMigratedSQLite(t, "crossseed-trigger-floor")
 	instances, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(t, err)
-	instance, err := instances.Create(ctx, "lib", stub.URL, "user", "pass", nil, nil, false, new(true))
+	instance, err := instances.Create(ctx, "lib", stub.URL, "user", "pass", nil, nil, false, new(true), "qbittorrent")
 	require.NoError(t, err)
 	clients, err := qbittorrent.NewClientPool(instances, models.NewInstanceErrorStore(db), time.Minute)
 	require.NoError(t, err)

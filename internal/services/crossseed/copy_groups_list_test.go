@@ -31,7 +31,7 @@ func TestCopyGroupsInTheListResponse(t *testing.T) {
 	for i, hash := range hashes {
 		stub.Add(qbtstub.Torrent{Hash: hash, Name: cgPack, SavePath: filepath.Join(root, fmt.Sprintf("tracker%d", i)), Files: []string{cgEpisode1, cgEpisode2}})
 	}
-	instance, err := instances.Create(ctx, "seedbox", stub.URL, "user", "pass", nil, nil, false, nil)
+	instance, err := instances.Create(ctx, "seedbox", stub.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	pool, err := qbittorrent.NewClientPool(instances, models.NewInstanceErrorStore(db), 60*time.Second)
 	require.NoError(t, err)

@@ -81,7 +81,7 @@ func TestAutomationApplyRuleNow(t *testing.T) {
 	db := testdb.NewMigratedSQLite(t, "automation-apply-rule-now")
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	instance, err := instances.Create(t.Context(), "test", "http://example.invalid", "", "", nil, nil, false, nil)
+	instance, err := instances.Create(t.Context(), "test", "http://example.invalid", "", "", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	store := models.NewAutomationStore(db)
 	rule, err := store.Create(t.Context(), &models.Automation{
@@ -130,7 +130,7 @@ func TestAutomationTrackerPattern(t *testing.T) {
 	db := testdb.NewMigratedSQLite(t, "automation-tracker-pattern")
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	instance, err := instances.Create(t.Context(), "test", "http://example.invalid", "", "", nil, nil, false, nil)
+	instance, err := instances.Create(t.Context(), "test", "http://example.invalid", "", "", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	handler := NewAutomationHandler(models.NewAutomationStore(db), nil, nil, nil, nil)
 	instanceID := strconv.Itoa(instance.ID)

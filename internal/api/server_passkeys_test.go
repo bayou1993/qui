@@ -117,7 +117,7 @@ func newPasskeyRig(t *testing.T) *passkeyRig {
 	t.Cleanup(func() { _ = clientPool.Close() })
 	syncManager := qbittorrent.NewSyncManager(clientPool, nil)
 
-	instance, err := instanceStore.Create(t.Context(), "stub", newQBittorrentStub(t).URL, "user", "pass", nil, nil, false, nil)
+	instance, err := instanceStore.Create(t.Context(), "stub", newQBittorrentStub(t).URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	backupStore := models.NewBackupStore(db)

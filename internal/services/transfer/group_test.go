@@ -78,7 +78,7 @@ func (r *rig) newCrossSeeds(name string) *crossSeeds {
 	r.t.Helper()
 	c := &crossSeeds{r: r, dir: r.t.TempDir()}
 	c.stub = qbtstub.New(r.t, c.dir)
-	inst, err := r.instances.Create(r.t.Context(), name, c.stub.URL, "", "", nil, nil, false, new(true))
+	inst, err := r.instances.Create(r.t.Context(), name, c.stub.URL, "", "", nil, nil, false, new(true), "qbittorrent")
 	require.NoError(r.t, err)
 	c.inst = inst
 	return c

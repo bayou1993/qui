@@ -27,9 +27,9 @@ func TestAutomationRuleWithATransferSaves(t *testing.T) {
 	db := testdb.NewMigratedSQLite(t, "automation-transfer")
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	source, err := instances.Create(t.Context(), "seedbox", "http://example.invalid", "", "", nil, nil, false, nil)
+	source, err := instances.Create(t.Context(), "seedbox", "http://example.invalid", "", "", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
-	target, err := instances.Create(t.Context(), "homelab", "http://example.invalid:8081", "", "", nil, nil, false, nil)
+	target, err := instances.Create(t.Context(), "homelab", "http://example.invalid:8081", "", "", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	store := models.NewAutomationStore(db)
 
@@ -93,7 +93,7 @@ func TestATransferRuleNeedsTheCrossSeedInstanceOfItsTargetInTheKeyLimit(t *testi
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
 	add := func(name, url string) int {
-		inst, err := instances.Create(t.Context(), name, url, "", "", nil, nil, false, nil)
+		inst, err := instances.Create(t.Context(), name, url, "", "", nil, nil, false, nil, "qbittorrent")
 		require.NoError(t, err)
 		return inst.ID
 	}

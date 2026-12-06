@@ -29,7 +29,7 @@ func TestInstanceCapabilitiesResponseByWebAPIVersion(t *testing.T) {
 			t.Parallel()
 			stub := qbtstub.New(t, "/data")
 			stub.WebAPIVersion = version
-			client, err := internalqbittorrent.NewClientWithTimeout(1, stub.URL, "user", "pass", "", nil, nil, false, 5*time.Second, 10*time.Second)
+			client, err := internalqbittorrent.NewClientWithTimeout(1, stub.URL, "user", "pass", "", nil, nil, false, 5*time.Second, 10*time.Second, "qbittorrent")
 			require.NoError(t, err)
 
 			body, err := json.Marshal(NewInstanceCapabilitiesResponse(client))
@@ -50,7 +50,7 @@ func TestFieldRequirementKeysMatchCapabilities(t *testing.T) {
 	for _, version := range []string{"2.9.3", "2.11.4", "2.15.1"} {
 		stub := qbtstub.New(t, "/data")
 		stub.WebAPIVersion = version
-		client, err := internalqbittorrent.NewClientWithTimeout(1, stub.URL, "user", "pass", "", nil, nil, false, 5*time.Second, 10*time.Second)
+		client, err := internalqbittorrent.NewClientWithTimeout(1, stub.URL, "user", "pass", "", nil, nil, false, 5*time.Second, 10*time.Second, "qbittorrent")
 		require.NoError(t, err)
 
 		body, err := json.Marshal(NewInstanceCapabilitiesResponse(client))

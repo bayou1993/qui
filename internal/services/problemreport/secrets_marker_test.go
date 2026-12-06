@@ -158,6 +158,10 @@ func (rig *markerRig) plantRows() {
 			end_at_first_download, first_downloader_only, holder, expires_at, state, created_at)
 			VALUES (?, ?, 'Show', '/data', '[]', 1, ?, 'own', 'owner', 'recipient', ?, ?, ?, '', ?, 'active', ?)`,
 			[]any{instance.ID, strings.Repeat("a", 40), strings.Repeat("b", 40), []byte("d4:infoe"), false, false, markerTime, markerTime}},
+		{`INSERT INTO ip_bans (ip, banned_at, banned_until, reason) VALUES ('192.0.2.99', ?, ?, 'test')`,
+			[]any{markerTime, markerTime.Add(time.Hour)}},
+		{`INSERT INTO login_failures (created_at, ip, username, user_agent, reason) VALUES (?, '192.0.2.99', 'someone', 'ua', 'test')`,
+			[]any{markerTime}},
 	} {
 		_, err := rig.db.ExecContext(ctx, insert.query, insert.args...)
 		require.NoError(t, err, insert.query)

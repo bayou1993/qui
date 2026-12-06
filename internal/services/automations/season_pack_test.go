@@ -23,7 +23,7 @@ func newSeasonPackInstanceStore(t *testing.T, active []bool) *models.InstanceSto
 	store, err := models.NewInstanceStore(testdb.NewMigratedSQLite(t, "season-pack"), make([]byte, 32))
 	require.NoError(t, err)
 	for i, isActive := range active {
-		inst, err := store.Create(t.Context(), fmt.Sprintf("inst-%d", i+1), "http://127.0.0.1:1", "", "", nil, nil, false, nil)
+		inst, err := store.Create(t.Context(), fmt.Sprintf("inst-%d", i+1), "http://127.0.0.1:1", "", "", nil, nil, false, nil, "qbittorrent")
 		require.NoError(t, err)
 		if !isActive {
 			_, err = store.SetActiveState(t.Context(), inst.ID, false)

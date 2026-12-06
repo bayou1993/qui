@@ -27,6 +27,7 @@ import (
 	"github.com/autobrr/qui/internal/api/sse"
 	"github.com/autobrr/qui/internal/auth"
 	"github.com/autobrr/qui/internal/backups"
+	"github.com/autobrr/qui/internal/clients"
 	"github.com/autobrr/qui/internal/config"
 	"github.com/autobrr/qui/internal/experimental"
 	"github.com/autobrr/qui/internal/fsops"
@@ -58,6 +59,7 @@ import (
 	"github.com/autobrr/qui/internal/services/transfer"
 	"github.com/autobrr/qui/internal/services/transferhistory"
 	"github.com/autobrr/qui/internal/sshpool"
+	"github.com/autobrr/qui/internal/transmission"
 	"github.com/autobrr/qui/internal/update"
 	"github.com/autobrr/qui/internal/web"
 	"github.com/autobrr/qui/internal/web/swagger"
@@ -85,6 +87,9 @@ type Server struct {
 	externalProgramService           *externalprograms.Service
 	clientPool                       *qbittorrent.ClientPool
 	syncManager                      *qbittorrent.SyncManager
+	torrentsSync                     clients.TorrentSync
+	clientRouter                     *clients.Router
+	transmissionManager              *transmission.Manager
 	licenseService                   *license.Service
 	updateService                    *update.Service
 	updateAvailability               update.Availability
@@ -105,6 +110,7 @@ type Server struct {
 	dashboardSettingsStore           *models.DashboardSettingsStore
 	updateSettingsStore              *models.UpdateSettingsStore
 	mcpSettingsStore                 *models.MCPSettingsStore
+	authSecurityStore                *models.AuthSecurityStore
 	whatsNewPromptStore              *models.WhatsNewPromptStore
 	clientSettingsStore              *models.ClientSettingsStore
 	themeSettingsStore               *models.ThemeSettingsStore
@@ -151,6 +157,9 @@ type Dependencies struct {
 	ExternalProgramService           *externalprograms.Service
 	ClientPool                       *qbittorrent.ClientPool
 	SyncManager                      *qbittorrent.SyncManager
+	TorrentsSync                     clients.TorrentSync
+	ClientRouter                     *clients.Router
+	TransmissionManager              *transmission.Manager
 	WebHandler                       *web.Handler
 	LicenseService                   *license.Service
 	UpdateService                    *update.Service
@@ -171,6 +180,7 @@ type Dependencies struct {
 	DashboardSettingsStore           *models.DashboardSettingsStore
 	UpdateSettingsStore              *models.UpdateSettingsStore
 	MCPSettingsStore                 *models.MCPSettingsStore
+	AuthSecurityStore                *models.AuthSecurityStore
 	WhatsNewPromptStore              *models.WhatsNewPromptStore
 	ClientSettingsStore              *models.ClientSettingsStore
 	ThemeSettingsStore               *models.ThemeSettingsStore
@@ -236,6 +246,9 @@ func NewServer(deps *Dependencies) *Server {
 		reannounceCache:                  deps.ReannounceCache,
 		clientPool:                       deps.ClientPool,
 		syncManager:                      deps.SyncManager,
+		torrentsSync:                     deps.TorrentsSync,
+		clientRouter:                     deps.ClientRouter,
+		transmissionManager:              deps.TransmissionManager,
 		licenseService:                   deps.LicenseService,
 		updateService:                    deps.UpdateService,
 		updateAvailability:               deps.UpdateAvailability,
@@ -257,6 +270,7 @@ func NewServer(deps *Dependencies) *Server {
 		dashboardSettingsStore:           deps.DashboardSettingsStore,
 		updateSettingsStore:              deps.UpdateSettingsStore,
 		mcpSettingsStore:                 deps.MCPSettingsStore,
+		authSecurityStore:                deps.AuthSecurityStore,
 		whatsNewPromptStore:              deps.WhatsNewPromptStore,
 		clientSettingsStore:              deps.ClientSettingsStore,
 		themeSettingsStore:               deps.ThemeSettingsStore,
@@ -305,7 +319,11 @@ func (s *Server) searchStreamRoute(r chi.Router, jackettHandler *handlers.Jacket
 }
 
 func (s *Server) newTorrentsHandler() *handlers.TorrentsHandler {
-	torrentsHandler := handlers.NewTorrentsHandler(s.syncManager, s.jackettService, s.instanceStore, s.crossSeedService)
+	torrentsBackend := s.torrentsSync
+	if torrentsBackend == nil {
+		torrentsBackend = s.syncManager
+	}
+	torrentsHandler := handlers.NewTorrentsHandler(s.syncManager, torrentsBackend, s.jackettService, s.instanceStore, s.crossSeedService)
 	torrentsHandler.SetInstallPaths(s.config)
 	return torrentsHandler
 }
@@ -458,11 +476,12 @@ func (s *Server) Handler() (*chi.Mux, error) {
 	r.Use(s.sessionManager.LoadAndSave)
 
 	healthHandler := handlers.NewHealthHandler()
-	authHandler, err := handlers.NewAuthHandler(s.authService, s.sessionManager, s.config.Config, s.instanceStore, s.clientPool, s.syncManager)
+	authHandler, err := handlers.NewAuthHandler(s.authService, s.sessionManager, s.config.Config, s.instanceStore, s.clientPool, s.syncManager, s.authSecurityStore)
 	if err != nil {
 		return nil, err
 	}
-	instancesHandler := handlers.NewInstancesHandler(s.instanceStore, s.instanceReannounce, s.reannounceCache, s.clientPool, s.syncManager, s.reannounceService, sshpool.NewDialer(s.instanceStore), s.sshPool)
+	securityHandler := handlers.NewSecurityHandler(s.authSecurityStore)
+	instancesHandler := handlers.NewInstancesHandler(s.instanceStore, s.instanceReannounce, s.reannounceCache, s.clientPool, s.syncManager, s.reannounceService, sshpool.NewDialer(s.instanceStore), s.sshPool, s.clientRouter, s.transmissionManager)
 	instancesHandler.SetOrphanScan(s.orphanScanService)
 	instancesHandler.SetCrossSeedRoutes(s.crossSeedRoutes)
 	instancesHandler.SetFilesystem(s.backendPool)
@@ -474,7 +493,7 @@ func (s *Server) Handler() (*chi.Mux, error) {
 	versionHandler := handlers.NewVersionHandler(s.updateService, s.whatsNewPromptStore, s.version, s.updateAvailability)
 	systemHandler := handlers.NewSystemHandler(s.updateAvailability, s.restarter, s.selfUpdater)
 	applicationHandler := handlers.NewApplicationHandler(s.config, s.experimental, s.problemReports, s.started)
-	qbittorrentInfoHandler := handlers.NewQBittorrentInfoHandler(s.clientPool)
+	qbittorrentInfoHandler := handlers.NewQBittorrentInfoHandler(s.clientPool, s.transmissionManager)
 	backupsHandler := handlers.NewBackupsHandler(s.backupService)
 	trackerIconHandler := handlers.NewTrackerIconHandler(s.trackerIconService)
 	peerClientIconHandler := handlers.NewPeerClientIconHandler(s.peerClientIconService)
@@ -596,6 +615,8 @@ func (s *Server) Handler() (*chi.Mux, error) {
 			r.With(browserOnly).Post("/auth/logout", authHandler.Logout)
 			r.Get("/auth/me", authHandler.GetCurrentUser)
 			r.With(browserOnly).Put("/auth/change-password", authHandler.ChangePassword)
+
+			r.With(browserOnly).Route("/security", securityHandler.Routes)
 
 			r.With(browserOnly).Route("/license", licenseHandler.Routes)
 

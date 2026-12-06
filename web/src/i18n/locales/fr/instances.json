@@ -63,7 +63,9 @@
       "basicAuthUsername": "Nom d'utilisateur Basic Auth",
       "basicAuthPassword": "Mot de passe Basic Auth",
       "authType": "Type d'authentification",
-      "authTypeDescription": "Sélectionnez comment qui doit s'authentifier auprès de qBittorrent."
+      "authTypeDescription": "Sélectionnez comment qui doit s'authentifier auprès de qBittorrent.",
+      "clientType": "Client",
+      "clientTypeDescription": "Sélectionnez le client torrent pour cette instance."
     },
     "placeholders": {
       "instanceName": "ex., Serveur principal ou qBittorrent Maison",
@@ -94,6 +96,10 @@
       "none": "Aucun",
       "usernamePassword": "Nom d'utilisateur et mot de passe",
       "apiKey": "Clé API"
+    },
+    "clientType": {
+      "qbittorrent": "qBittorrent",
+      "transmission": "Transmission"
     },
     "sshAfterSave": "L'accès SSH aux fichiers de l'instance se configure dans les paramètres de l'instance après l'enregistrement.",
     "addTitle": "Ajouter une instance",

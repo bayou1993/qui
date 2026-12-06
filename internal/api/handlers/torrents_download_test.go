@@ -66,6 +66,7 @@ func createInstanceStoreWithInstance(t *testing.T, hasLocalAccess bool) (*models
 		nil,
 		false,
 		&hasLocalAccess,
+		"qbittorrent",
 	)
 	require.NoError(t, err)
 	return instanceStore, instance.ID

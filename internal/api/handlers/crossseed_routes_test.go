@@ -75,7 +75,7 @@ func newRouteFixtureWithBackend(t *testing.T, backend fsops.Backend) *routeFixtu
 	})
 	sshPool := sshpool.NewPool(sshpool.NewDialer(instances))
 	t.Cleanup(sshPool.Close)
-	instancesHandler := NewInstancesHandler(instances, nil, nil, clientPool, nil, nil, sshpool.NewDialer(instances), sshPool)
+	instancesHandler := NewInstancesHandler(instances, nil, nil, clientPool, nil, nil, sshpool.NewDialer(instances), sshPool, nil, nil)
 	t.Cleanup(instancesHandler.connectionTests.Wait)
 	instancesHandler.SetCrossSeedRoutes(routes)
 	router.Route("/api/instances/{instanceID}", func(r chi.Router) {
@@ -120,7 +120,7 @@ func fakeQBittorrent(t *testing.T, version string) string {
 func (f *routeFixture) instance(name, host string, mode models.FilesystemMode) *models.Instance {
 	f.t.Helper()
 	ctx := f.t.Context()
-	instance, err := f.instances.Create(ctx, name, host, "admin", "password", nil, nil, false, new(mode == models.FilesystemModeLocal))
+	instance, err := f.instances.Create(ctx, name, host, "admin", "password", nil, nil, false, new(mode == models.FilesystemModeLocal), "qbittorrent")
 	require.NoError(f.t, err)
 	if mode == models.FilesystemModeRemote {
 		require.NoError(f.t, f.instances.SetSSHCredentials(ctx, instance.ID, "box.example", 22, "qui", sshtest.PrivateKey("")))

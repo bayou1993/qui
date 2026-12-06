@@ -37,7 +37,7 @@ func TestService_WindowsDirectoryIdentity(t *testing.T) {
 			db := testdb.NewMigratedSQLite(t, "dirscan-windows-identity")
 			instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 			require.NoError(t, err)
-			instance, err := instances.Create(t.Context(), "synthetic", "http://localhost:8080", "", "", nil, nil, false, nil)
+			instance, err := instances.Create(t.Context(), "synthetic", "http://localhost:8080", "", "", nil, nil, false, nil, "qbittorrent")
 			require.NoError(t, err)
 			service := NewService(DefaultConfig(), models.NewDirScanStore(db), nil, nil, nil, nil, nil, nil, fsops.NewPool(instances, localbackend.NewBackend()), nil)
 			_, err = service.CreateDirectory(t.Context(), &models.DirScanDirectory{
@@ -75,7 +75,7 @@ func TestService_WindowsMissingDirectoryIdentity(t *testing.T) {
 			db := testdb.NewMigratedSQLite(t, "dirscan-windows-identity")
 			instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 			require.NoError(t, err)
-			instance, err := instances.Create(t.Context(), "synthetic", "http://localhost:8080", "", "", nil, nil, false, nil)
+			instance, err := instances.Create(t.Context(), "synthetic", "http://localhost:8080", "", "", nil, nil, false, nil, "qbittorrent")
 			require.NoError(t, err)
 			service := NewService(DefaultConfig(), models.NewDirScanStore(db), nil, nil, nil, nil, nil, nil, fsops.NewPool(instances, localbackend.NewBackend()), nil)
 			_, err = service.CreateDirectory(t.Context(), &models.DirScanDirectory{
@@ -129,7 +129,7 @@ func TestService_WindowsCaseSensitiveDirectoryIdentity(t *testing.T) {
 	db := testdb.NewMigratedSQLite(t, "dirscan-windows-identity")
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	instance, err := instances.Create(t.Context(), "synthetic", "http://localhost:8080", "", "", nil, nil, false, nil)
+	instance, err := instances.Create(t.Context(), "synthetic", "http://localhost:8080", "", "", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	service := NewService(DefaultConfig(), models.NewDirScanStore(db), nil, nil, nil, nil, nil, nil, fsops.NewPool(instances, localbackend.NewBackend()), nil)
 	_, err = service.CreateDirectory(t.Context(), &models.DirScanDirectory{Path: first, TargetInstanceID: instance.ID, ScanIntervalMinutes: 60})

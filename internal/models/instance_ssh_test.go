@@ -50,7 +50,7 @@ func newSSHTestStore(t *testing.T) (*InstanceStore, context.Context) {
 func newSSHTestInstance(t *testing.T, store *InstanceStore, name string) *Instance {
 	t.Helper()
 
-	instance, err := store.Create(t.Context(), name, "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+	instance, err := store.Create(t.Context(), name, "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	return instance
 }

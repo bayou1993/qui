@@ -63,7 +63,9 @@
       "basicAuthUsername": "Базове ім'я користувача авторизації",
       "basicAuthPassword": "Базовий пароль авторизації",
       "authType": "Тип автентифікації",
-      "authTypeDescription": "Виберіть спосіб автентифікації qui для qBittorrent."
+      "authTypeDescription": "Виберіть спосіб автентифікації qui для qBittorrent.",
+      "clientType": "Клієнт",
+      "clientTypeDescription": "Виберіть бекенд торент-клієнта для цього екземпляра."
     },
     "placeholders": {
       "instanceName": "наприклад, Головний сервер або Домашній qBittorrent",
@@ -94,6 +96,10 @@
       "none": "Немає",
       "usernamePassword": "Ім'я користувача та пароль",
       "apiKey": "Ключ API"
+    },
+    "clientType": {
+      "qbittorrent": "qBittorrent",
+      "transmission": "Transmission"
     },
     "sshAfterSave": "Доступ через SSH до файлів екземпляра налаштовується в налаштуваннях екземпляра після збереження.",
     "addTitle": "Додати екземпляр",

@@ -120,7 +120,7 @@ func TestPeerSyncManagerTorrentRemoval(t *testing.T) {
 		}
 	}))
 	defer srv.Close()
-	client, err := NewClientWithTimeout(1, srv.URL, "", "", "", nil, nil, false, time.Second, time.Second)
+	client, err := NewClientWithTimeout(1, srv.URL, "", "", "", nil, nil, false, time.Second, time.Second, "qbittorrent")
 	require.NoError(t, err)
 	defer client.optimisticUpdates.Close()
 	require.NoError(t, client.SyncOwner().Sync(t.Context()))
@@ -391,7 +391,7 @@ func TestNewClientWithTimeoutRejectsLoginCookiesWithoutVerifiedSessionMarker(t *
 	}))
 	defer srv.Close()
 
-	client, err := NewClientWithTimeout(1, srv.URL, "user", "pass", "", nil, nil, true, time.Second, 60*time.Second)
+	client, err := NewClientWithTimeout(1, srv.URL, "user", "pass", "", nil, nil, true, time.Second, 60*time.Second, "qbittorrent")
 
 	require.Error(t, err)
 	require.Nil(t, client)
@@ -425,7 +425,7 @@ func TestNewClientWithTimeoutToleratesSlowCapabilitiesFetch(t *testing.T) {
 	}))
 	defer srv.Close()
 
-	client, err := newClient(ctx, 1, srv.URL, "user", "pass", "", nil, nil, true, 60*time.Second)
+	client, err := newClient(ctx, 1, srv.URL, "user", "pass", "", nil, nil, true, 60*time.Second, "qbittorrent")
 
 	require.NoError(t, err, "transient capability fetch failures must not block client creation")
 	require.NotNil(t, client)
@@ -455,7 +455,7 @@ func TestNewClientWithTimeoutTransportIndependentOfLoginBudget(t *testing.T) {
 	}))
 	defer srv.Close()
 
-	client, err := NewClientWithTimeout(1, srv.URL, "user", "pass", "", nil, nil, true, 3*time.Second, 60*time.Second)
+	client, err := NewClientWithTimeout(1, srv.URL, "user", "pass", "", nil, nil, true, 3*time.Second, 60*time.Second, "qbittorrent")
 
 	require.NoError(t, err)
 	require.Equal(t, 60*time.Second, client.api.GetHTTPClient().Timeout, "transport timeout must come from the pool, not the creation budget")
@@ -762,7 +762,7 @@ func TestNewClientWithTimeoutEnablesBulkTrackerFetch(t *testing.T) {
 			}))
 			defer srv.Close()
 
-			client, err := NewClientWithTimeout(1, srv.URL, "user", "pass", "", nil, nil, true, time.Second, 60*time.Second)
+			client, err := NewClientWithTimeout(1, srv.URL, "user", "pass", "", nil, nil, true, time.Second, 60*time.Second, "qbittorrent")
 			require.NoError(t, err)
 
 			torrents := []*qbt.Torrent{{Hash: "aaa"}, {Hash: "bbb"}, {Hash: "ccc"}}
@@ -801,7 +801,7 @@ func TestHealthCheckRetriesCapabilitiesUntilLoaded(t *testing.T) {
 	}))
 	defer srv.Close()
 
-	client, err := NewClientWithTimeout(1, srv.URL, "user", "pass", "", nil, nil, true, time.Second, 60*time.Second)
+	client, err := NewClientWithTimeout(1, srv.URL, "user", "pass", "", nil, nil, true, time.Second, 60*time.Second, "qbittorrent")
 	require.NoError(t, err, "a transient capability failure must not block client creation")
 	require.Empty(t, client.GetWebAPIVersion())
 	require.False(t, client.trackerManager().SupportsIncludeTrackers())

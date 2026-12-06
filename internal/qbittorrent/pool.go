@@ -373,7 +373,7 @@ func (cp *ClientPool) createClientWithTimeout(ctx context.Context, instanceID in
 		basicPassword = &decryptedBasicPassword
 	}
 
-	client, err := NewClientWithTimeout(instanceID, instance.Host, instance.Username, password, apiKey, instance.BasicUsername, basicPassword, instance.TLSSkipVerify, timeout, cp.clientTimeout)
+	client, err := NewClientWithTimeout(instanceID, instance.Host, instance.Username, password, apiKey, instance.BasicUsername, basicPassword, instance.TLSSkipVerify, timeout, cp.clientTimeout, instance.ClientType)
 	if err != nil {
 		cp.trackFailure(instanceID, err)
 		return nil, fmt.Errorf("failed to create client: %w", err)
@@ -395,8 +395,10 @@ func (cp *ClientPool) createClientWithTimeout(ctx context.Context, instanceID in
 		client.SetTorrentAddedHandler(addedHandler)
 	}
 
-	if err := client.StartSyncManager(ctx); err != nil {
-		log.Warn().Err(err).Int("instanceID", instanceID).Msg("Failed to start sync manager")
+	if instance.ClientType != "transmission" {
+		if err := client.StartSyncManager(ctx); err != nil {
+			log.Warn().Err(err).Int("instanceID", instanceID).Msg("Failed to start sync manager")
+		}
 	}
 
 	cp.mu.RLock()

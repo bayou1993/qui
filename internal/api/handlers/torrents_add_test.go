@@ -42,7 +42,7 @@ type jackettResponse struct {
 func TestAddTorrentHandler_InvalidIndexerID_Returns400(t *testing.T) {
 	t.Parallel()
 
-	handler := NewTorrentsHandler(nil, nil, nil, nil)
+	handler := NewTorrentsHandler(nil, nil, nil, nil, nil)
 
 	body := &bytes.Buffer{}
 	writer := multipart.NewWriter(body)
@@ -68,7 +68,7 @@ func TestAddTorrentHandler_InvalidIndexerID_Returns400(t *testing.T) {
 func TestAddTorrentHandler_ZeroIndexerID_Returns400(t *testing.T) {
 	t.Parallel()
 
-	handler := NewTorrentsHandler(nil, nil, nil, nil)
+	handler := NewTorrentsHandler(nil, nil, nil, nil, nil)
 
 	body := &bytes.Buffer{}
 	writer := multipart.NewWriter(body)
@@ -93,7 +93,7 @@ func TestAddTorrentHandler_ZeroIndexerID_Returns400(t *testing.T) {
 func TestAddTorrentHandler_JackettServiceUnavailable_Returns503(t *testing.T) {
 	t.Parallel()
 
-	handler := NewTorrentsHandler(nil, nil, nil, nil)
+	handler := NewTorrentsHandler(nil, nil, nil, nil, nil)
 
 	body := &bytes.Buffer{}
 	writer := multipart.NewWriter(body)
@@ -118,7 +118,7 @@ func TestAddTorrentHandler_JackettServiceUnavailable_Returns503(t *testing.T) {
 func TestAddTorrentHandler_NoURLsOrFiles_Returns400(t *testing.T) {
 	t.Parallel()
 
-	handler := NewTorrentsHandler(nil, nil, nil, nil)
+	handler := NewTorrentsHandler(nil, nil, nil, nil, nil)
 
 	body := &bytes.Buffer{}
 	writer := multipart.NewWriter(body)
@@ -141,7 +141,7 @@ func TestAddTorrentHandler_NoURLsOrFiles_Returns400(t *testing.T) {
 func TestAddTorrentHandler_InvalidInstanceID_Returns400(t *testing.T) {
 	t.Parallel()
 
-	handler := NewTorrentsHandler(nil, nil, nil, nil)
+	handler := NewTorrentsHandler(nil, nil, nil, nil, nil)
 
 	body := &bytes.Buffer{}
 	writer := multipart.NewWriter(body)

@@ -61,9 +61,9 @@ func newHelperLinkRig(t *testing.T, routed bool) *helperLinkRig {
 	db := testdb.NewMigratedSQLite(t, "hardlink-helper")
 	instances, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(t, err)
-	sourceInstance, err := instances.Create(ctx, "lib", sourceQbit.URL, "", "", nil, nil, false, new(true))
+	sourceInstance, err := instances.Create(ctx, "lib", sourceQbit.URL, "", "", nil, nil, false, new(true), "qbittorrent")
 	require.NoError(t, err)
-	otherInstance, err := instances.Create(ctx, "seeds", otherQbit.URL, "", "", nil, nil, false, new(true))
+	otherInstance, err := instances.Create(ctx, "seeds", otherQbit.URL, "", "", nil, nil, false, new(true), "qbittorrent")
 	require.NoError(t, err)
 
 	clients, err := qbittorrent.NewClientPool(instances, models.NewInstanceErrorStore(db), time.Second)

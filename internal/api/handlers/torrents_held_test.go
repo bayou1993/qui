@@ -217,7 +217,7 @@ func newGatedHandler(t *testing.T, torrents []qbt.Torrent, hold func(store *tran
 	}))
 	t.Cleanup(srv.Close)
 
-	instance, err := instanceStore.Create(t.Context(), "alpha", srv.URL, "user", "pass", nil, nil, false, nil)
+	instance, err := instanceStore.Create(t.Context(), "alpha", srv.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	client := newStaleCachedClient(t, srv.URL, torrents)
@@ -229,7 +229,7 @@ func newGatedHandler(t *testing.T, torrents []qbt.Torrent, hold func(store *tran
 	hold(store, instance.ID)
 	syncManager := qbittorrent.NewSyncManager(clientPool, nil)
 	syncManager.SetHolds(store)
-	return NewTorrentsHandler(syncManager, nil, instanceStore, nil), instance.ID, &mutated
+	return NewTorrentsHandler(syncManager, syncManager, nil, instanceStore, nil), instance.ID, &mutated
 }
 
 func TestBulkAction_RefusesDeleteAndMoveOfHeldHybridTorrentsByOtherHash(t *testing.T) {
@@ -339,7 +339,7 @@ func TestRespondIfHeld_RefreshesAStaleSnapshotOrFailsClosedWhenTheSyncFails(t *t
 		}))
 		t.Cleanup(srv.Close)
 
-		instance, err := instanceStore.Create(t.Context(), "alpha", srv.URL, "user", "pass", nil, nil, false, nil)
+		instance, err := instanceStore.Create(t.Context(), "alpha", srv.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 		require.NoError(t, err)
 		testutil.SetUnexportedField(t, clientPool, "clients", map[int]*qbittorrent.Client{
 			instance.ID: newStaleCachedClient(t, srv.URL, nil),
@@ -355,7 +355,7 @@ func TestRespondIfHeld_RefreshesAStaleSnapshotOrFailsClosedWhenTheSyncFails(t *t
 
 		syncManager := qbittorrent.NewSyncManager(clientPool, nil)
 		syncManager.SetHolds(store)
-		handler := NewTorrentsHandler(syncManager, nil, instanceStore, nil)
+		handler := NewTorrentsHandler(syncManager, syncManager, nil, instanceStore, nil)
 
 		rec := httptest.NewRecorder()
 		handler.BulkAction(rec, newTorrentFieldRequest(t, instance.ID, map[string]any{
@@ -394,7 +394,7 @@ func TestRespondIfHeld_RefreshesAStaleSnapshotOrFailsClosedWhenTheSyncFails(t *t
 		}))
 		t.Cleanup(srv.Close)
 
-		instance, err := instanceStore.Create(t.Context(), "alpha", srv.URL, "user", "pass", nil, nil, false, nil)
+		instance, err := instanceStore.Create(t.Context(), "alpha", srv.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 		require.NoError(t, err)
 		testutil.SetUnexportedField(t, clientPool, "clients", map[int]*qbittorrent.Client{
 			instance.ID: newStaleCachedClient(t, srv.URL, nil),
@@ -410,7 +410,7 @@ func TestRespondIfHeld_RefreshesAStaleSnapshotOrFailsClosedWhenTheSyncFails(t *t
 
 		syncManager := qbittorrent.NewSyncManager(clientPool, nil)
 		syncManager.SetHolds(store)
-		handler := NewTorrentsHandler(syncManager, nil, instanceStore, nil)
+		handler := NewTorrentsHandler(syncManager, syncManager, nil, instanceStore, nil)
 
 		rec := httptest.NewRecorder()
 		handler.BulkAction(rec, newTorrentFieldRequest(t, instance.ID, map[string]any{

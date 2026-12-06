@@ -24,7 +24,7 @@ func TestGetTorrentField_ReaderWithNoAudienceGetsMagnetsHiddenAndOtherFieldsPlai
 	instanceStore, syncManager, instanceIDs := createTorrentFieldTestHarness(t, map[string][]qbt.Torrent{
 		"alpha": {{Name: "Alpha", Hash: "aaa0000000000000000000000000000000000000", MagnetURI: magnet}},
 	})
-	handler := NewTorrentsHandler(syncManager, nil, instanceStore, nil)
+	handler := NewTorrentsHandler(syncManager, syncManager, nil, instanceStore, nil)
 	noAudience := context.WithValue(context.Background(), ctxkeys.NoAudience, true)
 
 	for _, tc := range []struct {

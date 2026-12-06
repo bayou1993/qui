@@ -39,7 +39,7 @@ func newFuzzWriteStubService(t *testing.T, template string, torrents []stubTorre
 
 	instanceStore, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(t, err)
-	instance, err := instanceStore.Create(t.Context(), "stub", stub.url, "", "", nil, nil, false, new(stub.localFS))
+	instance, err := instanceStore.Create(t.Context(), "stub", stub.url, "", "", nil, nil, false, new(stub.localFS), "qbittorrent")
 	require.NoError(t, err)
 	clearHardlinkIndex := func() {
 		globalHardlinkIndexCache.mu.Lock()

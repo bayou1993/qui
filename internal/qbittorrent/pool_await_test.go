@@ -115,7 +115,7 @@ func TestSyncManager_AwaitDirectoryContent_ConnectsAnInstanceThatHasNoClientYet(
 	t.Cleanup(srv.Close)
 	pool := setupTestPool(t)
 	t.Cleanup(func() { _ = pool.Close() })
-	inst, err := pool.instanceStore.Create(t.Context(), "seeds", srv.URL, "user", "pass", nil, nil, false, nil)
+	inst, err := pool.instanceStore.Create(t.Context(), "seeds", srv.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	content, err := (&SyncManager{clientPool: pool}).AwaitDirectoryContent(t.Context(), inst.ID, "/seeds", "dirs")

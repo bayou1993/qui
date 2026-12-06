@@ -28,6 +28,7 @@ import (
 type passwordAuthRig struct {
 	*AuthHandler
 	warmed chan error
+	store  *models.AuthSecurityStore
 }
 
 type emptyWarmupStore struct {
@@ -75,12 +76,14 @@ func newPasswordAuthHandler(t *testing.T) *passwordAuthRig {
 	instanceStore, err := models.NewInstanceStore(emptyWarmupStore{Querier: db, warmed: warmed}, []byte("0123456789abcdef0123456789abcdef"))
 	require.NoError(t, err)
 
-	return &passwordAuthRig{warmed: warmed, AuthHandler: &AuthHandler{
+	securityStore := models.NewAuthSecurityStore(db)
+
+	return &passwordAuthRig{warmed: warmed, store: securityStore, AuthHandler: &AuthHandler{
 		authService:    authService,
 		sessionManager: scs.New(),
 		config:         &domain.Config{},
 		instanceStore:  instanceStore,
-		loginLimiter:   newLoginLimiter(),
+		securityStore:  securityStore,
 	}}
 }
 
@@ -141,8 +144,8 @@ func TestLoginLimitsFailedPasswordAttempts(t *testing.T) {
 		assert.Equal(t, http.StatusUnauthorized, h.postLogin(t, "application/json", wrong).Code, "attempt %d", i+1)
 	}
 
-	assert.Equal(t, http.StatusTooManyRequests, h.postLogin(t, "application/json", wrong).Code)
-	assert.Equal(t, http.StatusTooManyRequests, h.postLogin(t, "application/json", right).Code)
+	assert.Equal(t, http.StatusLocked, h.postLogin(t, "application/json", wrong).Code)
+	assert.Equal(t, http.StatusLocked, h.postLogin(t, "application/json", right).Code)
 }
 
 func TestLoginLimitHoldsUnderParallelAttempts(t *testing.T) {
@@ -156,9 +159,14 @@ func TestLoginLimitHoldsUnderParallelAttempts(t *testing.T) {
 	}
 	got := map[int]int{}
 	for range 6 {
-		got[<-codes]++
+		code := <-codes
+		assert.Contains(t, []int{http.StatusUnauthorized, http.StatusLocked}, code)
+		got[code]++
 	}
-	assert.Equal(t, map[int]int{http.StatusUnauthorized: 5, http.StatusTooManyRequests: 1}, got)
+
+	bans, err := h.store.ListBans(t.Context())
+	require.NoError(t, err)
+	require.Len(t, bans, 1, "six parallel failures produce exactly one ban")
 }
 
 func TestChangePasswordEndsEverySession(t *testing.T) {

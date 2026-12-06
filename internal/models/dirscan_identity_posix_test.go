@@ -36,7 +36,7 @@ func TestDirScanStore_CaseDistinctDirectories(t *testing.T) {
 			db := setupDirScanTestDB(t)
 			instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 			require.NoError(t, err)
-			instance, err := instances.Create(t.Context(), "synthetic", "http://localhost:8080", "", "", nil, nil, false, nil)
+			instance, err := instances.Create(t.Context(), "synthetic", "http://localhost:8080", "", "", nil, nil, false, nil, "qbittorrent")
 			require.NoError(t, err)
 			store := models.NewDirScanStore(db)
 			_, err = store.CreateDirectory(t.Context(), &models.DirScanDirectory{

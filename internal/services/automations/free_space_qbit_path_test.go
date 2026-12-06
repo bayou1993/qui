@@ -68,7 +68,7 @@ func newQbitPathInstance(t *testing.T, name, host string) (*qbittorrent.SyncMana
 	db := testdb.NewMigratedSQLite(t, name)
 	instanceStore, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(t, err)
-	instance, err := instanceStore.Create(t.Context(), name, host, "", "", nil, nil, false, nil)
+	instance, err := instanceStore.Create(t.Context(), name, host, "", "", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	clientPool, err := qbittorrent.NewClientPool(instanceStore, models.NewInstanceErrorStore(db), time.Second)

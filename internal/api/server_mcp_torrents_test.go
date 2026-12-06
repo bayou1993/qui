@@ -114,7 +114,7 @@ type torrentListRig struct {
 func newTorrentListRig(t *testing.T, webAPI string, setup ...func(*Dependencies)) *torrentListRig {
 	t.Helper()
 	rig := &torrentListRig{permissionRig: newPermissionRig(t, setup...), writes: &qbitWrites{}}
-	instance, err := rig.deps.InstanceStore.Create(t.Context(), "stub", startListQBittorrent(t, webAPI, rig.writes).URL, "admin", "secret", nil, nil, false, nil)
+	instance, err := rig.deps.InstanceStore.Create(t.Context(), "stub", startListQBittorrent(t, webAPI, rig.writes).URL, "admin", "secret", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	require.Equal(t, 1, instance.ID)
 	return rig

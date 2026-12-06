@@ -55,9 +55,9 @@ func runPendingDeleteStore(t *testing.T, db *database.DB) {
 
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	first, err := instances.Create(ctx, "first", "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+	first, err := instances.Create(ctx, "first", "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
-	second, err := instances.Create(ctx, "second", "http://localhost:8081", "user", "pass", nil, nil, false, nil)
+	second, err := instances.Create(ctx, "second", "http://localhost:8081", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	rules := models.NewAutomationStore(db)
 	ruleA := pendingDeleteRule(t, rules, first.ID, "a")
@@ -138,9 +138,9 @@ func runPendingDeleteWaitPerInstance(t *testing.T, db *database.DB) {
 
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	first, err := instances.Create(ctx, "first", "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+	first, err := instances.Create(ctx, "first", "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
-	second, err := instances.Create(ctx, "second", "http://localhost:8081", "user", "pass", nil, nil, false, nil)
+	second, err := instances.Create(ctx, "second", "http://localhost:8081", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	rule := pendingDeleteRule(t, models.NewAutomationStore(db), first.ID, "a")
 
@@ -175,7 +175,7 @@ func TestPendingDeleteStoreWritesNoLineWhenTheCommitFails(t *testing.T) {
 	db := testdb.NewMigratedSQLite(t, "pending-deletes-rollback")
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	instance, err := instances.Create(t.Context(), "first", "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+	instance, err := instances.Create(t.Context(), "first", "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	rule := pendingDeleteRule(t, models.NewAutomationStore(db), instance.ID, "a")
 

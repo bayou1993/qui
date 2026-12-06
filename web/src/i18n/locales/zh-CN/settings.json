@@ -476,6 +476,69 @@
       }
     }
   },
+  "loginSecurity": {
+    "title": "登录安全",
+    "description": "封禁失败登录过多的 IP 地址。",
+    "rules": {
+      "autoBan": {
+        "label": "自动封禁 IP",
+        "description": "封禁达到失败次数上限的 IP 地址。"
+      },
+      "maxFailures": {
+        "label": "失败登录次数",
+        "description": "多少次失败登录触发封禁。"
+      },
+      "windowMinutes": {
+        "label": "统计窗口（分钟）",
+        "description": "失败登录往前统计多久。"
+      },
+      "banMinutes": {
+        "label": "封禁时长（分钟）",
+        "description": "被封禁的 IP 地址保持多久。"
+      },
+      "save": "保存规则",
+      "validation": {
+        "number": "请输入整数。",
+        "range": "请输入 {{min}} 到 {{max}} 之间的整数。"
+      }
+    },
+    "failures": {
+      "title": "失败登录",
+      "description": "最近 100 次失败登录。",
+      "clear": "清空",
+      "empty": "没有记录的失败登录。",
+      "columns": {
+        "time": "时间",
+        "ip": "IP 地址",
+        "username": "用户名",
+        "reason": "原因"
+      },
+      "toasts": {
+        "cleared": "已清空失败登录",
+        "failed": "清空失败登录失败"
+      }
+    },
+    "bans": {
+      "title": "封禁",
+      "description": "当前被封禁的 IP 地址。",
+      "unban": "解封",
+      "empty": "没有封禁的 IP 地址。",
+      "columns": {
+        "ip": "IP 地址",
+        "bannedUntil": "封禁至",
+        "reason": "原因",
+        "actions": "操作"
+      },
+      "toasts": {
+        "removed": "已解封",
+        "failed": "解封失败"
+      }
+    },
+    "toasts": {
+      "rulesSaved": "登录规则已保存",
+      "rulesSaveFailed": "保存登录规则失败"
+    }
+  },
   "logs": {
     "description": "查看实时日志并配置日志设置",
     "configuration": {

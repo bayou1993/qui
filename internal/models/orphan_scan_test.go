@@ -20,7 +20,7 @@ func TestOrphanScanStore_CompletionRequiresWarning(t *testing.T) {
 	db := testdb.NewMigratedSQLite(t, "orphan-completion")
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	instance, err := instances.Create(ctx, "test", "http://example.invalid", "user", "pass", nil, nil, false, nil)
+	instance, err := instances.Create(ctx, "test", "http://example.invalid", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	store := models.NewOrphanScanStore(db)
 	runID, err := store.CreateRunIfNoActive(ctx, instance.ID, "manual")
@@ -73,7 +73,7 @@ func runFilesystemModeRoundTrip(t *testing.T, newDB func(testing.TB, string) *da
 	db := newDB(t, "orphan-filesystem-mode")
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	instance, err := instances.Create(ctx, "test", "http://example.invalid", "user", "pass", nil, nil, false, nil)
+	instance, err := instances.Create(ctx, "test", "http://example.invalid", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	store := models.NewOrphanScanStore(db)
 
@@ -139,7 +139,7 @@ func runLegacyRunBackfill(t *testing.T, newDB func(testing.TB, string) *database
 	db := newDB(t, "orphan-legacy-mode")
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	instance, err := instances.Create(ctx, "test", "http://example.invalid", "user", "pass", nil, nil, false, nil)
+	instance, err := instances.Create(ctx, "test", "http://example.invalid", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	var runID int64
@@ -161,7 +161,7 @@ func TestOrphanScanStore_FailPreviewReadyRunLeavesOtherStatusesAlone(t *testing.
 	db := testdb.NewMigratedSQLite(t, "orphan-fail-preview")
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	instance, err := instances.Create(ctx, "test", "http://example.invalid", "user", "pass", nil, nil, false, nil)
+	instance, err := instances.Create(ctx, "test", "http://example.invalid", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	store := models.NewOrphanScanStore(db)
 	runID, err := store.CreateRunIfNoActive(ctx, instance.ID, "manual")
@@ -202,7 +202,7 @@ func runRemotePreviewReplacement(t *testing.T, newDB func(testing.TB, string) *d
 	require.NoError(t, err)
 	store := models.NewOrphanScanStore(db)
 	newInstance := func() int {
-		instance, err := instances.Create(ctx, "test", "http://example.invalid", "user", "pass", nil, nil, false, nil)
+		instance, err := instances.Create(ctx, "test", "http://example.invalid", "user", "pass", nil, nil, false, nil, "qbittorrent")
 		require.NoError(t, err)
 		return instance.ID
 	}
@@ -329,7 +329,7 @@ func runLastFinishedScan(t *testing.T, newDB func(testing.TB, string) *database.
 	db := newDB(t, "orphan-last-finished")
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	instance, err := instances.Create(ctx, "test", "http://example.invalid", "user", "pass", nil, nil, false, nil)
+	instance, err := instances.Create(ctx, "test", "http://example.invalid", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	store := models.NewOrphanScanStore(db)
 	insert := func(status, startedAt string, completedAt any) int64 {
@@ -382,9 +382,9 @@ func runRemotePreviewRunIDs(t *testing.T, newDB func(testing.TB, string) *databa
 	db := newDB(t, "orphan-remote-preview-ids")
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	instance, err := instances.Create(ctx, "test", "http://example.invalid", "user", "pass", nil, nil, false, nil)
+	instance, err := instances.Create(ctx, "test", "http://example.invalid", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
-	other, err := instances.Create(ctx, "other", "http://example.invalid", "user", "pass", nil, nil, false, nil)
+	other, err := instances.Create(ctx, "other", "http://example.invalid", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	store := models.NewOrphanScanStore(db)
 
@@ -421,9 +421,9 @@ func runHasDeletingRun(t *testing.T, newDB func(testing.TB, string) *database.DB
 	db := newDB(t, "orphan-has-deleting")
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	instance, err := instances.Create(ctx, "test", "http://example.invalid", "user", "pass", nil, nil, false, nil)
+	instance, err := instances.Create(ctx, "test", "http://example.invalid", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
-	other, err := instances.Create(ctx, "other", "http://example.invalid", "user", "pass", nil, nil, false, nil)
+	other, err := instances.Create(ctx, "other", "http://example.invalid", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	store := models.NewOrphanScanStore(db)
 
@@ -460,7 +460,7 @@ func runListRunsScanPathCount(t *testing.T, newDB func(testing.TB, string) *data
 	db := newDB(t, "orphan-scan-path-count")
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	instance, err := instances.Create(ctx, "test", "http://example.invalid", "user", "pass", nil, nil, false, nil)
+	instance, err := instances.Create(ctx, "test", "http://example.invalid", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	store := models.NewOrphanScanStore(db)
 

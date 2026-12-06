@@ -212,7 +212,7 @@ func newSharedFilesRig(t *testing.T) *torrentListRig {
 	trackers := `"` + listTrackerA + `":["` + listHashTV1 + `"],"` + listTrackerB + `":["` + listHashCrossSeed + `","` + listHashMovie + `"]`
 	responses := listResponses("2.16.0", torrents, trackers)
 	responses["/api/v2/torrents/files"] = `[{"index":0,"name":"Show.Alpha.S01/Show.Alpha.S01E01.mkv","size":300,"progress":1,"priority":1}]`
-	instance, err := rig.deps.InstanceStore.Create(t.Context(), "stub", serveQBittorrent(t, responses, rig.writes).URL, "admin", "secret", nil, nil, false, nil)
+	instance, err := rig.deps.InstanceStore.Create(t.Context(), "stub", serveQBittorrent(t, responses, rig.writes).URL, "admin", "secret", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	require.Equal(t, 1, instance.ID)
 	return rig

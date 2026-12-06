@@ -57,12 +57,12 @@ func newRouteFixture(t *testing.T, offline bool) *routeFixture {
 	db := testdb.NewMigratedSQLite(t, "orphanscan-cross-seed-route")
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	source, err := instances.Create(ctx, "lib", "http://127.0.0.1:1", "user", "pass", nil, nil, false, new(true))
+	source, err := instances.Create(ctx, "lib", "http://127.0.0.1:1", "user", "pass", nil, nil, false, new(true), "qbittorrent")
 	require.NoError(t, err)
 	source, err = instances.Update(ctx, source.ID, source.Name, source.Host, source.Username, "", nil, nil,
 		&models.InstanceUpdateParams{UseHardlinks: new(true), HardlinkBaseDir: new(baseDir)})
 	require.NoError(t, err)
-	crossSeed, err := instances.Create(ctx, "seeds", qbit.URL, "user", "pass", nil, nil, false, nil)
+	crossSeed, err := instances.Create(ctx, "seeds", qbit.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	routeStore := models.NewCrossSeedRouteStore(db)

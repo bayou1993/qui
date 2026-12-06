@@ -73,7 +73,7 @@ func newCopyGroupFixture(t *testing.T) copyGroupFixture {
 	f := copyGroupFixture{names: map[int]string{}}
 	clients := map[int]*Client{}
 	for _, name := range []string{"a", "b"} {
-		instance, err := store.Create(t.Context(), name, "http://127.0.0.1:8080", "", "", nil, nil, false, nil)
+		instance, err := store.Create(t.Context(), name, "http://127.0.0.1:8080", "", "", nil, nil, false, nil, "qbittorrent")
 		require.NoError(t, err)
 		clients[instance.ID] = newListTestClient(t, instance.ID, libraries[name], okTrackers)
 		f.names[instance.ID] = name
@@ -286,7 +286,7 @@ func TestGroupCopiesReady(t *testing.T) {
 	t.Parallel()
 
 	f := newCopyGroupFixture(t)
-	instance, err := f.sm.clientPool.instanceStore.Create(t.Context(), "c", "http://127.0.0.1:8080", "", "", nil, nil, false, nil)
+	instance, err := f.sm.clientPool.instanceStore.Create(t.Context(), "c", "http://127.0.0.1:8080", "", "", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	unsynced := instance.ID
 	f.sm.clientPool.clients[unsynced] = &Client{}

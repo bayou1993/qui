@@ -190,7 +190,7 @@ func TestCrossScopeKeysRemoteIDsByTheirInstance(t *testing.T) {
 	createFile(t, filepath.Join(dir, "movie.mkv"))
 	store, err := models.NewInstanceStore(testdb.NewMigratedSQLite(t, "cross-remote"), make([]byte, 32))
 	require.NoError(t, err)
-	_, err = store.Create(t.Context(), "peer", "http://127.0.0.1:1", "", "", nil, nil, false, new(true))
+	_, err = store.Create(t.Context(), "peer", "http://127.0.0.1:1", "", "", nil, nil, false, new(true), "qbittorrent")
 	require.NoError(t, err)
 	service, _ := newLocalGateService(t, instanceID, &switchableRow{row: localRow},
 		crossFilesReader{savePath: dir, files: qbt.TorrentFiles{{Name: "movie.mkv"}}})
@@ -217,11 +217,11 @@ func TestCrossScopeInstancesAreTrustedOnly(t *testing.T) {
 
 	store, err := models.NewInstanceStore(testdb.NewMigratedSQLite(t, "cross-trusted"), sshtest.EncryptionKey())
 	require.NoError(t, err)
-	rule, err := store.Create(t.Context(), "rule", "http://127.0.0.1:1", "", "", nil, nil, false, new(true))
+	rule, err := store.Create(t.Context(), "rule", "http://127.0.0.1:1", "", "", nil, nil, false, new(true), "qbittorrent")
 	require.NoError(t, err)
-	local, err := store.Create(t.Context(), "local", "http://127.0.0.1:2", "", "", nil, nil, false, new(true))
+	local, err := store.Create(t.Context(), "local", "http://127.0.0.1:2", "", "", nil, nil, false, new(true), "qbittorrent")
 	require.NoError(t, err)
-	remote, err := store.Create(t.Context(), "remote", "http://127.0.0.1:3", "", "", nil, nil, false, new(false))
+	remote, err := store.Create(t.Context(), "remote", "http://127.0.0.1:3", "", "", nil, nil, false, new(false), "qbittorrent")
 	require.NoError(t, err)
 	require.NoError(t, store.SetSSHCredentials(t.Context(), remote.ID, "box.example.invalid", 22, "qui", sshtest.PrivateKey("")))
 	require.NoError(t, store.SetHostKeyPin(t.Context(), remote.ID, "box.example.invalid", 22, sshtest.HostKey()))

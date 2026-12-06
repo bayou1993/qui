@@ -477,6 +477,69 @@
       }
     }
   },
+  "loginSecurity": {
+    "title": "Segurança de login",
+    "description": "Bloqueia um endereço IP que falha logins demais.",
+    "rules": {
+      "autoBan": {
+        "label": "Bloquear IPs automaticamente",
+        "description": "Bloqueia um endereço IP que atinge o limite de falhas."
+      },
+      "maxFailures": {
+        "label": "Logins com falha",
+        "description": "Quantos logins com falha disparam um bloqueio."
+      },
+      "windowMinutes": {
+        "label": "Janela de falhas (minutos)",
+        "description": "Quanto tempo atrás os logins com falha contam."
+      },
+      "banMinutes": {
+        "label": "Duração do bloqueio (minutos)",
+        "description": "Por quanto tempo um endereço IP bloqueado continua bloqueado."
+      },
+      "save": "Salvar regras",
+      "validation": {
+        "number": "Informe um número inteiro.",
+        "range": "Informe um número inteiro de {{min}} a {{max}}."
+      }
+    },
+    "failures": {
+      "title": "Logins com falha",
+      "description": "Os 100 logins com falha mais recentes.",
+      "clear": "Limpar",
+      "empty": "Nenhum login com falha registrado.",
+      "columns": {
+        "time": "Hora",
+        "ip": "Endereço IP",
+        "username": "Nome de usuário",
+        "reason": "Motivo"
+      },
+      "toasts": {
+        "cleared": "Logins com falha limpos",
+        "failed": "Não foi possível limpar os logins com falha"
+      }
+    },
+    "bans": {
+      "title": "Bloqueios",
+      "description": "Endereços IP bloqueados agora.",
+      "unban": "Desbloquear",
+      "empty": "Nenhum endereço IP bloqueado.",
+      "columns": {
+        "ip": "Endereço IP",
+        "bannedUntil": "Bloqueado até",
+        "reason": "Motivo",
+        "actions": "Ações"
+      },
+      "toasts": {
+        "removed": "Bloqueio removido",
+        "failed": "Não foi possível remover o bloqueio"
+      }
+    },
+    "toasts": {
+      "rulesSaved": "Regras de login salvas",
+      "rulesSaveFailed": "Não foi possível salvar as regras de login"
+    }
+  },
   "logs": {
     "description": "Exiba logs ao vivo e defina configurações de log",
     "configuration": {

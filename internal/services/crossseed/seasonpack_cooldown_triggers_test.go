@@ -102,7 +102,7 @@ func (r *cooldownRig) seasonGroupSearch(t *testing.T, results []jackett.SearchRe
 	instances, err := models.NewInstanceStore(r.db, make([]byte, 32))
 	require.NoError(t, err)
 	if _, err := instances.Get(t.Context(), r.instance.ID); err != nil {
-		stored, err := instances.Create(t.Context(), r.instance.Name, "http://127.0.0.1:8080", "user", "pass", nil, nil, false, nil)
+		stored, err := instances.Create(t.Context(), r.instance.Name, "http://127.0.0.1:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 		require.NoError(t, err)
 		require.Equal(t, r.instance.ID, stored.ID)
 	}

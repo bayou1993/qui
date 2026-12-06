@@ -29,7 +29,7 @@ func TestAPIKeyCreateUpdateList(t *testing.T) {
 	db := testdb.NewMigratedSQLite(t, "api-key-routes")
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	inst, err := instances.Create(t.Context(), "first", "http://127.0.0.1:1", "admin", "secret", nil, nil, false, nil)
+	inst, err := instances.Create(t.Context(), "first", "http://127.0.0.1:1", "admin", "secret", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	h := &AuthHandler{authService: auth.NewService(db), instanceStore: instances}
 	router := chi.NewRouter()

@@ -66,7 +66,7 @@ func newRig(t *testing.T, webAPI string) *rig {
 	db := testdb.NewMigratedSQLite(t, t.Name())
 	instanceStore, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(t, err)
-	instance, err := instanceStore.Create(t.Context(), "target", stub.URL, "", "", nil, nil, false, new(false))
+	instance, err := instanceStore.Create(t.Context(), "target", stub.URL, "", "", nil, nil, false, new(false), "qbittorrent")
 	require.NoError(t, err)
 	clientPool, err := qbittorrent.NewClientPool(instanceStore, models.NewInstanceErrorStore(db), time.Second)
 	require.NoError(t, err)

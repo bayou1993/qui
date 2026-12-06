@@ -93,7 +93,7 @@ func newInfoTestHandler(t *testing.T, mainData string) (*Handler, int, string) {
 	db := testdb.NewMigratedSQLite(t, "proxy-torrents-info")
 	instanceStore, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(t, err)
-	instance, err := instanceStore.Create(t.Context(), "test", srv.URL, "", "", nil, nil, false, nil)
+	instance, err := instanceStore.Create(t.Context(), "test", srv.URL, "", "", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	keys := models.NewClientAPIKeyStore(db)
 	key, _, err := keys.Create(t.Context(), "sonarr", instance.ID)

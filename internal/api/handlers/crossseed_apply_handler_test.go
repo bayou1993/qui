@@ -68,7 +68,7 @@ func newApplyHandlerRig(t *testing.T, params *models.InstanceUpdateParams) *appl
 	db := testdb.NewMigratedSQLite(t, t.Name())
 	instances, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(t, err)
-	instance, err := instances.Create(t.Context(), "primary", stub.URL, "", "", nil, nil, false, params.HasLocalFilesystemAccess)
+	instance, err := instances.Create(t.Context(), "primary", stub.URL, "", "", nil, nil, false, params.HasLocalFilesystemAccess, "qbittorrent")
 	require.NoError(t, err)
 	instance, err = instances.Update(t.Context(), instance.ID, instance.Name, instance.Host, "", "", nil, nil, params)
 	require.NoError(t, err)

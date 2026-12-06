@@ -50,7 +50,7 @@ func TestProxyReannounceOfAMonitoredStalledTorrentQueuesAQuiJob(t *testing.T) {
 	db := testdb.NewMigratedSQLite(t, "proxy-reannounce")
 	instanceStore, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(t, err)
-	instance, err := instanceStore.Create(t.Context(), "test", upstream.URL, "", "", nil, nil, false, nil)
+	instance, err := instanceStore.Create(t.Context(), "test", upstream.URL, "", "", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	keys := models.NewClientAPIKeyStore(db)
 	key, _, err := keys.Create(t.Context(), "autobrr", instance.ID)

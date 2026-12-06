@@ -2189,11 +2189,11 @@ func TestGetCrossInstanceTorrents_UnreachableInstancePreservesReachableAsPartial
 	t.Cleanup(func() { require.NoError(t, pool.Close()) })
 
 	ctx := t.Context()
-	reachable, err := pool.instanceStore.Create(ctx, "reachable", stub.URL, "user", "pass", nil, nil, false, nil)
+	reachable, err := pool.instanceStore.Create(ctx, "reachable", stub.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
-	unreachable, err := pool.instanceStore.Create(ctx, "offline", srv.URL, "user", "pass", nil, nil, false, nil)
+	unreachable, err := pool.instanceStore.Create(ctx, "offline", srv.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
-	_, err = pool.instanceStore.Create(ctx, "later", stub.URL, "user", "pass", nil, nil, false, nil)
+	_, err = pool.instanceStore.Create(ctx, "later", stub.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	pool.mu.Lock()
@@ -2232,9 +2232,9 @@ func TestGetCrossInstanceTorrents_CallerCancellationReturnsError(t *testing.T) {
 	defer pool.Close()
 
 	ctx := context.Background()
-	inst1, err := pool.instanceStore.Create(ctx, "offline", srv.URL, "user", "pass", nil, nil, false, nil)
+	inst1, err := pool.instanceStore.Create(ctx, "offline", srv.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
-	_, err = pool.instanceStore.Create(ctx, "other", "http://192.0.2.2:8080", "user", "pass", nil, nil, false, nil)
+	_, err = pool.instanceStore.Create(ctx, "other", "http://192.0.2.2:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	pool.mu.Lock()
@@ -2269,7 +2269,7 @@ func TestGetCrossInstanceTorrents_CancellationDuringLastInstanceReturnsError(t *
 	defer pool.Close()
 
 	ctx := context.Background()
-	inst, err := pool.instanceStore.Create(ctx, "offline", srv.URL, "user", "pass", nil, nil, false, nil)
+	inst, err := pool.instanceStore.Create(ctx, "offline", srv.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	pool.mu.Lock()
@@ -2470,7 +2470,7 @@ func TestListTorrentsCarriesNoPreferences(t *testing.T) {
 	defer pool.Close()
 
 	ctx := t.Context()
-	inst, err := pool.instanceStore.Create(ctx, "mock", srv.URL, "user", "pass", nil, nil, false, nil)
+	inst, err := pool.instanceStore.Create(ctx, "mock", srv.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	qbtClient := qbt.NewClient(qbt.Config{Host: srv.URL, Timeout: 60})
@@ -2525,7 +2525,7 @@ func TestListTorrentsSearchKeepsWholeLibraryCounts(t *testing.T) {
 	defer pool.Close()
 
 	ctx := context.Background()
-	inst, err := pool.instanceStore.Create(ctx, "mock", srv.URL, "user", "pass", nil, nil, false, nil)
+	inst, err := pool.instanceStore.Create(ctx, "mock", srv.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	qbtClient := qbt.NewClient(qbt.Config{Host: srv.URL, Timeout: 60})
@@ -2585,7 +2585,7 @@ func TestListTorrentsSummaryOmitsRows(t *testing.T) {
 	defer pool.Close()
 
 	ctx := context.Background()
-	inst, err := pool.instanceStore.Create(ctx, "mock", srv.URL, "user", "pass", nil, nil, false, nil)
+	inst, err := pool.instanceStore.Create(ctx, "mock", srv.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	qbtClient := qbt.NewClient(qbt.Config{Host: srv.URL, Timeout: 60})
@@ -3058,7 +3058,7 @@ func TestListTorrentsSingleHashSkipsLibraryCopy(t *testing.T) {
 	defer pool.Close()
 
 	ctx := t.Context()
-	inst, err := pool.instanceStore.Create(ctx, "mock", srv.URL, "user", "pass", nil, nil, false, nil)
+	inst, err := pool.instanceStore.Create(ctx, "mock", srv.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	qbtClient := qbt.NewClient(qbt.Config{Host: srv.URL, Timeout: 60})
@@ -3346,7 +3346,7 @@ func TestAddTagsSyncsWhenTheHashIsMissingFromTheCache(t *testing.T) {
 	defer pool.Close()
 
 	ctx := t.Context()
-	inst, err := pool.instanceStore.Create(ctx, "mock", srv.URL, "user", "pass", nil, nil, false, nil)
+	inst, err := pool.instanceStore.Create(ctx, "mock", srv.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	qbtClient := qbt.NewClient(qbt.Config{Host: srv.URL, Timeout: 60})
@@ -3394,7 +3394,7 @@ func TestSetTagsFallbackRemovesTagsAddedSinceTheLastSync(t *testing.T) {
 	defer pool.Close()
 
 	ctx := t.Context()
-	inst, err := pool.instanceStore.Create(ctx, "mock", srv.URL, "user", "pass", nil, nil, false, nil)
+	inst, err := pool.instanceStore.Create(ctx, "mock", srv.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	qbtClient := qbt.NewClient(qbt.Config{Host: srv.URL, Timeout: 60})

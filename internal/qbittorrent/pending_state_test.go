@@ -36,7 +36,7 @@ func newPendingStateRig(t *testing.T) (*SyncManager, *Client) {
 	}))
 	t.Cleanup(srv.Close)
 
-	client, err := NewClientWithTimeout(1, srv.URL, "", "", "", nil, nil, false, time.Second, time.Second)
+	client, err := NewClientWithTimeout(1, srv.URL, "", "", "", nil, nil, false, time.Second, time.Second, "qbittorrent")
 	require.NoError(t, err)
 	t.Cleanup(client.optimisticUpdates.Close)
 	require.NoError(t, client.SyncOwner().Sync(t.Context()))

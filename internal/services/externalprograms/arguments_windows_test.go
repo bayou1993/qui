@@ -207,7 +207,7 @@ func TestBuildCommand_WindowsArgumentRoundTrip(t *testing.T) {
 				db := testdb.NewMigratedSQLite(t, t.Name())
 				instances, err := models.NewInstanceStore(db, make([]byte, 32))
 				require.NoError(t, err)
-				instance, err := instances.Create(t.Context(), "synthetic", "http://localhost:8080", "", "", nil, nil, false, new(false))
+				instance, err := instances.Create(t.Context(), "synthetic", "http://localhost:8080", "", "", nil, nil, false, new(false), "qbittorrent")
 				require.NoError(t, err)
 				instanceID = instance.ID
 				service.activityStore = models.NewAutomationActivityStore(db)
@@ -379,7 +379,7 @@ func TestExecuteAsync_WindowsBatchActivity(t *testing.T) {
 	db := testdb.NewMigratedSQLite(t, t.Name())
 	instances, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(t, err)
-	instance, err := instances.Create(t.Context(), "synthetic", "http://localhost:8080", "", "", nil, nil, false, new(false))
+	instance, err := instances.Create(t.Context(), "synthetic", "http://localhost:8080", "", "", nil, nil, false, new(false), "qbittorrent")
 	require.NoError(t, err)
 	activity := models.NewAutomationActivityStore(db)
 	for _, code := range []string{"0", "7"} {

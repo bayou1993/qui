@@ -115,13 +115,13 @@ func newPreferencesRig(t *testing.T, fake *fakePreferencesQbit) *preferencesRig 
 	require.NoError(t, err)
 	t.Cleanup(func() { _ = clientPool.Close() })
 
-	instance, err := instanceStore.Create(context.Background(), "fake", server.URL, "", "", nil, nil, false, nil)
+	instance, err := instanceStore.Create(context.Background(), "fake", server.URL, "", "", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	syncManager := internalqbittorrent.NewSyncManager(clientPool, nil)
 	preferences := NewPreferencesHandler(syncManager)
 	rss := NewRSSHandler(syncManager)
-	instances := NewInstancesHandler(instanceStore, nil, nil, clientPool, nil, nil, nil, nil)
+	instances := NewInstancesHandler(instanceStore, nil, nil, clientPool, nil, nil, nil, nil, nil, nil)
 	t.Cleanup(instances.connectionTests.Wait)
 	router := chi.NewRouter()
 	router.Get("/api/instances/{instanceID}/capabilities", instances.GetInstanceCapabilities)

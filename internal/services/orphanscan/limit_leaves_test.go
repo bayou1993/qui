@@ -34,7 +34,7 @@ func TestExecuteScan_LimitTakesRemovableLeavesFirst(t *testing.T) {
 	db := testdb.NewMigratedSQLite(t, "orphanscan-limit-leaves")
 	is, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	_, err = is.Create(t.Context(), "t", "http://127.0.0.1:8080", "u", "p", nil, nil, false, nil)
+	_, err = is.Create(t.Context(), "t", "http://127.0.0.1:8080", "u", "p", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	store := models.NewOrphanScanStore(db)
@@ -103,7 +103,7 @@ func TestExecuteScan_MissingNestedRootStillWarns(t *testing.T) {
 	db := testdb.NewMigratedSQLite(t, "orphanscan-missing-nested-root")
 	is, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	_, err = is.Create(t.Context(), "t", "http://127.0.0.1:8080", "u", "p", nil, nil, false, nil)
+	_, err = is.Create(t.Context(), "t", "http://127.0.0.1:8080", "u", "p", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	store := models.NewOrphanScanStore(db)

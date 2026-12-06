@@ -6,6 +6,42 @@ A fast, modern web interface for qBittorrent. Supports managing multiple qBittor
   <img src=".github/assets/qui.png" alt="qui" width="100%" />
 </div>
 
+## This fork (bayou1993/qui)
+
+[autobrr/qui](https://github.com/autobrr/qui) 的 fork，加了两块能力（DSH 会话 `session-c1ab5360-bcab-4c7b-ae1f-5d0bd476e4e2`，2026-12-06）：
+
+### 1. Transmission 支持（多客户端）
+
+上游只连 qBittorrent。本 fork 增加：
+
+- `internal/clients/` — 客户端抽象层；
+- `internal/transmission/` — Transmission 实现，接缝与 `internal/qbittorrent/` 对齐；
+- 迁移 `146_add_instance_client_type` — 实例表加 `client_type` 列，一个 qui 同时管理 TR 与 qBittorrent 实例；UI 的添加实例对话框里选客户端类型。
+
+### 2. 登录失败记录 + IP 自动封禁
+
+- `internal/api/handlers/security.go` + `internal/models/auth_security.go` + 迁移 `147_add_auth_security`：登录失败记录、自动封禁规则；
+- 设置 → Security 标签页：失败记录与封禁列表（前端类型 `web/src/types/security.ts`）。
+
+### 预览
+
+| 登录 | 深色模式 |
+| :---: | :---: |
+| ![login](screenshots/qui-beta-login.png) | ![dark](screenshots/qui-beta-dark.png) |
+
+| Security ① | Security ② |
+| :---: | :---: |
+| ![security](screenshots/qui-beta-security.png) | ![security2](screenshots/qui-beta-security2.png) |
+
+| 实例 Hub（含 TR） | TR live | TR 实例对话框 |
+| :---: | :---: | :---: |
+| ![hubtr](screenshots/qui-beta-hubtr.png) | ![live](screenshots/qui-beta-live.png) | ![tr](screenshots/qui-tr-instance-dialog.png) |
+
+### 部署与上游同步
+
+- **部署**：`scripts/deploy-qui-tr.sh` — `go build`（CGO_ENABLED=0）→ scp 到 NAS → 热替换柏林 `qui` 容器里的二进制（首次运行会备份上游二进制作回滚）。路径为柏林机器特定。
+- **同步上游**：`origin` = autobrr/qui，remote `bayou` = 本仓库。`git fetch origin && git merge origin/develop`，然后 `git push bayou develop`。
+
 ## Documentation
 
 Full documentation available at **[getqui.com](https://getqui.com)**

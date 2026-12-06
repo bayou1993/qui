@@ -174,7 +174,7 @@ func TestDeleteHistoryOfARemovedInstancePostgresIntegration(t *testing.T) {
 		db := newDB(t)
 		instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 		require.NoError(t, err)
-		removed, err := instances.Create(t.Context(), "Seedbox", "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+		removed, err := instances.Create(t.Context(), "Seedbox", "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 		require.NoError(t, err)
 
 		module := transferhistory.New(db, models.NewTrackerCustomizationStore(db), systemnotice.New(nil))
@@ -196,7 +196,7 @@ func TestADeleteOfEverythingStartsANewBaselinePostgresIntegration(t *testing.T) 
 		db := newDB(t)
 		instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 		require.NoError(t, err)
-		inst, err := instances.Create(t.Context(), "Seedbox", "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+		inst, err := instances.Create(t.Context(), "Seedbox", "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 		require.NoError(t, err)
 		require.Equal(t, instanceID, inst.ID)
 

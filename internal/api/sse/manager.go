@@ -1443,6 +1443,13 @@ func (m *StreamManager) materializeGroupResponse(opts StreamOptions, metaCopy *S
 
 	response, err := m.syncManager.ListTorrents(ctx, view)
 	if err != nil {
+		if errors.Is(err, qbittorrent.ErrSyncManagerNotInitialized) {
+			// Transmission instances have no qBittorrent sync snapshot; their
+			// SSE groups stay empty and clients poll the HTTP endpoint instead.
+			log.Debug().Err(err).Int("instanceID", view.InstanceID).
+				Msg("SSE group has no sync snapshot; transmission instance streams via polling")
+			return &qbittorrent.TorrentResponse{}, nil
+		}
 		errMsg := "failed to refresh torrent list"
 		if message, ok := qbittorrent.InstanceHealthBlockerMessage(err); ok {
 			errMsg = message
@@ -1995,6 +2002,9 @@ func (m *StreamManager) forceSync(parent context.Context, instanceID int) {
 
 	syncMgr, err := m.syncManager.GetSyncOwner(ctx, instanceID)
 	if err != nil {
+		if errors.Is(err, qbittorrent.ErrSyncManagerNotInitialized) {
+			return
+		}
 		log.Warn().Err(err).Int("instanceID", instanceID).Msg("Failed to get qBittorrent sync manager for SSE loop")
 		m.HandleSyncError(instanceID, fmt.Errorf("sync manager unavailable: %w", err))
 		return

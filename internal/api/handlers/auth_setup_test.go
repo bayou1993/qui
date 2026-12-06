@@ -56,7 +56,7 @@ func TestNewAuthHandlerFailsWhenOIDCInitFails(t *testing.T) {
 		OIDCEnabled: true,
 	}
 
-	_, err := NewAuthHandler(authService, sessionManager, config, nil, nil, nil)
+	_, err := NewAuthHandler(authService, sessionManager, config, nil, nil, nil, nil)
 	require.Error(t, err)
 	assert.Contains(t, err.Error(), "OIDC issuer is required")
 }

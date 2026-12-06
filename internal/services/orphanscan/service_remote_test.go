@@ -135,7 +135,7 @@ func newModeFixture(t *testing.T, name string, mode models.FilesystemMode, remot
 	db := testdb.NewMigratedSQLite(t, name)
 	instanceStore, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	_, err = instanceStore.Create(t.Context(), "test", "http://127.0.0.1:8080", "user", "pass", nil, nil, false, nil)
+	_, err = instanceStore.Create(t.Context(), "test", "http://127.0.0.1:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	store := models.NewOrphanScanStore(db)
 
@@ -700,7 +700,7 @@ func TestCheckScheduledScans_AdmitsLocalAndRemoteInstances(t *testing.T) {
 	require.NoError(t, err)
 	store := models.NewOrphanScanStore(db)
 	for range 3 {
-		inst, err := instanceStore.Create(t.Context(), "test", "http://127.0.0.1:8080", "user", "pass", nil, nil, false, nil)
+		inst, err := instanceStore.Create(t.Context(), "test", "http://127.0.0.1:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 		require.NoError(t, err)
 		_, err = store.UpsertSettings(t.Context(), &models.OrphanScanSettings{InstanceID: inst.ID, Enabled: true, IgnorePaths: []string{}, ScanIntervalHours: 24})
 		require.NoError(t, err)
@@ -749,7 +749,7 @@ func TestCheckScheduledScans_RemotePreviewWaitsForTheInterval(t *testing.T) {
 	require.NoError(t, err)
 	store := models.NewOrphanScanStore(db)
 	for range 2 {
-		inst, err := instanceStore.Create(t.Context(), "test", "http://127.0.0.1:8080", "user", "pass", nil, nil, false, nil)
+		inst, err := instanceStore.Create(t.Context(), "test", "http://127.0.0.1:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 		require.NoError(t, err)
 		_, err = store.UpsertSettings(t.Context(), &models.OrphanScanSettings{InstanceID: inst.ID, Enabled: true, IgnorePaths: []string{}, ScanIntervalHours: 24})
 		require.NoError(t, err)

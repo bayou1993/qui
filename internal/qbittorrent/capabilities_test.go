@@ -150,7 +150,7 @@ func TestShareLimitEditReadsAnUnknownVersion(t *testing.T) {
 	stub := qbtstub.New(t, root)
 	stub.WebAPIVersion = "2.15.1"
 	stub.Add(qbtstub.Torrent{Hash: hashA, Name: "Show.S01E01-GRP", SavePath: root, Files: []string{"Show.S01E01.mkv"}})
-	client, err := NewClientWithTimeout(1, stub.URL, "", "", "", nil, nil, false, time.Second, time.Second)
+	client, err := NewClientWithTimeout(1, stub.URL, "", "", "", nil, nil, false, time.Second, time.Second, "qbittorrent")
 	require.NoError(t, err)
 	t.Cleanup(client.optimisticUpdates.Close)
 	require.NoError(t, client.SyncOwner().Sync(t.Context()))
@@ -201,7 +201,7 @@ func newSyncedStubClient(t *testing.T, version string) (*Client, *qbtstub.Server
 	stub := qbtstub.New(t, root)
 	stub.WebAPIVersion = version
 	stub.Add(qbtstub.Torrent{Hash: hashA, Name: "Show.S01E01-GRP", SavePath: root, Files: []string{"Show.S01E01.mkv"}})
-	client, err := NewClientWithTimeout(1, stub.URL, "", "", "", nil, nil, false, time.Second, time.Second)
+	client, err := NewClientWithTimeout(1, stub.URL, "", "", "", nil, nil, false, time.Second, time.Second, "qbittorrent")
 	require.NoError(t, err)
 	t.Cleanup(client.optimisticUpdates.Close)
 	sink := &versionSink{client: client}
@@ -281,11 +281,11 @@ func TestUnifiedViewCarriesTheVersionOfEachInstance(t *testing.T) {
 	clients := map[int]*Client{}
 	want := map[int]string{}
 	for _, version := range []string{"2.9.3", "2.15.1"} {
-		instance, err := store.Create(t.Context(), version, "http://127.0.0.1:8080", "", "", nil, nil, false, nil)
+		instance, err := store.Create(t.Context(), version, "http://127.0.0.1:8080", "", "", nil, nil, false, nil, "qbittorrent")
 		require.NoError(t, err)
 		stub := qbtstub.New(t, "/data")
 		stub.WebAPIVersion = version
-		client, err := NewClientWithTimeout(instance.ID, stub.URL, "", "", "", nil, nil, false, time.Second, time.Second)
+		client, err := NewClientWithTimeout(instance.ID, stub.URL, "", "", "", nil, nil, false, time.Second, time.Second, "qbittorrent")
 		require.NoError(t, err)
 		t.Cleanup(client.optimisticUpdates.Close)
 		require.NoError(t, client.SyncOwner().Sync(t.Context()))

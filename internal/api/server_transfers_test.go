@@ -44,7 +44,7 @@ func TestTransferStartRoute(t *testing.T) {
 func addInstances(t *testing.T, rig *permissionRig) {
 	t.Helper()
 	for _, name := range []string{"seedbox", "homelab"} {
-		_, err := rig.deps.InstanceStore.Create(t.Context(), name, "http://127.0.0.1:1", "admin", "secret", nil, nil, false, nil)
+		_, err := rig.deps.InstanceStore.Create(t.Context(), name, "http://127.0.0.1:1", "admin", "secret", nil, nil, false, nil, "qbittorrent")
 		require.NoError(t, err)
 	}
 }

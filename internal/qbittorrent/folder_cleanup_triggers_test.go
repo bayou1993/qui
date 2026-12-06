@@ -56,7 +56,7 @@ func newTriggerRig(t *testing.T) *triggerRig {
 	db := testdb.NewMigratedSQLite(t, "qbittorrent-folder-cleanup-triggers")
 	instanceStore, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(t, err)
-	instance, err := instanceStore.Create(t.Context(), "test", r.stub.URL, "", "", nil, nil, false, new(true))
+	instance, err := instanceStore.Create(t.Context(), "test", r.stub.URL, "", "", nil, nil, false, new(true), "qbittorrent")
 	require.NoError(t, err)
 	baseDir := r.p("torrents/qui-links")
 	_, err = instanceStore.Update(t.Context(), instance.ID, instance.Name, r.stub.URL, "", "", nil, nil,
@@ -65,7 +65,7 @@ func newTriggerRig(t *testing.T) *triggerRig {
 	r.instanceID = instance.ID
 	r.instances = instanceStore
 
-	client, err := NewClientWithTimeout(instance.ID, r.stub.URL, "", "", "", nil, nil, false, time.Second, time.Second)
+	client, err := NewClientWithTimeout(instance.ID, r.stub.URL, "", "", "", nil, nil, false, time.Second, time.Second, "qbittorrent")
 	require.NoError(t, err)
 	t.Cleanup(client.optimisticUpdates.Close)
 

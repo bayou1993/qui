@@ -214,7 +214,7 @@ func TestMCPChangeTorrentsCountsEveryPageOfALargeLibrary(t *testing.T) {
 	const count = 2500
 	rig := newPermissionRig(t)
 	writes := &qbitWrites{}
-	_, err := rig.deps.InstanceStore.Create(t.Context(), "stub", startManyTorrentsQBittorrent(t, count, writes).URL, "admin", "secret", nil, nil, false, nil)
+	_, err := rig.deps.InstanceStore.Create(t.Context(), "stub", startManyTorrentsQBittorrent(t, count, writes).URL, "admin", "secret", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	session := rig.mcpClient(t, rig.key(t, models.Permission{Area: models.AreaTorrents, Level: models.LevelWrite}))
 

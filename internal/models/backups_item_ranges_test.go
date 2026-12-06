@@ -95,7 +95,7 @@ func (f *backupFixture) instance(name string) int {
 	f.t.Helper()
 	instances, err := models.NewInstanceStore(f.db, []byte("01234567890123456789012345678901"))
 	require.NoError(f.t, err)
-	inst, err := instances.Create(f.ctx, name, "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+	inst, err := instances.Create(f.ctx, name, "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(f.t, err)
 	return inst.ID
 }

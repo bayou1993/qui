@@ -40,7 +40,7 @@ func TestAnExternalProgramRunFindsItsTorrentByAnUppercaseHash(t *testing.T) {
 		deps.ExternalProgramService = externalprograms.NewService(deps.ExternalProgramStore, nil, nil)
 		deps.ExternalProgramService.SetHelperTorrents(helpers)
 	})
-	instance, err := rig.deps.InstanceStore.Create(t.Context(), "seedbox", stub.URL, "admin", "secret", nil, nil, false, nil)
+	instance, err := rig.deps.InstanceStore.Create(t.Context(), "seedbox", stub.URL, "admin", "secret", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	program, err := rig.deps.ExternalProgramStore.Create(t.Context(), &models.ExternalProgramCreate{
 		Name: "recorder", Path: "/opt/recorder", Enabled: true,
@@ -98,7 +98,7 @@ func TestAnExternalProgramRunReadsTwoChangeOnlySyncsAndFindsEachTorrentByAnyHash
 		deps.ExternalProgramService.SetHelperTorrents(oneHelperTorrent(helper))
 		deps.SyncManager.SetHelperTorrents(oneHelperTorrent(helper))
 	})
-	instance, err := rig.deps.InstanceStore.Create(t.Context(), "seedbox", stub.URL, "admin", "secret", nil, nil, false, nil)
+	instance, err := rig.deps.InstanceStore.Create(t.Context(), "seedbox", stub.URL, "admin", "secret", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	script := filepath.Join(dir, "record.sh")
 	ran := filepath.Join(dir, "ran")

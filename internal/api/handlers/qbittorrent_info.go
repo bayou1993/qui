@@ -5,6 +5,7 @@ package handlers
 
 import (
 	"context"
+	"github.com/autobrr/qui/internal/transmission"
 	"net/http"
 	"strconv"
 
@@ -16,11 +17,13 @@ import (
 
 type QBittorrentInfoHandler struct {
 	clientPool *internalqbittorrent.ClientPool
+	trManager  *transmission.Manager
 }
 
-func NewQBittorrentInfoHandler(clientPool *internalqbittorrent.ClientPool) *QBittorrentInfoHandler {
+func NewQBittorrentInfoHandler(clientPool *internalqbittorrent.ClientPool, trManager *transmission.Manager) *QBittorrentInfoHandler {
 	return &QBittorrentInfoHandler{
 		clientPool: clientPool,
+		trManager:  trManager,
 	}
 }
 
@@ -40,6 +43,21 @@ func (h *QBittorrentInfoHandler) GetQBittorrentAppInfo(w http.ResponseWriter, r 
 		}
 		log.Error().Err(err).Int("instanceID", instanceID).Msg("Failed to get client")
 		RespondError(w, http.StatusInternalServerError, "Failed to get qBittorrent client")
+		return
+	}
+
+	if client.IsTransmission() {
+		if h.trManager == nil {
+			RespondError(w, http.StatusServiceUnavailable, "Transmission manager unavailable")
+			return
+		}
+		appInfo, err := h.trManager.AppInfo(ctx, instanceID)
+		if err != nil || appInfo == nil {
+			log.Error().Err(err).Int("instanceID", instanceID).Msg("Failed to get Transmission application info")
+			RespondError(w, http.StatusInternalServerError, "Failed to get Transmission application info")
+			return
+		}
+		RespondJSON(w, r, http.StatusOK, appInfo)
 		return
 	}
 

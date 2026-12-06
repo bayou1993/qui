@@ -94,7 +94,7 @@ func TestCategoryRoutesRefuseHeldTorrentsAndFailedSync(t *testing.T) {
 		}))
 		t.Cleanup(srv.Close)
 
-		instance, err := instanceStore.Create(t.Context(), "alpha", srv.URL, "user", "pass", nil, nil, false, nil)
+		instance, err := instanceStore.Create(t.Context(), "alpha", srv.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 		require.NoError(t, err)
 		client := newStaleCachedClient(t, srv.URL, torrents)
 		require.NoError(t, client.RefreshCapabilities(t.Context()))
@@ -106,7 +106,7 @@ func TestCategoryRoutesRefuseHeldTorrentsAndFailedSync(t *testing.T) {
 
 		syncManager := qbittorrent.NewSyncManager(clientPool, nil)
 		syncManager.SetHolds(store)
-		return NewTorrentsHandler(syncManager, nil, instanceStore, nil), instance.ID, &calls
+		return NewTorrentsHandler(syncManager, syncManager, nil, instanceStore, nil), instance.ID, &calls
 	}
 
 	t.Run("edit category passes a held torrent in manual mode", func(t *testing.T) {

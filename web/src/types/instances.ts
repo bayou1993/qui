@@ -35,6 +35,7 @@ export interface Instance {
   reannounceSettings: InstanceReannounceSettings
   publicPeerAddress?: string
   resolvedPublicPeerAddress?: string
+  clientType?: string
 }
 
 export type SSHTier = "sftp" | "exec"
@@ -93,6 +94,7 @@ export interface InstanceFormData {
   fallbackToRegularMode?: boolean
   reannounceSettings: InstanceReannounceSettings
   publicPeerAddress?: string
+  clientType: string
 }
 
 export interface InstanceReannounceSettings {

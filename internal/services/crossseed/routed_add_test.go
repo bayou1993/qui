@@ -131,7 +131,7 @@ func newRoutedRig(t *testing.T, crossSeedDown bool) *routedRig {
 	r.instances, err = models.NewInstanceStore(r.db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
 
-	r.source, err = r.instances.Create(ctx, "lib", qbtstub.New(t, tmp).URL, "user", "pass", nil, nil, false, new(true))
+	r.source, err = r.instances.Create(ctx, "lib", qbtstub.New(t, tmp).URL, "user", "pass", nil, nil, false, new(true), "qbittorrent")
 	require.NoError(t, err)
 	r.updateSource(&models.InstanceUpdateParams{UseHardlinks: new(true), HardlinkBaseDir: new(r.links), FallbackToRegularMode: new(true)})
 	host := qbtstub.New(t, tmp).URL
@@ -142,7 +142,7 @@ func newRoutedRig(t *testing.T, crossSeedDown bool) *routedRig {
 		t.Cleanup(down.Close)
 		host = down.URL
 	}
-	r.crossSeed, err = r.instances.Create(ctx, "seeds", host, "user", "pass", nil, nil, false, nil)
+	r.crossSeed, err = r.instances.Create(ctx, "seeds", host, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	r.routes = models.NewCrossSeedRouteStore(r.db)

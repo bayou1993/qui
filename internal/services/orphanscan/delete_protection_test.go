@@ -218,7 +218,7 @@ func TestExecuteDeletion_ProtectsAnotherInstanceThatOverlapsThePreviewedRoots(t 
 	db := testdb.NewMigratedSQLite(t, "orphanscan-delete-cross-instance-race")
 	instanceStore, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	_, err = instanceStore.Create(t.Context(), "a", "http://127.0.0.1:8080", "user", "pass", nil, nil, false, nil)
+	_, err = instanceStore.Create(t.Context(), "a", "http://127.0.0.1:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	store := models.NewOrphanScanStore(db)
@@ -313,7 +313,7 @@ func TestExecuteDeletion_RemovesNoDirectoriesWhenTheScanPreviewedNone(t *testing
 	db := testdb.NewMigratedSQLite(t, "orphanscan-followup-categories")
 	instanceStore, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	_, err = instanceStore.Create(t.Context(), "test", "http://127.0.0.1:8080", "user", "pass", nil, nil, false, nil)
+	_, err = instanceStore.Create(t.Context(), "test", "http://127.0.0.1:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	store := models.NewOrphanScanStore(db)

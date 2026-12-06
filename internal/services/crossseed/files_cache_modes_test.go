@@ -43,7 +43,7 @@ func newFilesCacheRig(t *testing.T, torrents ...qbtstub.Torrent) *filesCacheRig 
 	db := testdb.NewMigratedSQLite(t, "crossseed-files-cache-modes")
 	instances, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(t, err)
-	instance, err := instances.Create(ctx, "lib", stub.URL, "user", "pass", nil, nil, false, new(true))
+	instance, err := instances.Create(ctx, "lib", stub.URL, "user", "pass", nil, nil, false, new(true), "qbittorrent")
 	require.NoError(t, err)
 
 	clients, err := qbittorrent.NewClientPool(instances, models.NewInstanceErrorStore(db), 60*time.Second)

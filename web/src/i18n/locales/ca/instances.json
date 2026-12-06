@@ -63,7 +63,9 @@
       "basicAuthUsername": "Nom d'usuari de l'autenticació bàsica",
       "basicAuthPassword": "Contrasenya de l'autenticació bàsica",
       "authType": "Tipus d'autenticació",
-      "authTypeDescription": "Selecciona com s'ha d'autenticar qui a qBittorrent."
+      "authTypeDescription": "Selecciona com s'ha d'autenticar qui a qBittorrent.",
+      "clientType": "Client",
+      "clientTypeDescription": "Seleccioneu el client torrent per aquesta instància."
     },
     "placeholders": {
       "instanceName": "p. ex., Servidor principal o qBittorrent de casa",
@@ -94,6 +96,10 @@
       "none": "Cap",
       "usernamePassword": "Nom d'usuari i contrasenya",
       "apiKey": "Clau API"
+    },
+    "clientType": {
+      "qbittorrent": "qBittorrent",
+      "transmission": "Transmission"
     },
     "sshAfterSave": "L'accés SSH als fitxers de la instància es configura a la configuració de la instància després de desar.",
     "addTitle": "Afegeix una instància",

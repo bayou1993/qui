@@ -477,6 +477,69 @@
       }
     }
   },
+  "loginSecurity": {
+    "title": "Sicurezza di accesso",
+    "description": "Banna un indirizzo IP che fallisce troppi accessi.",
+    "rules": {
+      "autoBan": {
+        "label": "Banna gli indirizzi IP automaticamente",
+        "description": "Blocca un indirizzo IP che raggiunge il limite di fallimenti."
+      },
+      "maxFailures": {
+        "label": "Accessi falliti",
+        "description": "Quanti accessi falliti innescano un ban."
+      },
+      "windowMinutes": {
+        "label": "Finestra dei fallimenti (minuti)",
+        "description": "Per quanti minuti contano gli accessi falliti."
+      },
+      "banMinutes": {
+        "label": "Durata del ban (minuti)",
+        "description": "Per quanto un indirizzo IP bannato resta bloccato."
+      },
+      "save": "Salva le regole",
+      "validation": {
+        "number": "Inserisci un numero intero.",
+        "range": "Inserisci un numero intero da {{min}} a {{max}}."
+      }
+    },
+    "failures": {
+      "title": "Accessi falliti",
+      "description": "Gli ultimi 100 accessi falliti.",
+      "clear": "Svuota",
+      "empty": "Nessun accesso fallito registrato.",
+      "columns": {
+        "time": "Ora",
+        "ip": "Indirizzo IP",
+        "username": "Nome utente",
+        "reason": "Motivo"
+      },
+      "toasts": {
+        "cleared": "Accessi falliti svuotati",
+        "failed": "Impossibile svuotare gli accessi falliti"
+      }
+    },
+    "bans": {
+      "title": "Ban",
+      "description": "Indirizzi IP bloccati adesso.",
+      "unban": "Togli il ban",
+      "empty": "Nessun indirizzo IP bannato.",
+      "columns": {
+        "ip": "Indirizzo IP",
+        "bannedUntil": "Bannato fino a",
+        "reason": "Motivo",
+        "actions": "Azioni"
+      },
+      "toasts": {
+        "removed": "Ban rimosso",
+        "failed": "Impossibile rimuovere il ban"
+      }
+    },
+    "toasts": {
+      "rulesSaved": "Regole di accesso salvate",
+      "rulesSaveFailed": "Impossibile salvare le regole di accesso"
+    }
+  },
   "logs": {
     "description": "Visualizza i log in tempo reale e configura le impostazioni dei log",
     "configuration": {

@@ -480,6 +480,69 @@
       }
     }
   },
+  "loginSecurity": {
+    "title": "Zabezpečení přihlášení",
+    "description": "Zablokuje IP adresu, která při přihlášení moc často selhává.",
+    "rules": {
+      "autoBan": {
+        "label": "Automaticky blokovat IP adresy",
+        "description": "Zablokuje IP adresu, která dosáhne limitu chyb."
+      },
+      "maxFailures": {
+        "label": "Neúspěšná přihlášení",
+        "description": "Kolik neúspěšných přihlášení spustí blokaci."
+      },
+      "windowMinutes": {
+        "label": "Okno chyb (minuty)",
+        "description": "Jak dlouho zpět se neúspěšná přihlášení počítají."
+      },
+      "banMinutes": {
+        "label": "Doba blokování (minuty)",
+        "description": "Jak dlouho zablokovaná IP adresa zůstane blokovaná."
+      },
+      "save": "Uložit pravidla",
+      "validation": {
+        "number": "Zadejte celé číslo.",
+        "range": "Zadejte celé číslo od {{min}} do {{max}}."
+      }
+    },
+    "failures": {
+      "title": "Neúspěšná přihlášení",
+      "description": "Posledních 100 neúspěšných přihlášení.",
+      "clear": "Vymazat",
+      "empty": "Žádné neúspěšné přihlášení zaznamenáno.",
+      "columns": {
+        "time": "Čas",
+        "ip": "IP adresa",
+        "username": "Uživatelské jméno",
+        "reason": "Důvod"
+      },
+      "toasts": {
+        "cleared": "Neúspěšná přihlášení vymazána",
+        "failed": "Neúspěšná přihlášení se nepodařilo vymazat"
+      }
+    },
+    "bans": {
+      "title": "Blokace",
+      "description": "IP adresy blokované právě teď.",
+      "unban": "Odblokovat",
+      "empty": "Žádná IP adresa není blokovaná.",
+      "columns": {
+        "ip": "IP adresa",
+        "bannedUntil": "Blokováno do",
+        "reason": "Důvod",
+        "actions": "Akce"
+      },
+      "toasts": {
+        "removed": "Blokace zrušena",
+        "failed": "Blokaci se nepodařilo zrušit"
+      }
+    },
+    "toasts": {
+      "rulesSaved": "Pravidla přihlášení uložena",
+      "rulesSaveFailed": "Pravidla přihlášení se nepodařilo uložit"
+    }
+  },
   "logs": {
     "description": "Zobrazte živé logy a nastavte nastavení logů",
     "configuration": {

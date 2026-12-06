@@ -63,7 +63,9 @@
       "basicAuthUsername": "Basic Auth Uživatelské jméno",
       "basicAuthPassword": "Basic Auth Heslo",
       "authType": "Typ autentizace",
-      "authTypeDescription": "Vyberte, jak qui se má autentizovat k qBittorrentu."
+      "authTypeDescription": "Vyberte, jak qui se má autentizovat k qBittorrentu.",
+      "clientType": "Klient",
+      "clientTypeDescription": "Vyberte backend torrentového klienta pro tuto instanci."
     },
     "placeholders": {
       "instanceName": "např. Hlavní server nebo Domácí qBittorrent",
@@ -94,6 +96,10 @@
       "none": "Žádná",
       "usernamePassword": "Uživatelské jméno a heslo",
       "apiKey": "API klíč"
+    },
+    "clientType": {
+      "qbittorrent": "qBittorrent",
+      "transmission": "Transmission"
     },
     "sshAfterSave": "Přístup přes SSH k souborům instance se nastavuje v nastavení instance po uložení.",
     "addTitle": "Přidat instanci",

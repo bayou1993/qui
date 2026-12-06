@@ -29,7 +29,7 @@ func checkLibrarySchedule(t *testing.T, db *database.DB) {
 	require.NoError(t, err)
 	instances, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(t, err)
-	instance, err := instances.Create(ctx, "Test", "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+	instance, err := instances.Create(ctx, "Test", "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	defaults, err := store.GetSearchSettings(ctx)

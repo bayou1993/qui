@@ -63,7 +63,7 @@ func benchRunService(b *testing.B, pairs int) (*Service, *models.Instance, *atom
 	db := testdb.NewMigratedSQLite(b, b.Name())
 	instanceStore, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(b, err)
-	instance, err := instanceStore.Create(b.Context(), "bench", server.URL, "", "", nil, nil, false, new(false))
+	instance, err := instanceStore.Create(b.Context(), "bench", server.URL, "", "", nil, nil, false, new(false), "qbittorrent")
 	require.NoError(b, err)
 	clientPool, err := qbittorrent.NewClientPool(instanceStore, models.NewInstanceErrorStore(db), time.Second)
 	require.NoError(b, err)

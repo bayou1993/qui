@@ -147,7 +147,7 @@ func newFlagsRigAt(t *testing.T, webAPI string) *flagsRig {
 	t.Cleanup(srv.Close)
 	rig.srv = srv
 
-	client, err := NewClientWithTimeout(1, srv.URL, "", "", "", nil, nil, false, time.Second, time.Second)
+	client, err := NewClientWithTimeout(1, srv.URL, "", "", "", nil, nil, false, time.Second, time.Second, "qbittorrent")
 	require.NoError(t, err)
 	t.Cleanup(client.optimisticUpdates.Close)
 

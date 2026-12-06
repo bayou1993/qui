@@ -23,7 +23,7 @@ func TestSyncManagerSeedingReady(t *testing.T) {
 	db := testdb.NewMigratedSQLite(t, "dirscan-seeding-ready")
 	instanceStore, err := models.NewInstanceStore(db, []byte("0123456789abcdef0123456789abcdef"))
 	require.NoError(t, err)
-	instance, err := instanceStore.Create(ctx, "synthetic", stub.URL, "user", "pass", nil, nil, false, nil)
+	instance, err := instanceStore.Create(ctx, "synthetic", stub.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	pool, err := qbittorrent.NewClientPool(instanceStore, models.NewInstanceErrorStore(db), 60*time.Second)
 	require.NoError(t, err)

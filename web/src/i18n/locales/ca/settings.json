@@ -477,6 +477,69 @@
       }
     }
   },
+  "loginSecurity": {
+    "title": "Seguretat d'accés",
+    "description": "Banneja una adreça IP que falla massa inici de sessió.",
+    "rules": {
+      "autoBan": {
+        "label": "Bannejar adreces IP automàticament",
+        "description": "Bloqueja una adreça IP que arriba al límit de fallides."
+      },
+      "maxFailures": {
+        "label": "Inicis de sessió fallits",
+        "description": "Quants inicis de sessió fallits disparen un ban."
+      },
+      "windowMinutes": {
+        "label": "Finestra de fallides (minuts)",
+        "description": "Fins a quan enrere compten els inicis de sessió fallits."
+      },
+      "banMinutes": {
+        "label": "Durada del ban (minuts)",
+        "description": "Quant de temps una adreça IP bannejada queda bloquejada."
+      },
+      "save": "Desa les regles",
+      "validation": {
+        "number": "Introduïu un nombre enter.",
+        "range": "Introduïu un nombre enter de {{min}} a {{max}}."
+      }
+    },
+    "failures": {
+      "title": "Inicis de sessió fallits",
+      "description": "Els 100 inicis de sessió fallits més recents.",
+      "clear": "Buida",
+      "empty": "Cap inici de sessió fallit registrat.",
+      "columns": {
+        "time": "Hora",
+        "ip": "Adreça IP",
+        "username": "Nom d'usuari",
+        "reason": "Motiu"
+      },
+      "toasts": {
+        "cleared": "Inicis de sessió fallits buidats",
+        "failed": "No s'han pogut buidar els inicis de sessió fallits"
+      }
+    },
+    "bans": {
+      "title": "Banneigs",
+      "description": "Adreces IP bloquejades ara mateix.",
+      "unban": "Desbannejar",
+      "empty": "Cap adreça IP bannejada.",
+      "columns": {
+        "ip": "Adreça IP",
+        "bannedUntil": "Bannejada fins",
+        "reason": "Motiu",
+        "actions": "Accions"
+      },
+      "toasts": {
+        "removed": "Ban retirat",
+        "failed": "No s'ha pogut retirar el ban"
+      }
+    },
+    "toasts": {
+      "rulesSaved": "Regles d'accés desades",
+      "rulesSaveFailed": "No s'han pogut desar les regles d'accés"
+    }
+  },
   "logs": {
     "description": "Consulta els registres en directe i configura'n les opcions",
     "configuration": {

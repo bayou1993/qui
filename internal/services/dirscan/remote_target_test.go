@@ -283,7 +283,7 @@ func newRemoteRun(t *testing.T, d fsops.PathDialect, store func(row *models.Inst
 	key := []byte("01234567890123456789012345678901")
 	instanceStore, err := models.NewInstanceStore(db, key)
 	require.NoError(t, err)
-	instance, err := instanceStore.Create(ctx, "Test", "http://127.0.0.1:8080", "user", "pass", nil, nil, false, new(false))
+	instance, err := instanceStore.Create(ctx, "Test", "http://127.0.0.1:8080", "user", "pass", nil, nil, false, new(false), "qbittorrent")
 	require.NoError(t, err)
 	indexerStore, err := models.NewTorznabIndexerStore(db, key)
 	require.NoError(t, err)

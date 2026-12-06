@@ -63,7 +63,9 @@
       "basicAuthUsername": "Nome utente Basic Auth",
       "basicAuthPassword": "Password Basic Auth",
       "authType": "Tipo di autenticazione",
-      "authTypeDescription": "Seleziona come qui deve autenticarsi con qBittorrent."
+      "authTypeDescription": "Seleziona come qui deve autenticarsi con qBittorrent.",
+      "clientType": "Client",
+      "clientTypeDescription": "Seleziona il client torrent per questa istanza."
     },
     "placeholders": {
       "instanceName": "es. Server principale o qBittorrent di casa",
@@ -94,6 +96,10 @@
       "none": "Nessuno",
       "usernamePassword": "Nome utente e password",
       "apiKey": "Chiave API"
+    },
+    "clientType": {
+      "qbittorrent": "qBittorrent",
+      "transmission": "Transmission"
     },
     "sshAfterSave": "L'accesso SSH ai file dell'istanza si configura nelle impostazioni dell'istanza dopo il salvataggio.",
     "addTitle": "Aggiungi istanza",

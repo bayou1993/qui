@@ -368,7 +368,7 @@ func (r *seasonPackEndpointRig) addInstance(name string, held []string) int {
 	for i, title := range held {
 		server.Add(qbtstub.Torrent{Hash: fmt.Sprintf("%d%039d", len(r.servers)+1, i+1), Name: title, SavePath: downloads, Layout: qbtstub.RootFolder, Files: []string{title + ".mkv"}})
 	}
-	instance, err := r.instances.Create(r.t.Context(), name, server.URL, "user", "pass", nil, nil, false, new(true))
+	instance, err := r.instances.Create(r.t.Context(), name, server.URL, "user", "pass", nil, nil, false, new(true), "qbittorrent")
 	require.NoError(r.t, err)
 	r.servers[instance.ID] = server
 	r.updateInstance(instance.ID, &models.InstanceUpdateParams{UseHardlinks: new(true), HardlinkBaseDir: new(r.links)})

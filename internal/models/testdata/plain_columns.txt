@@ -458,6 +458,7 @@ instance_reannounce_settings.reannounce_interval_seconds
 instance_reannounce_settings.tags_json
 instance_reannounce_settings.trackers_json
 instance_reannounce_settings.updated_at
+instances.client_type
 instances.fallback_to_regular_mode
 instances.hardlink_base_dir
 instances.hardlink_dir_preset
@@ -871,3 +872,16 @@ whats_new_prompt.id
 whats_new_prompt.last_version
 whats_new_prompt.prompt_version
 whats_new_prompt.updated_at
+auth_security_settings.ban_enabled
+auth_security_settings.id
+auth_security_settings.max_failures
+auth_security_settings.updated_at
+auth_security_settings.window_minutes
+auth_security_settings.ban_minutes
+ip_bans.banned_at
+ip_bans.banned_until
+ip_bans.reason
+login_failures.created_at
+login_failures.id
+login_failures.reason
+login_failures.user_agent

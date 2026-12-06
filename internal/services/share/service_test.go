@@ -99,7 +99,7 @@ func newRig(t *testing.T) *rig {
 	var err error
 	r.instances, err = models.NewInstanceStore(r.db, bytes.Repeat([]byte{7}, 32))
 	require.NoError(t, err)
-	r.instance, err = r.instances.Create(t.Context(), "seedbox", r.stub.URL, "", "", nil, nil, false, new(true))
+	r.instance, err = r.instances.Create(t.Context(), "seedbox", r.stub.URL, "", "", nil, nil, false, new(true), "qbittorrent")
 	require.NoError(t, err)
 	clientPool, err := qbittorrent.NewClientPool(r.instances, models.NewInstanceErrorStore(r.db), time.Second)
 	require.NoError(t, err)

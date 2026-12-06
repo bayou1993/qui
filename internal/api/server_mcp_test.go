@@ -281,7 +281,7 @@ func TestMCPToolListFollowsThePermissionsOfTheKey(t *testing.T) {
 
 func TestMCPToolsHoldTheInstanceLimit(t *testing.T) {
 	rig := newSecretsRig(t)
-	other, err := rig.deps.InstanceStore.Create(t.Context(), "other", "http://127.0.0.1:1", "admin", "secret", nil, nil, false, nil)
+	other, err := rig.deps.InstanceStore.Create(t.Context(), "other", "http://127.0.0.1:1", "admin", "secret", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	session := rig.mcpClient(t, newUsedAPIKey(t, rig.authDB, "limited", models.AllPermissions(), []int{other.ID}))
 

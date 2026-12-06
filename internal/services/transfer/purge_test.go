@@ -95,7 +95,7 @@ func TestTheRowOfATransferTakesOnlyItsGoneHelpersAlong(t *testing.T) {
 			return r.target.ID, hash
 		}},
 		{name: "on an offline instance", protected: true, helper: func(r *rig) (int, string) {
-			offline, err := r.instances.Create(r.t.Context(), "offline", "http://127.0.0.1:1", "", "", nil, nil, false, new(false))
+			offline, err := r.instances.Create(r.t.Context(), "offline", "http://127.0.0.1:1", "", "", nil, nil, false, new(false), "qbittorrent")
 			require.NoError(r.t, err)
 			return offline.ID, "1111111111111111111111111111111111111111"
 		}},
@@ -173,7 +173,7 @@ func TestAKeptHelperGoesAtALaterHourlyPassOnceQuiSeesItGone(t *testing.T) {
 			}
 			file, there := singleFileTorrent(t, "Show.S01E01.mkv", []byte("helper"))
 			r.dst.Seed(file, r.dstDir)
-			offline, err := r.instances.Create(ctx, "offline", "http://127.0.0.1:1", "", "", nil, nil, false, new(false))
+			offline, err := r.instances.Create(ctx, "offline", "http://127.0.0.1:1", "", "", nil, nil, false, new(false), "qbittorrent")
 			require.NoError(t, err)
 			syncNow(r.target.ID)
 			syncNow(r.source.ID)

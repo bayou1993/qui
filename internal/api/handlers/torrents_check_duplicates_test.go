@@ -50,11 +50,11 @@ func TestCheckDuplicatesMatchesHashesInAnyCase(t *testing.T) {
 
 	srv := httptest.NewServer(http.NotFoundHandler())
 	t.Cleanup(srv.Close)
-	instance, err := instanceStore.Create(t.Context(), "alpha", srv.URL, "user", "pass", nil, nil, false, nil)
+	instance, err := instanceStore.Create(t.Context(), "alpha", srv.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	testutil.SetUnexportedField(t, clientPool, "clients", map[int]*qbittorrent.Client{instance.ID: newStaleCachedClient(t, srv.URL, stored)})
 
-	handler := NewTorrentsHandler(qbittorrent.NewSyncManager(clientPool, nil), nil, instanceStore, nil)
+	handler := NewTorrentsHandler(qbittorrent.NewSyncManager(clientPool, nil), qbittorrent.NewSyncManager(clientPool, nil), nil, instanceStore, nil)
 	req := newTorrentFieldRequest(t, instance.ID, map[string]any{
 		"hashes": []string{upperV1, mixedHybrid, upperV2Only, missingHash, lowerV1Again},
 	})
@@ -119,11 +119,11 @@ func checkDuplicates(t *testing.T, stored []qbt.Torrent, hashes []string) map[st
 
 	srv := httptest.NewServer(http.NotFoundHandler())
 	t.Cleanup(srv.Close)
-	instance, err := instanceStore.Create(t.Context(), "alpha", srv.URL, "user", "pass", nil, nil, false, nil)
+	instance, err := instanceStore.Create(t.Context(), "alpha", srv.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	testutil.SetUnexportedField(t, clientPool, "clients", map[int]*qbittorrent.Client{instance.ID: newStaleCachedClient(t, srv.URL, stored)})
 
-	handler := NewTorrentsHandler(qbittorrent.NewSyncManager(clientPool, nil), nil, instanceStore, nil)
+	handler := NewTorrentsHandler(qbittorrent.NewSyncManager(clientPool, nil), qbittorrent.NewSyncManager(clientPool, nil), nil, instanceStore, nil)
 	rec := httptest.NewRecorder()
 	handler.CheckDuplicates(rec, newTorrentFieldRequest(t, instance.ID, map[string]any{"hashes": hashes}))
 	require.Equal(t, http.StatusOK, rec.Code, rec.Body.String())

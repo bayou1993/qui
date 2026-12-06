@@ -24,7 +24,7 @@ func TestListPendingDeletesGroupsTheWaitingTorrentsByRule(t *testing.T) {
 	db := testdb.NewMigratedSQLite(t, "automation-pending-deletes")
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	instance, err := instances.Create(t.Context(), "test", "http://example.invalid", "", "", nil, nil, false, nil)
+	instance, err := instances.Create(t.Context(), "test", "http://example.invalid", "", "", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	rules := models.NewAutomationStore(db)
 	unregistered := &models.RuleCondition{Field: automations.FieldIsUnregistered, Operator: models.OperatorEqual, Value: "true"}

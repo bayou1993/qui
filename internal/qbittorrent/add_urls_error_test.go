@@ -17,7 +17,7 @@ import (
 func TestAddTorrentFromURLsErrorHidesEachURL(t *testing.T) {
 	const key = "fedcba9876543210fedcba9876543210"
 	stub := qbtstub.New(t, t.TempDir())
-	client, err := NewClientWithTimeout(1, stub.URL, "", "", "", nil, nil, false, time.Second, time.Second)
+	client, err := NewClientWithTimeout(1, stub.URL, "", "", "", nil, nil, false, time.Second, time.Second, "qbittorrent")
 	require.NoError(t, err)
 	t.Cleanup(client.optimisticUpdates.Close)
 	sm := NewSyncManager(&ClientPool{clients: map[int]*Client{1: client}}, nil)

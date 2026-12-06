@@ -56,7 +56,7 @@ func createBackupTestInstances(t *testing.T, db *database.DB, count int) {
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
 	for i := range count {
-		_, err := instances.Create(t.Context(), "Seedbox "+strconv.Itoa(i+1), "http://127.0.0.1:8080", "user", "pass", nil, nil, false, nil)
+		_, err := instances.Create(t.Context(), "Seedbox "+strconv.Itoa(i+1), "http://127.0.0.1:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 		require.NoError(t, err)
 	}
 }

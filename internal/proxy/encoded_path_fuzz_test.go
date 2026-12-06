@@ -62,7 +62,7 @@ func FuzzProxyRoutesAnyEncodingOfAPathLikeThePlainPath(f *testing.F) {
 	if err != nil {
 		f.Fatal(err)
 	}
-	instance, err := instanceStore.Create(f.Context(), "test", qb.URL, "", "", nil, nil, false, nil)
+	instance, err := instanceStore.Create(f.Context(), "test", qb.URL, "", "", nil, nil, false, nil, "qbittorrent")
 	if err != nil {
 		f.Fatal(err)
 	}

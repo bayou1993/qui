@@ -27,7 +27,7 @@ func TestUnifiedSortMatchesSingleInstance(t *testing.T) {
 		"b": func(i int) []qbt.TorrentTracker { return sortGoldenTrackers((i + 6) % 24) },
 	}
 	for _, name := range []string{"b", "a"} {
-		instance, err := store.Create(t.Context(), name, "http://127.0.0.1:8080", "", "", nil, nil, false, nil)
+		instance, err := store.Create(t.Context(), name, "http://127.0.0.1:8080", "", "", nil, nil, false, nil, "qbittorrent")
 		require.NoError(t, err)
 		clients[instance.ID] = newSortTestClient(t, instance.ID, trackersByName[name])
 		idByName[name] = instance.ID

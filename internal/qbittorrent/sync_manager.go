@@ -1205,7 +1205,7 @@ func (sm *SyncManager) getClientAndSyncManager(ctx context.Context, instanceID i
 
 	syncManager := client.SyncOwner()
 	if syncManager == nil {
-		return nil, nil, errors.New("sync manager not initialized")
+		return nil, nil, ErrSyncManagerNotInitialized
 	}
 
 	return client, syncManager, nil
@@ -1470,13 +1470,15 @@ func (sm *SyncManager) listInstanceTorrents(ctx context.Context, view *TorrentLi
 			serverState = cached
 		}
 
-		if info, err := client.GetAppInfo(ctx); err != nil {
-			log.Error().
-				Err(err).
-				Int("instanceID", instanceID).
-				Msg("Failed to retrieve qBittorrent app info for torrent stream")
-		} else {
-			appInfo = info
+		if !client.IsTransmission() {
+			if info, err := client.GetAppInfo(ctx); err != nil {
+				log.Error().
+					Err(err).
+					Int("instanceID", instanceID).
+					Msg("Failed to retrieve qBittorrent app info for torrent stream")
+			} else {
+				appInfo = info
+			}
 		}
 	}
 
@@ -1858,6 +1860,11 @@ func sortedTagKeys(values map[string]struct{}) []string {
 
 	return result
 }
+
+// ErrSyncManagerNotInitialized means the client has no live sync loop.
+// Transmission instances are request-driven through the clients.Router
+// seam, so the SSE loop skips them instead of retrying forever.
+var ErrSyncManagerNotInitialized = errors.New("sync manager not initialized")
 
 func (sm *SyncManager) GetSyncOwner(ctx context.Context, instanceID int) (*syncowner.Owner, error) {
 	_, syncManager, err := sm.getClientAndSyncManager(ctx, instanceID)
@@ -4026,6 +4033,12 @@ func (sm *SyncManager) GetPreferenceView(ctx context.Context, instanceID int) ([
 		return nil, fmt.Errorf("failed to get client: %w", err)
 	}
 
+	if client.IsTransmission() {
+		// Transmission has no qBittorrent preference catalog; the settings
+		// UI simply renders nothing for these instances.
+		return nil, nil
+	}
+
 	prefs, err := client.GetAppPreferences(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("failed to get app preferences: %w", err)
@@ -4687,7 +4700,12 @@ func (sm *SyncManager) GetFreeSpace(ctx context.Context, instanceID int) (int64,
 		return 0, errors.New("sync manager not initialized")
 	}
 
-	state := resolveServerState(syncManager, mainDataServerState(mainData))
+	var stateProv serverStateProvider
+	if syncManager != nil {
+		stateProv = syncManager
+	}
+	state := resolveServerState(stateProv, mainDataServerState(mainData))
+
 	if state == nil {
 		return 0, errors.New("server state not available")
 	}

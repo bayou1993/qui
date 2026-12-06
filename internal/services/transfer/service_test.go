@@ -449,7 +449,7 @@ func (r *rig) sshInstance(name, url string) *models.Instance {
 func (r *rig) sshInstanceOn(server *sshtest.Server, name, url string) *models.Instance {
 	r.t.Helper()
 	ctx := r.t.Context()
-	inst, err := r.instances.Create(ctx, name, url, "", "", nil, nil, false, new(false))
+	inst, err := r.instances.Create(ctx, name, url, "", "", nil, nil, false, new(false), "qbittorrent")
 	require.NoError(r.t, err)
 	host, portText, err := net.SplitHostPort(server.Addr)
 	require.NoError(r.t, err)
@@ -464,7 +464,7 @@ func (r *rig) sshInstanceOn(server *sshtest.Server, name, url string) *models.In
 
 func (r *rig) localInstance(name, url string) *models.Instance {
 	r.t.Helper()
-	inst, err := r.instances.Create(r.t.Context(), name, url, "", "", nil, nil, false, new(true))
+	inst, err := r.instances.Create(r.t.Context(), name, url, "", "", nil, nil, false, new(true), "qbittorrent")
 	require.NoError(r.t, err)
 	return inst
 }
@@ -475,7 +475,7 @@ func (r *rig) instanceOn(where side, server *sshtest.Server, name, url string) *
 	case overSFTP:
 		return r.sshInstanceOn(server, name, url)
 	case noAccess:
-		inst, err := r.instances.Create(r.t.Context(), name, url, "", "", nil, nil, false, new(false))
+		inst, err := r.instances.Create(r.t.Context(), name, url, "", "", nil, nil, false, new(false), "qbittorrent")
 		require.NoError(r.t, err)
 		return inst
 	case onDisk:
@@ -762,7 +762,7 @@ func TestTransferRefuses(t *testing.T) {
 			return req
 		}, reason: "The Transfer source and the Transfer target are the same instance."},
 		{name: "a copy through qui to a target without file access", setup: func(r *rig, s show) transfer.Request {
-			other, err := r.instances.Create(t.Context(), "other client", r.dst.URL, "", "", nil, nil, false, new(false))
+			other, err := r.instances.Create(t.Context(), "other client", r.dst.URL, "", "", nil, nil, false, new(false), "qbittorrent")
 			require.NoError(t, err)
 			req := r.request(s)
 			req.TargetInstanceID = other.ID

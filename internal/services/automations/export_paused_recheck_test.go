@@ -256,9 +256,9 @@ func runExport(t *testing.T, tc exportCase) *exportResult {
 	db := testdb.NewMigratedSQLite(t, t.Name())
 	instanceStore, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(t, err)
-	sourceInstance, err := instanceStore.Create(t.Context(), "source", source.URL, "", "", nil, nil, false, new(false))
+	sourceInstance, err := instanceStore.Create(t.Context(), "source", source.URL, "", "", nil, nil, false, new(false), "qbittorrent")
 	require.NoError(t, err)
-	targetInstance, err := instanceStore.Create(t.Context(), "target", target.URL, "", "", nil, nil, false, new(false))
+	targetInstance, err := instanceStore.Create(t.Context(), "target", target.URL, "", "", nil, nil, false, new(false), "qbittorrent")
 	require.NoError(t, err)
 
 	clientPool, err := qbittorrent.NewClientPool(instanceStore, models.NewInstanceErrorStore(db), time.Second)

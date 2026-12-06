@@ -105,13 +105,13 @@ func TestTorrentListLeavesOutPopularityAndPrivateThatTheInstanceDoesNotSend(t *t
 	clients := map[int]*Client{}
 	versions := map[int]string{}
 	for version := range want {
-		instance, err := store.Create(t.Context(), version, "http://127.0.0.1:8080", "", "", nil, nil, false, nil)
+		instance, err := store.Create(t.Context(), version, "http://127.0.0.1:8080", "", "", nil, nil, false, nil, "qbittorrent")
 		require.NoError(t, err)
 		stub := qbtstub.New(t, "/data")
 		stub.WebAPIVersion = version
 		stub.Add(qbtstub.Torrent{Hash: hashA, Name: "Show.S01E01-GRP", SavePath: "/data", Popularity: 1.5, Private: true})
 		stub.Add(qbtstub.Torrent{Hash: hashB, Name: "Show.S01E02-GRP", SavePath: "/data", NoMetadata: true})
-		client, err := NewClientWithTimeout(instance.ID, stub.URL, "", "", "", nil, nil, false, time.Second, time.Second)
+		client, err := NewClientWithTimeout(instance.ID, stub.URL, "", "", "", nil, nil, false, time.Second, time.Second, "qbittorrent")
 		require.NoError(t, err)
 		t.Cleanup(client.optimisticUpdates.Close)
 		require.NoError(t, client.SyncOwner().Sync(t.Context()))

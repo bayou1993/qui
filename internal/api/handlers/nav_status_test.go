@@ -21,7 +21,7 @@ func TestNavStatusCountsFailedBackupsAndAutomations(t *testing.T) {
 	ctx := t.Context()
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	instance, err := instances.Create(ctx, "Seedbox", "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+	instance, err := instances.Create(ctx, "Seedbox", "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	backupStore := models.NewBackupStore(db)

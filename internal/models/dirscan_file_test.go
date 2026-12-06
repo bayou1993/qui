@@ -20,7 +20,7 @@ func TestDirScanStore_UpsertFile_ReplacesChangedFileIDForSamePath(t *testing.T) 
 
 	instanceStore, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	instance, err := instanceStore.Create(ctx, "Test", "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+	instance, err := instanceStore.Create(ctx, "Test", "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	store := models.NewDirScanStore(db)
@@ -57,7 +57,7 @@ func TestDirScanStore_UpsertFile_RoundTripsSearchedIndexerIDs(t *testing.T) {
 
 	instanceStore, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	instance, err := instanceStore.Create(ctx, "Test", "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+	instance, err := instanceStore.Create(ctx, "Test", "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	store := models.NewDirScanStore(db)
@@ -98,7 +98,7 @@ func TestDirScanStore_RequeueNoMatchFiles(t *testing.T) {
 
 	instanceStore, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	instance, err := instanceStore.Create(ctx, "Test", "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+	instance, err := instanceStore.Create(ctx, "Test", "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	store := models.NewDirScanStore(db)
@@ -157,9 +157,9 @@ func TestDirScanStore_UpdateDirectory_ClearsFileIDsWhenTargetInstanceChanges(t *
 
 	instanceStore, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	first, err := instanceStore.Create(ctx, "First", "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+	first, err := instanceStore.Create(ctx, "First", "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
-	second, err := instanceStore.Create(ctx, "Second", "http://localhost:8081", "user", "pass", nil, nil, false, nil)
+	second, err := instanceStore.Create(ctx, "Second", "http://localhost:8081", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	store := models.NewDirScanStore(db)
@@ -203,9 +203,9 @@ func TestDirScanStore_UpdateDirectory_KeepsFileIDsWhenTheUpdateFails(t *testing.
 
 	instanceStore, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	first, err := instanceStore.Create(ctx, "First", "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+	first, err := instanceStore.Create(ctx, "First", "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
-	second, err := instanceStore.Create(ctx, "Second", "http://localhost:8081", "user", "pass", nil, nil, false, nil)
+	second, err := instanceStore.Create(ctx, "Second", "http://localhost:8081", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	store := models.NewDirScanStore(db)

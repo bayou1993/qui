@@ -58,13 +58,13 @@ func newSSHFixture(t *testing.T, name string) *sshFixture {
 	require.NoError(t, err)
 	t.Cleanup(func() { _ = clientPool.Close() })
 
-	instance, err := store.Create(t.Context(), "remote", "http://127.0.0.1:1", "admin", "password", nil, nil, false, nil)
+	instance, err := store.Create(t.Context(), "remote", "http://127.0.0.1:1", "admin", "password", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	server := sshtest.NewServer(t, sshtest.NewSigner(), sshtest.ExecGNU)
 	sshPool := sshpool.NewPool(sshpool.NewDialer(store))
 	t.Cleanup(sshPool.Close)
-	handler := NewInstancesHandler(store, nil, nil, clientPool, nil, nil, sshpool.NewDialer(store), sshPool)
+	handler := NewInstancesHandler(store, nil, nil, clientPool, nil, nil, sshpool.NewDialer(store), sshPool, nil, nil)
 	t.Cleanup(handler.connectionTests.Wait)
 	handler.SetCrossSeedRoutes(crossseedroute.NewService(models.NewCrossSeedRouteStore(db), store, clientPool, internalqbittorrent.NewSyncManager(clientPool, nil), fsops.NewPool(store, local.NewBackend())))
 

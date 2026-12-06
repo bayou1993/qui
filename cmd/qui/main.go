@@ -30,6 +30,7 @@ import (
 	"github.com/autobrr/qui/internal/backups"
 	"github.com/autobrr/qui/internal/buildinfo"
 	"github.com/autobrr/qui/internal/clientmigrate"
+	"github.com/autobrr/qui/internal/clients"
 	"github.com/autobrr/qui/internal/config"
 	"github.com/autobrr/qui/internal/database"
 	"github.com/autobrr/qui/internal/dbinterface"
@@ -72,6 +73,7 @@ import (
 	"github.com/autobrr/qui/internal/services/transferhistory"
 	"github.com/autobrr/qui/internal/sqlite3store"
 	"github.com/autobrr/qui/internal/sshpool"
+	"github.com/autobrr/qui/internal/transmission"
 	"github.com/autobrr/qui/internal/tray"
 	"github.com/autobrr/qui/internal/update"
 	"github.com/autobrr/qui/pkg/version"
@@ -710,6 +712,18 @@ func (app *Application) runServer() {
 	filesManagerService := filesmanager.NewService(db)
 	syncManager.SetFilesManager(filesManagerService)
 
+	// Torrent-client seam: qBittorrent stays the fallback backend; Transmission
+	// instances get their own manager registered per instance id.
+	trManager := transmission.NewManager(instanceStore, errorStore, time.Duration(cfg.Config.QbittorrentTimeout)*time.Second)
+	clientRouter := clients.NewRouter(syncManager)
+	if clientInstances, err := instanceStore.List(context.Background()); err == nil {
+		for _, inst := range clientInstances {
+			if inst.ClientType == "transmission" {
+				clientRouter.Register(inst.ID, inst.ClientType, trManager)
+			}
+		}
+	}
+
 	filesCleanupCtx, filesCleanupCancel := context.WithCancel(context.Background())
 	defer filesCleanupCancel()
 	filesManagerService.StartOrphanCleanup(filesCleanupCtx,
@@ -1038,6 +1052,9 @@ func (app *Application) runServer() {
 		ExternalProgramService:           externalProgramService,
 		ClientPool:                       clientPool,
 		SyncManager:                      syncManager,
+		TorrentsSync:                     clientRouter,
+		ClientRouter:                     clientRouter,
+		TransmissionManager:              trManager,
 		LicenseService:                   licenseService,
 		UpdateService:                    updateService,
 		UpdateAvailability:               updateAvailability,
@@ -1057,6 +1074,7 @@ func (app *Application) runServer() {
 		DashboardSettingsStore:           dashboardSettingsStore,
 		UpdateSettingsStore:              updateSettingsStore,
 		MCPSettingsStore:                 models.NewMCPSettingsStore(db),
+		AuthSecurityStore:                models.NewAuthSecurityStore(db),
 		WhatsNewPromptStore:              whatsNewPromptStore,
 		ClientSettingsStore:              clientSettingsStore,
 		ThemeSettingsStore:               themeSettingsStore,

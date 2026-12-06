@@ -44,7 +44,7 @@ func TestARestoreShowsAHeldTorrentAsAnErrorOfItsStepAndDeletesTheRest(t *testing
 	db := testdb.NewMigratedSQLite(t, "backups-restore-held")
 	instances, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(t, err)
-	instance, err := instances.Create(t.Context(), "test", stub.URL, "", "", nil, nil, false, nil)
+	instance, err := instances.Create(t.Context(), "test", stub.URL, "", "", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	pool, err := qbittorrent.NewClientPool(instances, models.NewInstanceErrorStore(db), time.Minute)
 	require.NoError(t, err)

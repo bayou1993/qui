@@ -78,6 +78,10 @@ func (h *Handler) RegisterRoutes(r chi.Router) {
 		http.Redirect(w, r, target, http.StatusMovedPermanently) //nolint:gosec // G710: same-origin relative target built from the configured base path; the query is carried through unchanged
 	})
 
+	r.Get("/beta", func(w http.ResponseWriter, r *http.Request) {
+		h.servePage(w, r, "beta.html")
+	})
+
 	r.Get("/", h.serveSPA)
 	r.Get("/*", h.serveSPA)
 }
@@ -174,7 +178,13 @@ func (h *Handler) serveAssets(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) serveSPA(w http.ResponseWriter, r *http.Request) {
-	file, err := h.fs.Open("index.html")
+	h.servePage(w, r, "index.html")
+}
+
+// servePage renders a named page from the embedded frontend bundle, injecting
+// the same runtime config script tag the SPA shell relies on.
+func (h *Handler) servePage(w http.ResponseWriter, r *http.Request, name string) {
+	file, err := h.fs.Open(name)
 	if err != nil {
 		http.Error(w, "Not found", http.StatusNotFound)
 		return

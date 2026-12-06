@@ -781,7 +781,7 @@ func adderBlocklist(t *testing.T, hash string) (*models.CrossSeedBlocklistStore,
 	db := testdb.NewMigratedSQLite(t, "adder-blocklist")
 	instanceStore, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	instance, err := instanceStore.Create(t.Context(), "Test", "http://127.0.0.1:8080", "user", "pass", nil, nil, false, nil)
+	instance, err := instanceStore.Create(t.Context(), "Test", "http://127.0.0.1:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	store := models.NewCrossSeedBlocklistStore(db)
@@ -819,7 +819,7 @@ func adderRoutes(t *testing.T, db *database.DB, link adderLink) *crossseedroute.
 		route.SourceInstanceID, route.CrossSeedInstanceID = 2, 1
 		name = "lib"
 	}
-	linked, err := instances.Create(ctx, name, host, "user", "pass", nil, nil, false, nil)
+	linked, err := instances.Create(ctx, name, host, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	require.Equal(t, 2, linked.ID)
 	if link.state == "disabled" {

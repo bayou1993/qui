@@ -341,7 +341,7 @@ func newScheduleFixture(t *testing.T, dbName, indexerURL string, torrents ...qbt
 	require.NoError(t, err)
 	instanceStore, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(t, err)
-	instance, err := instanceStore.Create(t.Context(), "Test", "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+	instance, err := instanceStore.Create(t.Context(), "Test", "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	f := &scheduleFixture{

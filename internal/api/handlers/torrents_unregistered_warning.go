@@ -7,6 +7,7 @@ import (
 	"cmp"
 	"context"
 	"encoding/json"
+	"github.com/autobrr/qui/internal/clients"
 	"net/http"
 	"slices"
 	"strconv"
@@ -49,7 +50,7 @@ type unregisteredSource interface {
 }
 
 type syncUnregisteredSource struct {
-	syncManager *qbittorrent.SyncManager
+	syncManager clients.TorrentSync
 }
 
 func (s syncUnregisteredSource) unregisteredOf(instanceID int) unregisteredReader {

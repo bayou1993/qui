@@ -21,7 +21,7 @@ func TestTheClientProxyRefusesAMoveOfATorrentThatATransferHolds(t *testing.T) {
 	held := strings.Repeat("a", 40)
 	stub := qbtstub.New(t, t.TempDir())
 	stub.Add(qbtstub.Torrent{Hash: held, Name: "Example.Show.S01.1080p.WEB-DL-GRP"})
-	instance, err := rig.deps.InstanceStore.Create(t.Context(), "seedbox", stub.URL, "admin", "secret", nil, nil, false, nil)
+	instance, err := rig.deps.InstanceStore.Create(t.Context(), "seedbox", stub.URL, "admin", "secret", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	require.NoError(t, rig.deps.Transfers.Create(t.Context(), &transfer.Record{
 		Kind: transfer.KindTransfer, State: transfer.StateWaiting, StartedBy: transfer.StartedByUser,

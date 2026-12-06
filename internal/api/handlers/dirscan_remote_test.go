@@ -44,7 +44,7 @@ func newDirScanRemoteFixture(t *testing.T) *dirScanRemoteFixture {
 	require.NoError(t, err)
 
 	create := func(name string, local bool) *models.Instance {
-		instance, err := instances.Create(ctx, name, "http://localhost:8080", "", "", nil, nil, false, &local)
+		instance, err := instances.Create(ctx, name, "http://localhost:8080", "", "", nil, nil, false, &local, "qbittorrent")
 		require.NoError(t, err)
 		return instance
 	}

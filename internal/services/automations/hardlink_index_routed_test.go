@@ -72,9 +72,9 @@ func newRoutedRig(t *testing.T, crossSeedLocal bool) *routedRig {
 	db := testdb.NewMigratedSQLite(t, "hardlink-routed")
 	instances, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(t, err)
-	source, err := instances.Create(ctx, "lib", "http://127.0.0.1:9", "admin", "password", nil, nil, false, new(true))
+	source, err := instances.Create(ctx, "lib", "http://127.0.0.1:9", "admin", "password", nil, nil, false, new(true), "qbittorrent")
 	require.NoError(t, err)
-	crossSeed, err := instances.Create(ctx, "seeds", qbit.URL, "admin", "password", nil, nil, false, new(crossSeedLocal))
+	crossSeed, err := instances.Create(ctx, "seeds", qbit.URL, "admin", "password", nil, nil, false, new(crossSeedLocal), "qbittorrent")
 	require.NoError(t, err)
 
 	row := models.CrossSeedRouteRow{BaseDir: links, MappedPath: "/cs/links"}
@@ -354,9 +354,9 @@ func TestHardlinkIndexRoutedListsUseTheCrossSeedPrint(t *testing.T) {
 	db := testdb.NewMigratedSQLite(t, "hardlink-routed-print")
 	instances, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(t, err)
-	sourceInstance, err := instances.Create(ctx, "lib", sourceQbit.URL, "", "", nil, nil, false, new(true))
+	sourceInstance, err := instances.Create(ctx, "lib", sourceQbit.URL, "", "", nil, nil, false, new(true), "qbittorrent")
 	require.NoError(t, err)
-	crossInstance, err := instances.Create(ctx, "seeds", crossQbit.URL, "", "", nil, nil, false, new(true))
+	crossInstance, err := instances.Create(ctx, "seeds", crossQbit.URL, "", "", nil, nil, false, new(true), "qbittorrent")
 	require.NoError(t, err)
 	routeStore := models.NewCrossSeedRouteStore(db)
 	require.NoError(t, routeStore.Upsert(ctx, &models.CrossSeedRoute{

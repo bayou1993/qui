@@ -247,7 +247,7 @@ func newSecretsRig(t *testing.T, setup ...func(*Dependencies)) *secretsRig {
 	basicUser := "basic"
 	basicPassword := rig.plant("instance basic password", shownToNobody)
 	instance, err := deps.InstanceStore.Create(ctx, "stub", rig.startQBittorrent(t).URL, "user",
-		rig.plant("instance password", shownToNobody), &basicUser, &basicPassword, false, new(true), rig.plant("instance API key", shownToNobody))
+		rig.plant("instance password", shownToNobody), &basicUser, &basicPassword, false, new(true), "qbittorrent", rig.plant("instance API key", shownToNobody))
 	require.NoError(t, err)
 	require.Equal(t, 1, instance.ID)
 

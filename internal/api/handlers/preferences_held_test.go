@@ -32,7 +32,7 @@ func newHeldPreferencesHandler(t *testing.T) (*PreferencesHandler, *qbtstub.Serv
 	db := testdb.NewMigratedSQLite(t, t.Name())
 	instances, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(t, err)
-	instance, err := instances.Create(t.Context(), "primary", stub.URL, "", "", nil, nil, false, nil)
+	instance, err := instances.Create(t.Context(), "primary", stub.URL, "", "", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	clients, err := qbittorrent.NewClientPool(instances, models.NewInstanceErrorStore(db), time.Minute)
 	require.NoError(t, err)

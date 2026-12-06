@@ -25,6 +25,7 @@ import {
   instanceFormDefaults,
   instanceSubmitData,
   isInstanceAuthType,
+  isInstanceClientType,
   REDACTED,
   type InstanceAuthType
 } from "./instance-form-data"
@@ -126,6 +127,24 @@ export function InstanceConnectionForm({ instance, onSave, children }: InstanceC
           </Field>
         )}
       </form.Field>
+
+      <Field label={t("form.labels.clientType")} help={t("form.labels.clientTypeDescription")}>
+        {(control) => (
+          <form.Field name="clientType">
+            {(field) => (
+              <Select value={field.state.value} onValueChange={(value) => isInstanceClientType(value) && field.handleChange(value)}>
+                <SelectTrigger {...control} className="w-full max-sm:data-[size=default]:h-10">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="qbittorrent">{t("form.clientType.qbittorrent")}</SelectItem>
+                  <SelectItem value="transmission">{t("form.clientType.transmission")}</SelectItem>
+                </SelectContent>
+              </Select>
+            )}
+          </form.Field>
+        )}
+      </Field>
 
       <Field label={t("form.labels.authType")} help={t("form.labels.authTypeDescription")}>
         {(control) => (

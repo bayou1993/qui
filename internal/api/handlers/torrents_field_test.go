@@ -42,7 +42,7 @@ func TestGetTorrentField_TagBaselineAcceptsFrontendMixedSelectionPayload(t *test
 		},
 	})
 
-	handler := NewTorrentsHandler(syncManager, nil, instanceStore, nil)
+	handler := NewTorrentsHandler(syncManager, syncManager, nil, instanceStore, nil)
 	req := newTorrentFieldRequest(t, allInstancesID, map[string]any{
 		"field":       "tags",
 		"hashes":      []string{"aaa0000000000000000000000000000000000000", "bbb0000000000000000000000000000000000000"},
@@ -72,7 +72,7 @@ func TestGetTorrentField_TagBaselineHandlesDuplicateCrossInstanceHashesWithoutTa
 		},
 	})
 
-	handler := NewTorrentsHandler(syncManager, nil, instanceStore, nil)
+	handler := NewTorrentsHandler(syncManager, syncManager, nil, instanceStore, nil)
 	req := newTorrentFieldRequest(t, allInstancesID, map[string]any{
 		"field":       "tags",
 		"hashes":      []string{"5ba7ed0000000000000000000000000000000000"},
@@ -100,7 +100,7 @@ func TestGetTorrentField_MagnetURIReturnsSelectedLinks(t *testing.T) {
 		},
 	})
 
-	handler := NewTorrentsHandler(syncManager, nil, instanceStore, nil)
+	handler := NewTorrentsHandler(syncManager, syncManager, nil, instanceStore, nil)
 	req := newTorrentFieldRequest(t, instanceIDs["alpha"], map[string]any{
 		"field": "magnet_uri",
 		"sort":  "name",
@@ -129,7 +129,7 @@ func TestGetTorrentField_FullPathReturnsContentPath(t *testing.T) {
 			{Name: "Pending", Hash: "bbb0000000000000000000000000000000000000", SavePath: "/data/tv"},
 		},
 	})
-	handler := NewTorrentsHandler(syncManager, nil, instanceStore, nil)
+	handler := NewTorrentsHandler(syncManager, syncManager, nil, instanceStore, nil)
 
 	for name, body := range map[string]map[string]any{
 		"select all":      {"field": "full_path", "sort": "name", "order": "asc"},
@@ -161,7 +161,7 @@ func TestGetTorrentField_MagnetURIExplicitHashes(t *testing.T) {
 		},
 	})
 
-	handler := NewTorrentsHandler(syncManager, nil, instanceStore, nil)
+	handler := NewTorrentsHandler(syncManager, syncManager, nil, instanceStore, nil)
 	req := newTorrentFieldRequest(t, instanceIDs["alpha"], map[string]any{
 		"field":  "magnet_uri",
 		"hashes": []string{"aaa0000000000000000000000000000000000000", "ccc0000000000000000000000000000000000000"},
@@ -193,7 +193,7 @@ func TestGetTorrentField_MagnetURICrossInstanceFilterScope(t *testing.T) {
 		},
 	})
 
-	handler := NewTorrentsHandler(syncManager, nil, instanceStore, nil)
+	handler := NewTorrentsHandler(syncManager, syncManager, nil, instanceStore, nil)
 	req := newTorrentFieldRequest(t, allInstancesID, map[string]any{
 		"field":       "magnet_uri",
 		"instanceIds": []int{instanceIDs["alpha"], instanceIDs["beta"]},
@@ -221,10 +221,10 @@ func TestGetTorrentField_CrossInstancePartialResultsRejected(t *testing.T) {
 		},
 	})
 
-	broken, err := instanceStore.Create(context.Background(), "beta", "http://127.0.0.1:1", "user", "pass", nil, nil, false, nil)
+	broken, err := instanceStore.Create(context.Background(), "beta", "http://127.0.0.1:1", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
-	handler := NewTorrentsHandler(syncManager, nil, instanceStore, nil)
+	handler := NewTorrentsHandler(syncManager, syncManager, nil, instanceStore, nil)
 	req := newTorrentFieldRequest(t, allInstancesID, map[string]any{
 		"field":       "magnet_uri",
 		"instanceIds": []int{instanceIDs["alpha"], broken.ID},
@@ -246,7 +246,7 @@ func TestGetTorrentField_SingleInstanceFormatsLikeUnified(t *testing.T) {
 		},
 	})
 
-	handler := NewTorrentsHandler(syncManager, nil, instanceStore, nil)
+	handler := NewTorrentsHandler(syncManager, syncManager, nil, instanceStore, nil)
 	for field, want := range map[string][]string{
 		"hash": {"AAA0000000000000000000000000000000000000"},
 		"name": {"Alpha"},
@@ -368,7 +368,7 @@ func createTorrentFieldTestHarness(t *testing.T, torrentsByInstanceName map[stri
 	clients := make(map[int]*quiqbt.Client, len(torrentsByInstanceName))
 
 	for instanceName, torrents := range torrentsByInstanceName {
-		instance, createErr := instanceStore.Create(context.Background(), instanceName, "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+		instance, createErr := instanceStore.Create(context.Background(), instanceName, "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 		require.NoError(t, createErr)
 
 		instanceIDs[instanceName] = instance.ID
@@ -403,7 +403,7 @@ func createStaleCrossInstanceReadHarness(t *testing.T) (*TorrentsHandler, func()
 	clientPool, err := quiqbt.NewClientPool(instanceStore, errorStore, 60*time.Second)
 	require.NoError(t, err)
 
-	instance, err := instanceStore.Create(context.Background(), "alpha", srv.URL, "user", "pass", nil, nil, false, nil)
+	instance, err := instanceStore.Create(context.Background(), "alpha", srv.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	client := newStaleCachedClient(t, srv.URL, []qbt.Torrent{
@@ -420,7 +420,7 @@ func createStaleCrossInstanceReadHarness(t *testing.T) (*TorrentsHandler, func()
 	}
 	t.Cleanup(release)
 
-	return NewTorrentsHandler(quiqbt.NewSyncManager(clientPool, nil), nil, instanceStore, nil), release
+	return NewTorrentsHandler(quiqbt.NewSyncManager(clientPool, nil), quiqbt.NewSyncManager(clientPool, nil), nil, instanceStore, nil), release
 }
 
 type unifiedPollHarness struct {
@@ -442,9 +442,9 @@ func newUnifiedPollHarness(t *testing.T) *unifiedPollHarness {
 	require.NoError(t, err)
 	t.Cleanup(func() { _ = clientPool.Close() })
 
-	warm, err := instanceStore.Create(t.Context(), "warm", "http://warm.example.invalid", "user", "pass", nil, nil, false, nil)
+	warm, err := instanceStore.Create(t.Context(), "warm", "http://warm.example.invalid", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
-	cold, err := instanceStore.Create(t.Context(), "cold", "http://cold.example.invalid", "user", "pass", nil, nil, false, nil)
+	cold, err := instanceStore.Create(t.Context(), "cold", "http://cold.example.invalid", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	h := &unifiedPollHarness{
@@ -455,7 +455,7 @@ func newUnifiedPollHarness(t *testing.T) *unifiedPollHarness {
 	}
 	testutil.SetUnexportedField(t, clientPool, "clients", map[int]*quiqbt.Client{warm.ID: h.warm.client, cold.ID: h.cold.client})
 	h.syncManager = quiqbt.NewSyncManager(clientPool, nil)
-	h.handler = NewTorrentsHandler(h.syncManager, nil, instanceStore, nil)
+	h.handler = NewTorrentsHandler(h.syncManager, h.syncManager, nil, instanceStore, nil)
 	return h
 }
 

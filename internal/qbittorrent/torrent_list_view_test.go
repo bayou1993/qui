@@ -29,7 +29,7 @@ func newViewTestManager(t *testing.T) (*SyncManager, int) {
 	clients := map[int]*Client{}
 	ids := make([]int, 0, 2)
 	for _, name := range []string{"a", "b"} {
-		instance, err := store.Create(t.Context(), name, "http://127.0.0.1:8080", "", "", nil, nil, false, nil)
+		instance, err := store.Create(t.Context(), name, "http://127.0.0.1:8080", "", "", nil, nil, false, nil, "qbittorrent")
 		require.NoError(t, err)
 		clients[instance.ID] = newRuleTestClient(t, instance.ID, map[string]any{
 			"torrents": map[string]any{

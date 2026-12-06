@@ -90,7 +90,7 @@ func runInstancePublicPeerAddressRoundTrip(ctx context.Context, t *testing.T, db
 
 	store, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(t, err)
-	instance, err := store.Create(ctx, "seedbox", "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+	instance, err := store.Create(ctx, "seedbox", "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	update := func(params *models.InstanceUpdateParams) string {
 		t.Helper()

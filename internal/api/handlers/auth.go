@@ -18,7 +18,9 @@ import (
 	"github.com/alexedwards/scs/v2"
 	"github.com/go-chi/chi/v5"
 	"github.com/rs/zerolog/log"
-	"golang.org/x/time/rate"
+
+	"net"
+	"strings"
 
 	"github.com/autobrr/qui/internal/auth"
 	"github.com/autobrr/qui/internal/domain"
@@ -34,12 +36,24 @@ type AuthHandler struct {
 	instanceStore  *models.InstanceStore
 	clientPool     *qbittorrent.ClientPool
 	syncManager    *qbittorrent.SyncManager
-	loginLimiter   *rate.Limiter
+	securityStore  *models.AuthSecurityStore
 	loginMu        sync.Mutex
 }
 
-func newLoginLimiter() *rate.Limiter {
-	return rate.NewLimiter(rate.Every(time.Minute/5), 5)
+// clientIP returns the peer address of the request, honouring a single
+// proxy hop via X-Forwarded-For.
+func clientIP(r *http.Request) string {
+	if fwd := r.Header.Get("X-Forwarded-For"); fwd != "" {
+		if first, _, ok := strings.Cut(fwd, ","); ok {
+			if trimmed := strings.TrimSpace(first); trimmed != "" {
+				return trimmed
+			}
+		}
+	}
+	if host, _, err := net.SplitHostPort(r.RemoteAddr); err == nil && host != "" {
+		return host
+	}
+	return r.RemoteAddr
 }
 
 const maxCredentialsBodySize = 1 << 20
@@ -66,6 +80,7 @@ func NewAuthHandler(
 	instanceStore *models.InstanceStore,
 	clientPool *qbittorrent.ClientPool,
 	syncManager *qbittorrent.SyncManager,
+	securityStore *models.AuthSecurityStore,
 ) (*AuthHandler, error) {
 	h := &AuthHandler{
 		authService:    authService,
@@ -73,8 +88,8 @@ func NewAuthHandler(
 		instanceStore:  instanceStore,
 		clientPool:     clientPool,
 		syncManager:    syncManager,
+		securityStore:  securityStore,
 		config:         config,
-		loginLimiter:   newLoginLimiter(),
 	}
 
 	if config.OIDCEnabled {
@@ -287,20 +302,39 @@ func (h *AuthHandler) warmSession(ctx context.Context) {
 	}()
 }
 
-var errTooManyLogins = errors.New("too many failed login attempts")
-
 func (h *AuthHandler) checkPassword(ctx context.Context, username, password string) (*models.User, error) {
 	h.loginMu.Lock()
 	defer h.loginMu.Unlock()
 
-	if h.loginLimiter.Tokens() < 1 {
-		return nil, errTooManyLogins
+	return h.authService.Login(ctx, username, password)
+}
+
+func (h *AuthHandler) activeBan(r *http.Request) (*models.IPBan, error) {
+	if h.securityStore == nil {
+		return nil, nil
 	}
-	user, err := h.authService.Login(ctx, username, password)
-	if errors.Is(err, auth.ErrInvalidCredentials) {
-		h.loginLimiter.Allow()
+	return h.securityStore.GetActiveBan(r.Context(), clientIP(r), time.Now())
+}
+
+func (h *AuthHandler) recordLoginFailure(r *http.Request, username, reason string) {
+	if h.securityStore == nil {
+		return
 	}
-	return user, err
+	ctx := r.Context()
+	ip := clientIP(r)
+	_ = h.securityStore.RecordFailure(ctx, ip, username, r.UserAgent(), reason)
+
+	settings, err := h.securityStore.GetSettings(ctx)
+	if err != nil || !settings.BanEnabled {
+		return
+	}
+	count, err := h.securityStore.CountFailuresSince(ctx, ip, time.Now().Add(-time.Duration(settings.WindowMinutes)*time.Minute))
+	if err != nil || count < settings.MaxFailures {
+		return
+	}
+	now := time.Now()
+	_ = h.securityStore.BanIP(ctx, ip, now.Add(time.Duration(settings.BanMinutes)*time.Minute), reason)
+	_ = h.securityStore.ClearFailuresForIP(ctx, ip)
 }
 
 func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
@@ -312,6 +346,13 @@ func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if ban, err := h.activeBan(r); err == nil && ban != nil {
+		retryAfter := max(int(time.Until(ban.BannedUntil).Seconds()+0.999), 1)
+		w.Header().Set("Retry-After", strconv.Itoa(retryAfter))
+		RespondError(w, http.StatusLocked, "Too many failed login attempts, this IP is banned until "+ban.BannedUntil.Local().Format(time.RFC3339))
+		return
+	}
+
 	var req LoginRequest
 	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, maxCredentialsBodySize)).Decode(&req); err != nil {
 		RespondError(w, http.StatusBadRequest, "Invalid request body")
@@ -320,11 +361,8 @@ func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
 
 	user, err := h.checkPassword(r.Context(), req.Username, req.Password)
 	if err != nil {
-		if errors.Is(err, errTooManyLogins) {
-			RespondError(w, http.StatusTooManyRequests, "Too many failed login attempts, try again later")
-			return
-		}
 		if errors.Is(err, auth.ErrInvalidCredentials) {
+			h.recordLoginFailure(r, req.Username, "invalid password")
 			RespondError(w, http.StatusUnauthorized, "Invalid credentials")
 			return
 		}
@@ -349,6 +387,10 @@ func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
 	h.sessionManager.Put(r.Context(), "auth_method", "password")
 
 	h.sessionManager.RememberMe(r.Context(), req.RememberMe)
+
+	if h.securityStore != nil {
+		_ = h.securityStore.ClearFailuresForIP(r.Context(), clientIP(r))
+	}
 
 	go h.warmSession(context.Background()) //nolint:gosec // G118: session warm-up must outlive the login request
 

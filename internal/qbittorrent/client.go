@@ -52,6 +52,7 @@ type peerSyncEntry struct {
 type Client struct {
 	api                  *qbt.Client
 	instanceID           int
+	clientType           string
 	version              *semver.Version
 	lastHealthCheck      time.Time
 	isHealthy            bool
@@ -96,13 +97,13 @@ type Client struct {
 	activeTaskMu         sync.Mutex
 }
 
-func NewClientWithTimeout(instanceID int, instanceHost, username, password, apiKey string, basicUsername, basicPassword *string, tlsSkipVerify bool, loginTimeout, transportTimeout time.Duration) (*Client, error) {
+func NewClientWithTimeout(instanceID int, instanceHost, username, password, apiKey string, basicUsername, basicPassword *string, tlsSkipVerify bool, loginTimeout, transportTimeout time.Duration, clientType string) (*Client, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), loginTimeout)
 	defer cancel()
-	return newClient(ctx, instanceID, instanceHost, username, password, apiKey, basicUsername, basicPassword, tlsSkipVerify, transportTimeout)
+	return newClient(ctx, instanceID, instanceHost, username, password, apiKey, basicUsername, basicPassword, tlsSkipVerify, transportTimeout, clientType)
 }
 
-func newClient(ctx context.Context, instanceID int, instanceHost, username, password, apiKey string, basicUsername, basicPassword *string, tlsSkipVerify bool, transportTimeout time.Duration) (*Client, error) {
+func newClient(ctx context.Context, instanceID int, instanceHost, username, password, apiKey string, basicUsername, basicPassword *string, tlsSkipVerify bool, transportTimeout time.Duration, clientType string) (*Client, error) {
 	instanceHost, hostUser, hostPass := splitHostUserinfo(instanceHost)
 
 	cfg := qbt.Config{
@@ -126,13 +127,16 @@ func newClient(ctx context.Context, instanceID int, instanceHost, username, pass
 
 	qbtClient := qbt.NewClient(cfg)
 
-	if err := qbtClient.LoginCtx(ctx); err != nil {
-		return nil, fmt.Errorf("failed to connect to qBittorrent instance: %w", err)
+	if clientType != "transmission" {
+		if err := qbtClient.LoginCtx(ctx); err != nil {
+			return nil, fmt.Errorf("failed to connect to qBittorrent instance: %w", err)
+		}
 	}
 
 	client := &Client{
 		api:             qbtClient,
 		instanceID:      instanceID,
+		clientType:      clientType,
 		lastHealthCheck: time.Now(),
 		isHealthy:       true,
 		optimisticUpdates: ttlcache.New[string, *OptimisticTorrentUpdate](
@@ -143,7 +147,11 @@ func newClient(ctx context.Context, instanceID int, instanceHost, username, pass
 		addedState:        make(map[string]struct{}),
 	}
 
-	if err := client.RefreshCapabilities(ctx); err != nil {
+	if clientType == "transmission" {
+		// Transmission instances are driven through the clients.Router seam;
+		// probing the qBittorrent webapi against TR's RPC would just fail.
+		client.updateHealthStatus(true)
+	} else if err := client.RefreshCapabilities(ctx); err != nil {
 		if errors.Is(err, errInvalidWebAPIVersion) {
 			client.updateHealthStatus(false)
 			return nil, fmt.Errorf("failed to verify qBittorrent session: %w", err)
@@ -167,8 +175,10 @@ func newClient(ctx context.Context, instanceID int, instanceHost, username, pass
 	syncOpts.BeforeFullUpdate = client.refreshCapabilitiesBeforeFullUpdate
 	syncOpts.OnTorrentsLeftOut = client.handleTorrentsLeftOut
 
-	client.syncManager = syncowner.New(qbtClient, syncOpts)
-	client.syncManager.Trackers().SetUseIncludeTrackers(client.Supports(CapTrackerHealth))
+	if clientType != "transmission" {
+		client.syncManager = syncowner.New(qbtClient, syncOpts)
+		client.syncManager.Trackers().SetUseIncludeTrackers(client.Supports(CapTrackerHealth))
+	}
 
 	log.Debug().
 		Int("instanceID", instanceID).
@@ -456,7 +466,17 @@ func (c *Client) getTorrentsByHashesUnchecked(hashes []infohash.Hash) []*qbt.Tor
 	return foundTorrents(snapshotIndex(syncManager.SnapshotUnchecked()).Torrents(hashes))
 }
 
+// IsTransmission reports whether the instance is served through the
+// Transmission RPC seam; its qBittorrent webapi client is only a carrier.
+func (c *Client) IsTransmission() bool { return c.clientType == "transmission" }
+
 func (c *Client) HealthCheck(ctx context.Context) error {
+	if c.IsTransmission() {
+		// The Transmission RPC is probed through the manager's Ping; the
+		// qBittorrent webapi has no session on a Transmission host.
+		return nil
+	}
+
 	if c.GetWebAPIVersion() != "" && c.IsHealthy() && time.Since(c.GetLastHealthCheck()) < minHealthCheckInterval {
 		return nil
 	}

@@ -193,7 +193,7 @@ func newStubServiceWithPool(t *testing.T, crossMatcher CrossMatcher, stubs ...*s
 	require.NoError(t, err)
 	instanceIDs := make([]int, 0, len(stubs))
 	for i, stub := range stubs {
-		instance, err := instanceStore.Create(t.Context(), fmt.Sprintf("stub-%d", i), stub.url, "", "", nil, nil, false, new(stub.localFS))
+		instance, err := instanceStore.Create(t.Context(), fmt.Sprintf("stub-%d", i), stub.url, "", "", nil, nil, false, new(stub.localFS), "qbittorrent")
 		require.NoError(t, err)
 		instanceIDs = append(instanceIDs, instance.ID)
 		clearHardlinkIndex := func() {

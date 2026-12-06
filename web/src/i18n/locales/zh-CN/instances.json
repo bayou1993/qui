@@ -63,7 +63,9 @@
       "basicAuthUsername": "基本认证用户名",
       "basicAuthPassword": "基本认证密码",
       "authType": "认证方式",
-      "authTypeDescription": "选择 qui 连接 qBittorrent 时使用的认证方式。"
+      "authTypeDescription": "选择 qui 连接 qBittorrent 时使用的认证方式。",
+      "clientType": "客户端",
+      "clientTypeDescription": "选择该实例使用的下载器后端。"
     },
     "placeholders": {
       "instanceName": "例如：主服务器 或 家用 qBittorrent",
@@ -94,6 +96,10 @@
       "none": "无",
       "usernamePassword": "用户名和密码",
       "apiKey": "API 密钥"
+    },
+    "clientType": {
+      "qbittorrent": "qBittorrent",
+      "transmission": "Transmission"
     },
     "sshAfterSave": "保存后，可在实例设置中配置通过 SSH 访问该实例的文件。",
     "addTitle": "添加实例",

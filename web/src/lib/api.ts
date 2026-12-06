@@ -185,7 +185,10 @@ import type {
   RunningRelease,
   UpdateChannel,
   UpdateChannelSettings,
-  McpSettings
+  McpSettings,
+  AuthSecuritySettings,
+  SecurityMessage,
+  SecurityOverview
 } from "@/types"
 import type {
   ArrInstance,
@@ -2395,6 +2398,25 @@ class ApiClient {
       method: "PUT",
       body: JSON.stringify({ currentPassword, newPassword }),
     })
+  }
+
+  async getSecurity(): Promise<SecurityOverview> {
+    return this.request<SecurityOverview>("/security")
+  }
+
+  async updateSecuritySettings(settings: AuthSecuritySettings): Promise<SecurityOverview> {
+    return this.request<SecurityOverview>("/security/settings", {
+      method: "PUT",
+      body: JSON.stringify(settings),
+    })
+  }
+
+  async clearLoginFailures(): Promise<SecurityMessage> {
+    return this.request<SecurityMessage>("/security/failures", { method: "DELETE" })
+  }
+
+  async deleteBan(ip: string): Promise<SecurityMessage> {
+    return this.request<SecurityMessage>(`/security/bans/${encodeURIComponent(ip)}`, { method: "DELETE" })
   }
 
   async getApiKeys(): Promise<ApiKey[]> {

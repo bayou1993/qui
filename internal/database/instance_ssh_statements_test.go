@@ -33,7 +33,7 @@ func runInstanceSSHLifecycle(ctx context.Context, t *testing.T, db dbinterface.Q
 	store, err := models.NewInstanceStore(db, sshtest.EncryptionKey())
 	require.NoError(t, err)
 
-	instance, err := store.Create(ctx, "ssh-lifecycle", "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+	instance, err := store.Create(ctx, "ssh-lifecycle", "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	hostKey := sshtest.HostKey()

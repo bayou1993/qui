@@ -20,13 +20,13 @@ import (
 func TestMemoryBudget_StreamPayload(t *testing.T) {
 	const budget = 10 * biglib.MB
 
-	client, err := qbittorrent.NewClientWithTimeout(1, biglib.Serve(t, biglib.Torrents(biglib.Size)), "", "", "", nil, nil, false, time.Minute, time.Minute)
+	client, err := qbittorrent.NewClientWithTimeout(1, biglib.Serve(t, biglib.Torrents(biglib.Size)), "", "", "", nil, nil, false, time.Minute, time.Minute, "qbittorrent")
 	require.NoError(t, err)
 	require.NoError(t, client.SyncOwner().Sync(t.Context()))
 	db := testdb.NewMigratedSQLite(t, "memory-budget")
 	instanceStore, err := models.NewInstanceStore(db, make([]byte, 32))
 	require.NoError(t, err)
-	instance, err := instanceStore.Create(t.Context(), "main", "http://qbt.example.invalid", "user", "pass", nil, nil, false, nil)
+	instance, err := instanceStore.Create(t.Context(), "main", "http://qbt.example.invalid", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	require.Equal(t, 1, instance.ID)
 	pool, err := qbittorrent.NewClientPool(instanceStore, models.NewInstanceErrorStore(db), time.Minute)

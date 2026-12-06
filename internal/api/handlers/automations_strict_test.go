@@ -24,7 +24,7 @@ func TestAutomationStrictDecode(t *testing.T) {
 	db := testdb.NewMigratedSQLite(t, "automation-strict-decode")
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	instance, err := instances.Create(t.Context(), "test", "http://example.invalid", "", "", nil, nil, false, nil)
+	instance, err := instances.Create(t.Context(), "test", "http://example.invalid", "", "", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	store := models.NewAutomationStore(db)
 	handler := NewAutomationHandler(store, nil, instances, nil, &automations.Service{})

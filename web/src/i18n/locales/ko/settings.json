@@ -476,6 +476,69 @@
       }
     }
   },
+  "loginSecurity": {
+    "title": "로그인 보안",
+    "description": "로그인이 너무 많이 실패한 IP 주소를 차단합니다.",
+    "rules": {
+      "autoBan": {
+        "label": "IP 주소 자동 차단",
+        "description": "실패 횟수 한도에 도달한 IP 주소를 차단합니다."
+      },
+      "maxFailures": {
+        "label": "실패한 로그인",
+        "description": "실패한 로그인이 몇 번이어야 차단을 시작할지 정합니다."
+      },
+      "windowMinutes": {
+        "label": "실패 집계 기간(분)",
+        "description": "실패한 로그인을 얼마나 오래전까지 셀지 정합니다."
+      },
+      "banMinutes": {
+        "label": "차단 기간(분)",
+        "description": "차단된 IP 주소가 얼마나 오래 차단될지 정합니다."
+      },
+      "save": "규칙 저장",
+      "validation": {
+        "number": "정수를 입력하세요.",
+        "range": "{{min}}부터 {{max}}까지의 정수를 입력하세요."
+      }
+    },
+    "failures": {
+      "title": "실패한 로그인",
+      "description": "최근 실패한 로그인 100건.",
+      "clear": "비우기",
+      "empty": "기록된 실패한 로그인이 없습니다.",
+      "columns": {
+        "time": "시간",
+        "ip": "IP 주소",
+        "username": "사용자 이름",
+        "reason": "사유"
+      },
+      "toasts": {
+        "cleared": "실패한 로그인을 비웠습니다",
+        "failed": "실패한 로그인을 비우지 못했습니다"
+      }
+    },
+    "bans": {
+      "title": "차단",
+      "description": "현재 차단된 IP 주소.",
+      "unban": "차단 해제",
+      "empty": "차단된 IP 주소가 없습니다.",
+      "columns": {
+        "ip": "IP 주소",
+        "bannedUntil": "차단 해제 시각",
+        "reason": "사유",
+        "actions": "동작"
+      },
+      "toasts": {
+        "removed": "차단을 해제했습니다",
+        "failed": "차단을 해제하지 못했습니다"
+      }
+    },
+    "toasts": {
+      "rulesSaved": "로그인 규칙을 저장했습니다",
+      "rulesSaveFailed": "로그인 규칙을 저장하지 못했습니다"
+    }
+  },
   "logs": {
     "description": "실시간 로그를 보고 로그 설정을 구성합니다",
     "configuration": {

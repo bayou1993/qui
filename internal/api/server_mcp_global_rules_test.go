@@ -128,7 +128,7 @@ func TestMCPSaveAutomationRefusesAGlobalRuleThatRunsAnExternalProgram(t *testing
 
 func TestMCPListPreviewAndDryRunAGlobalRule(t *testing.T) {
 	rig := newSecretsRig(t)
-	other, err := rig.deps.InstanceStore.Create(t.Context(), "other", "http://127.0.0.1:1", "admin", "secret", nil, nil, false, nil)
+	other, err := rig.deps.InstanceStore.Create(t.Context(), "other", "http://127.0.0.1:1", "admin", "secret", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	hardlinkRule := `{"name":"hardlinks","trackerPattern":"*","conditions":{"schemaVersion":"1","tag":{"enabled":true,"tags":["linked"],"mode":"add",` +
 		`"condition":{"field":"HARDLINK_SCOPE","operator":"EQUAL","value":"none"}}}}`

@@ -55,7 +55,7 @@ func TestGetDeleteCrossSeeds_SelectAllChecksEverySelectedTorrent(t *testing.T) {
 	}))
 	t.Cleanup(srv.Close)
 
-	instance, err := instanceStore.Create(t.Context(), "alpha", srv.URL, "user", "pass", nil, nil, false, nil)
+	instance, err := instanceStore.Create(t.Context(), "alpha", srv.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	testutil.SetUnexportedField(t, clientPool, "clients", map[int]*qbittorrent.Client{instance.ID: newStaleCachedClient(t, srv.URL, []qbt.Torrent{
 		{Name: "A", Hash: "aaa0000000000000000000000000000000000000", AddedOn: 3},
@@ -64,7 +64,7 @@ func TestGetDeleteCrossSeeds_SelectAllChecksEverySelectedTorrent(t *testing.T) {
 	})})
 
 	finder := &fakeDeleteMatches{hashes: make(map[int][]string)}
-	handler := NewTorrentsHandler(qbittorrent.NewSyncManager(clientPool, nil), nil, instanceStore, nil)
+	handler := NewTorrentsHandler(qbittorrent.NewSyncManager(clientPool, nil), qbittorrent.NewSyncManager(clientPool, nil), nil, instanceStore, nil)
 	handler.deleteMatches = finder
 	req := newTorrentFieldRequest(t, instance.ID, map[string]any{
 		"selectAll":     true,

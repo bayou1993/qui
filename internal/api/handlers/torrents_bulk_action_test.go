@@ -264,14 +264,14 @@ func TestBulkAction_UnifiedScopeTargetsReachOneInstance(t *testing.T) {
 		}))
 		t.Cleanup(srv.Close)
 
-		instance, createErr := instanceStore.Create(t.Context(), name, srv.URL, "user", "pass", nil, nil, false, nil)
+		instance, createErr := instanceStore.Create(t.Context(), name, srv.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 		require.NoError(t, createErr)
 		instanceIDs[name] = instance.ID
 		clients[instance.ID] = newStaleCachedClient(t, srv.URL, shared)
 	}
 	testutil.SetUnexportedField(t, clientPool, "clients", clients)
 
-	handler := NewTorrentsHandler(qbittorrent.NewSyncManager(clientPool, nil), nil, instanceStore, nil)
+	handler := NewTorrentsHandler(qbittorrent.NewSyncManager(clientPool, nil), qbittorrent.NewSyncManager(clientPool, nil), nil, instanceStore, nil)
 	req := newTorrentFieldRequest(t, allInstancesID, map[string]any{
 		"action":      "recheck",
 		"hashes":      []string{"5ba7ed0000000000000000000000000000000000"},
@@ -314,14 +314,14 @@ func TestBulkAction_SelectAllExcludesHybridByV1Hash(t *testing.T) {
 	}))
 	t.Cleanup(srv.Close)
 
-	instance, err := instanceStore.Create(t.Context(), "alpha", srv.URL, "user", "pass", nil, nil, false, nil)
+	instance, err := instanceStore.Create(t.Context(), "alpha", srv.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	testutil.SetUnexportedField(t, clientPool, "clients", map[int]*qbittorrent.Client{instance.ID: newStaleCachedClient(t, srv.URL, []qbt.Torrent{
 		{Name: "Plain", Hash: "aaa0000000000000000000000000000000000000", AddedOn: 2},
 		{Name: "Hybrid", Hash: "ddd0000000000000000000000000000000000000", InfohashV1: "eee0000000000000000000000000000000000000", AddedOn: 1},
 	})})
 
-	handler := NewTorrentsHandler(qbittorrent.NewSyncManager(clientPool, nil), nil, instanceStore, nil)
+	handler := NewTorrentsHandler(qbittorrent.NewSyncManager(clientPool, nil), qbittorrent.NewSyncManager(clientPool, nil), nil, instanceStore, nil)
 	req := newTorrentFieldRequest(t, allInstancesID, map[string]any{
 		"action":        "recheck",
 		"selectAll":     true,
@@ -361,14 +361,14 @@ func TestBulkAction_SelectAllLeavesOutTheTorrentsOfAnExcludedTerm(t *testing.T) 
 	}))
 	t.Cleanup(srv.Close)
 
-	instance, err := instanceStore.Create(t.Context(), "alpha", srv.URL, "user", "pass", nil, nil, false, nil)
+	instance, err := instanceStore.Create(t.Context(), "alpha", srv.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	testutil.SetUnexportedField(t, clientPool, "clients", map[int]*qbittorrent.Client{instance.ID: newStaleCachedClient(t, srv.URL, []qbt.Torrent{
 		{Name: "Some.Movie.2020.1080p.x264-GRPA", Hash: "aaa0000000000000000000000000000000000000", AddedOn: 2},
 		{Name: "Some.Movie.2020.1080p.x265-GRPA", Hash: "bbb0000000000000000000000000000000000000", AddedOn: 1},
 	})})
 
-	handler := NewTorrentsHandler(qbittorrent.NewSyncManager(clientPool, nil), nil, instanceStore, nil)
+	handler := NewTorrentsHandler(qbittorrent.NewSyncManager(clientPool, nil), qbittorrent.NewSyncManager(clientPool, nil), nil, instanceStore, nil)
 	req := newTorrentFieldRequest(t, instance.ID, map[string]any{
 		"action":    "recheck",
 		"selectAll": true,
@@ -420,14 +420,14 @@ func TestBulkAction_SelectAllFollowsTheTorrentListRule(t *testing.T) {
 			}))
 			t.Cleanup(srv.Close)
 
-			instance, err := instanceStore.Create(t.Context(), "alpha", srv.URL, "user", "pass", nil, nil, false, nil)
+			instance, err := instanceStore.Create(t.Context(), "alpha", srv.URL, "user", "pass", nil, nil, false, nil, "qbittorrent")
 			require.NoError(t, err)
 			testutil.SetUnexportedField(t, clientPool, "clients", map[int]*qbittorrent.Client{instance.ID: newStaleCachedClient(t, srv.URL, []qbt.Torrent{
 				{Name: "Seeding", Hash: "aaa0000000000000000000000000000000000000", State: qbt.TorrentStateUploading, AddedOn: 2},
 				{Name: "Paused", Hash: "bbb0000000000000000000000000000000000000", State: qbt.TorrentStatePausedUp, AddedOn: 1},
 			})})
 
-			handler := NewTorrentsHandler(qbittorrent.NewSyncManager(clientPool, nil), nil, instanceStore, nil)
+			handler := NewTorrentsHandler(qbittorrent.NewSyncManager(clientPool, nil), qbittorrent.NewSyncManager(clientPool, nil), nil, instanceStore, nil)
 			req := newTorrentFieldRequest(t, instance.ID, map[string]any{
 				"action":    "recheck",
 				"selectAll": true,

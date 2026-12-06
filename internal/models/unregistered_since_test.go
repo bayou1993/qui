@@ -34,9 +34,9 @@ func runUnregisteredSinceStore(t *testing.T, db *database.DB) {
 
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	first, err := instances.Create(ctx, "first", "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+	first, err := instances.Create(ctx, "first", "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
-	second, err := instances.Create(ctx, "second", "http://localhost:8081", "user", "pass", nil, nil, false, nil)
+	second, err := instances.Create(ctx, "second", "http://localhost:8081", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 
 	store := models.NewUnregisteredSinceStore(db)
@@ -105,7 +105,7 @@ func TestUnregisteredSinceStoreFreesTheWriterAfterAFailedCommit(t *testing.T) {
 	db := testdb.NewMigratedSQLite(t, "unregistered-since-commit")
 	instances, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	instance, err := instances.Create(t.Context(), "first", "http://localhost:8080", "user", "pass", nil, nil, false, nil)
+	instance, err := instances.Create(t.Context(), "first", "http://localhost:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	at := time.Date(2026, 11, 20, 9, 30, 15, 0, time.UTC)
 

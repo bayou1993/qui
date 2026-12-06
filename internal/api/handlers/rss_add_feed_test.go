@@ -37,7 +37,7 @@ func TestAddRSSFeedFailureHidesTheFeedKey(t *testing.T) {
 	clientPool, err := internalqbittorrent.NewClientPool(instanceStore, models.NewInstanceErrorStore(db), time.Second)
 	require.NoError(t, err)
 	t.Cleanup(func() { _ = clientPool.Close() })
-	instance, err := instanceStore.Create(t.Context(), "seedbox", stub.URL, "", "", nil, nil, false, new(false))
+	instance, err := instanceStore.Create(t.Context(), "seedbox", stub.URL, "", "", nil, nil, false, new(false), "qbittorrent")
 	require.NoError(t, err)
 
 	router := chi.NewRouter()

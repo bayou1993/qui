@@ -24,7 +24,7 @@ func TestServerSSHRoutesWaitForAnOrphanDeletion(t *testing.T) {
 	db := testdb.NewMigratedSQLite(t, "api-orphan-deletion-guard")
 	instanceStore, err := models.NewInstanceStore(db, []byte("01234567890123456789012345678901"))
 	require.NoError(t, err)
-	instance, err := instanceStore.Create(t.Context(), "test", "http://127.0.0.1:8080", "user", "pass", nil, nil, false, nil)
+	instance, err := instanceStore.Create(t.Context(), "test", "http://127.0.0.1:8080", "user", "pass", nil, nil, false, nil, "qbittorrent")
 	require.NoError(t, err)
 	orphanStore := models.NewOrphanScanStore(db)
 	runID, err := orphanStore.CreateRunIfNoActive(t.Context(), instance.ID, "manual")

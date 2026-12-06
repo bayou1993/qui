@@ -47,6 +47,10 @@ type Instance struct {
 	SSHHardlink         *bool   `json:"-"`
 
 	PublicPeerAddress string `json:"-"`
+
+	// ClientType selects the torrent-client backend for this instance:
+	// "qbittorrent" (default) or "transmission".
+	ClientType string `json:"clientType"`
 }
 
 func (i Instance) MarshalJSON() ([]byte, error) {
@@ -71,6 +75,7 @@ func (i Instance) MarshalJSON() ([]byte, error) {
 		CreatedAt                time.Time  `json:"created_at"`
 		UpdatedAt                time.Time  `json:"updated_at"`
 		SortOrder                int        `json:"sortOrder"`
+		ClientType               string     `json:"clientType"`
 	}{
 		ID:            i.ID,
 		Name:          i.Name,
@@ -94,6 +99,7 @@ func (i Instance) MarshalJSON() ([]byte, error) {
 		HardlinkDirPreset:        i.HardlinkDirPreset,
 		UseReflinks:              i.UseReflinks,
 		FallbackToRegularMode:    i.FallbackToRegularMode,
+		ClientType:               i.ClientType,
 	})
 }
 
@@ -236,7 +242,7 @@ func validateAndNormalizeHost(rawHost string) (string, error) {
 	return u.String(), nil
 }
 
-func (s *InstanceStore) Create(ctx context.Context, name, rawHost, username, password string, basicUsername, basicPassword *string, tlsSkipVerify bool, hasLocalFilesystemAccess *bool, apiKey ...string) (*Instance, error) {
+func (s *InstanceStore) Create(ctx context.Context, name, rawHost, username, password string, basicUsername, basicPassword *string, tlsSkipVerify bool, hasLocalFilesystemAccess *bool, clientType string, apiKey ...string) (*Instance, error) {
 	if len(apiKey) > 0 {
 		apiKey = apiKey[:1]
 	} else {
@@ -329,9 +335,10 @@ func (s *InstanceStore) Create(ctx context.Context, name, rawHost, username, pas
 			basic_password_encrypted,
 			tls_skip_verify,
 			has_local_filesystem_access,
-			sort_order
+			sort_order,
+			client_type
 		)
-		SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, next_order FROM next_sort
+		SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, next_order, ? FROM next_sort
 		RETURNING id, password_encrypted, basic_password_encrypted, tls_skip_verify, sort_order, is_active, has_local_filesystem_access
 		`,
 		nameID,
@@ -343,6 +350,7 @@ func (s *InstanceStore) Create(ctx context.Context, name, rawHost, username, pas
 		encryptedBasicPassword,
 		BoolToSQLite(tlsSkipVerify),
 		BoolToSQLite(localAccess),
+		clientType,
 	).Scan(
 		&instanceID,
 		&passwordEncrypted,
@@ -367,6 +375,7 @@ func (s *InstanceStore) Create(ctx context.Context, name, rawHost, username, pas
 		HasLocalFilesystemAccess: SQLiteIntToBool(hasLocalFilesystemAccessResult),
 		SortOrder:                sortOrder,
 		IsActive:                 SQLiteIntToBool(isActive),
+		ClientType:               clientType,
 	}
 
 	if basicUsername != nil {
@@ -383,7 +392,7 @@ func (s *InstanceStore) Create(ctx context.Context, name, rawHost, username, pas
 	return instance, nil
 }
 
-const instanceViewColumns = `id, name, host, username, password_encrypted, api_key_encrypted, basic_username, basic_password_encrypted, tls_skip_verify, sort_order, is_active, has_local_filesystem_access, use_hardlinks, hardlink_base_dir, hardlink_dir_preset, use_reflinks, fallback_to_regular_mode, ssh_host, ssh_port, ssh_username, ssh_key_encrypted, ssh_host_key_encrypted, ssh_tier, ssh_hardlink, public_peer_address`
+const instanceViewColumns = `id, name, host, username, password_encrypted, api_key_encrypted, basic_username, basic_password_encrypted, tls_skip_verify, sort_order, is_active, has_local_filesystem_access, use_hardlinks, hardlink_base_dir, hardlink_dir_preset, use_reflinks, fallback_to_regular_mode, ssh_host, ssh_port, ssh_username, ssh_key_encrypted, ssh_host_key_encrypted, ssh_tier, ssh_hardlink, public_peer_address, client_type`
 
 func scanInstance(scan func(dest ...any) error) (*Instance, error) {
 	var instanceID int
@@ -398,6 +407,7 @@ func scanInstance(scan func(dest ...any) error) (*Instance, error) {
 	var sshKeyEncrypted, sshHostKeyEncrypted, sshTier string
 	var sshHardlink sql.NullBool
 	var publicPeerAddress string
+	var clientType string
 
 	err := scan(
 		&instanceID, &name, &host, &username,
@@ -409,7 +419,7 @@ func scanInstance(scan func(dest ...any) error) (*Instance, error) {
 		&useReflinks, &fallbackToRegularMode,
 		&sshHost, &sshPort, &sshUsername,
 		&sshKeyEncrypted, &sshHostKeyEncrypted, &sshTier, &sshHardlink,
-		&publicPeerAddress,
+		&publicPeerAddress, &clientType,
 	)
 	if err != nil {
 		return nil, err
@@ -438,6 +448,7 @@ func scanInstance(scan func(dest ...any) error) (*Instance, error) {
 		SSHHostKeyEncrypted:      sshHostKeyEncrypted,
 		SSHTier:                  SSHTier(sshTier),
 		PublicPeerAddress:        publicPeerAddress,
+		ClientType:               clientType,
 	}
 	if sshHardlink.Valid {
 		instance.SSHHardlink = &sshHardlink.Bool
@@ -507,6 +518,7 @@ type InstanceUpdateParams struct {
 	UseReflinks              *bool
 	FallbackToRegularMode    *bool
 	PublicPeerAddress        *string
+	ClientType               *string
 }
 
 func (s *InstanceStore) Update(ctx context.Context, id int, name, rawHost, username, password string, basicUsername, basicPassword *string, params *InstanceUpdateParams, apiKey ...*string) (*Instance, error) {
@@ -658,6 +670,9 @@ func (s *InstanceStore) setSecrets(q *instanceUpdateQuery, username, password st
 func (params *InstanceUpdateParams) setColumns(q *instanceUpdateQuery) {
 	if params == nil {
 		return
+	}
+	if params.ClientType != nil {
+		q.set("client_type", *params.ClientType)
 	}
 	if params.TLSSkipVerify != nil {
 		q.set("tls_skip_verify", BoolToSQLite(*params.TLSSkipVerify))
