@@ -117,6 +117,8 @@ jobs:
 
       - name: Create the app token
         id: app-token
+        # Forks do not inherit RATCHET_APP_* ; fall back to GITHUB_TOKEN below.
+        continue-on-error: true
         uses: actions/create-github-app-token@v3.4.0
         with:
           app-id: ${{ vars.RATCHET_APP_ID }}
@@ -126,7 +128,7 @@ jobs:
 
       - name: Open or update the pull request
         env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
           BRANCH: ${{ needs.capture.outputs.branch }}
           OUT: ${{ runner.temp }}/captures
           TITLE: 'test(arr): update the recorded *arr replies'
