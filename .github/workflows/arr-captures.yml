@@ -197,8 +197,14 @@ jobs:
           } > "$RUNNER_TEMP/body.md"
           git push -q origin "$branch"
           if [[ -n "$BRANCH" ]]; then
-            gh pr edit "$BRANCH" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/body.md"
+            num=$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=$GITHUB_REPOSITORY_OWNER:$BRANCH&state=open" --jq '.[0].number')
+            gh api "repos/$GITHUB_REPOSITORY/pulls/$num" -X PATCH -f body@"$RUNNER_TEMP/body.md" >/dev/null
           else
-            gh pr create --repo "$GITHUB_REPOSITORY" --base develop --head "$branch" \
-              --title "$TITLE" --body-file "$RUNNER_TEMP/body.md" --label tests
+            # REST, not `gh pr create`: a GITHUB_TOKEN (the fork's fallback for
+            # the missing ratchet app) is refused by the GraphQL createPullRequest.
+            num=$(gh api "repos/$GITHUB_REPOSITORY/pulls" -X POST \
+              -f title="$TITLE" -f head="$branch" -f base=develop \
+              -f body@"$RUNNER_TEMP/body.md" --jq .number)
+            gh api "repos/$GITHUB_REPOSITORY/issues/$num/labels" -X POST \
+              -f 'labels[]=tests' >/dev/null
           fi

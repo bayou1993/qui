@@ -257,8 +257,8 @@ jobs:
           OUT: ${{ runner.temp }}/ratchet
         run: |
           branch="ratchet/$LINTER/$FILE/$GITHUB_RUN_ID"
-          draft=()
-          [[ -s "$OUT/problems.md" ]] && draft=(--draft)
+          draft=false
+          [[ -s "$OUT/problems.md" ]] && draft=true
           gh auth setup-git
           git config user.name 'qui-rabbit[bot]'
           git config user.email '346308562+qui-rabbit[bot]@users.noreply.github.com'
@@ -268,7 +268,7 @@ jobs:
           {
             cat "$OUT/report.md" 2>/dev/null || echo "The agent wrote no report."
             echo
-            if (( ${#draft[@]} )); then
+            if $draft; then
               echo "## Workflow problems"
               echo
               echo "This pull request is a draft because:"
@@ -279,6 +279,11 @@ jobs:
             echo "---"
             echo "Close this pull request without merging it, and the bot skips \`$LINTER\` in this file for good. Close it as a draft, and the bot tries the file again later. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           } > "$RUNNER_TEMP/body.md"
-          gh pr create --repo "$GITHUB_REPOSITORY" --base develop --head "$branch" "${draft[@]}" \
-            --title "refactor(lint): fix $LINTER in $(basename "$FILE")" \
-            --body-file "$RUNNER_TEMP/body.md" --label ratchet
+          # REST, not `gh pr create`: a GITHUB_TOKEN (the fork's fallback for
+          # the missing ratchet app) is refused by the GraphQL createPullRequest.
+          num=$(gh api "repos/$GITHUB_REPOSITORY/pulls" -X POST \
+            -f title="refactor(lint): fix $LINTER in $(basename "$FILE")" \
+            -f head="$branch" -f base=develop -F draft=$draft \
+            -f body@"$RUNNER_TEMP/body.md" --jq .number)
+          gh api "repos/$GITHUB_REPOSITORY/issues/$num/labels" -X POST \
+            -f 'labels[]=ratchet' >/dev/null
