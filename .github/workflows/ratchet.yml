@@ -284,6 +284,6 @@ jobs:
           num=$(gh api "repos/$GITHUB_REPOSITORY/pulls" -X POST \
             -f title="refactor(lint): fix $LINTER in $(basename "$FILE")" \
             -f head="$branch" -f base=develop -F draft=$draft \
-            -f body@"$RUNNER_TEMP/body.md" --jq .number)
+            -f body="$(cat "$RUNNER_TEMP/body.md")" --jq .number)
           gh api "repos/$GITHUB_REPOSITORY/issues/$num/labels" -X POST \
             -f 'labels[]=ratchet' >/dev/null
