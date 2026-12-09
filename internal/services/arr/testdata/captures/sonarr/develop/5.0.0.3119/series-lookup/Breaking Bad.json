@@ -126,7 +126,7 @@
     "tags": [],
     "added": "2000-01-01T00:00:00Z",
     "ratings": {
-      "votes": 2709592,
+      "votes": 2713040,
       "value": 9.5
     },
     "statistics": {
@@ -752,6 +752,252 @@
     "languageProfileId": 1
   },
   {
+    "title": "Now, We Are Breaking Up",
+    "sortTitle": "now we are breaking up",
+    "status": "ended",
+    "ended": true,
+    "overview": "Successful but pragmatic to a fault, a fashion designer becomes entangled with a charming photographer — forcing her to challenge her entire worldview.",
+    "network": "SBS",
+    "airTime": "22:00",
+    "images": [
+      {
+        "coverType": "banner",
+        "url": "/MediaCoverProxy/ff783aebb9b38ace18d446252fa9be39006bac77e1ab08186df3c3033fb4b0c8/627e8f50e58c4.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/398219/banners/627e8f50e58c4.jpg"
+      },
+      {
+        "coverType": "poster",
+        "url": "/MediaCoverProxy/b3b42b8354db30e4485de5ed7418e4c05c413a93133bf73e0747086ff562f3f4/6182cedd04097.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/398219/posters/6182cedd04097.jpg"
+      },
+      {
+        "coverType": "fanart",
+        "url": "/MediaCoverProxy/fd17f13adac930a0da746681a43a78b48d8e366809a359ec282cb67b9ee2d828/6453bf4ac3186.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/398219/backgrounds/6453bf4ac3186.jpg"
+      }
+    ],
+    "originalLanguage": {
+      "id": 21,
+      "name": "Korean"
+    },
+    "remotePoster": "https://artworks.thetvdb.com/banners/v4/series/398219/posters/6182cedd04097.jpg",
+    "seasons": [
+      {
+        "seasonNumber": 0,
+        "monitored": false
+      },
+      {
+        "seasonNumber": 1,
+        "monitored": true
+      }
+    ],
+    "seasonTypes": [
+      {
+        "name": "Aired Order",
+        "type": "official",
+        "seasonNumbers": [
+          0,
+          1
+        ],
+        "episodeCount": 16
+      }
+    ],
+    "translations": [
+      {
+        "language": {
+          "id": 21,
+          "name": "Korean"
+        },
+        "title": "지금 헤어지는 중입니다",
+        "overview": "이별이라 쓰고 사랑이라 읽는 달고 짜고 맵고 시고 쓴 진짜 이별 이야기를 다룬 로맨틱 코미디 드라마."
+      },
+      {
+        "language": {
+          "id": 1,
+          "name": "English"
+        },
+        "title": "Now, We Are Breaking Up",
+        "overview": "Successful but pragmatic to a fault, a fashion designer becomes entangled with a charming photographer — forcing her to challenge her entire worldview."
+      },
+      {
+        "language": {
+          "id": 2,
+          "name": "French"
+        },
+        "title": "Now, We Are Breaking Up",
+        "overview": "Plusieurs histoires d’amour et de rupture émotionnelles, impliquant le monde de la mode, de la photographie et des relations publiques."
+      },
+      {
+        "language": {
+          "id": 10,
+          "name": "Chinese"
+        },
+        "title": "現正分手中",
+        "overview": "此劇講述寫作「離別」、讀成「愛情」的酸甜苦辣離別真實故事。"
+      },
+      {
+        "language": {
+          "id": 18,
+          "name": "Portuguese"
+        },
+        "title": "Agora Terminamos",
+        "overview": "A série é uma história de amor e separações no mundo romântico.  Ele ilustra o cenário atual no contexto da indústria da moda.  Ha Yeong-eun (Song Hye-kyo) é uma linda e moderna líder do departamento de design de uma empresa de moda chamada 'The One'.  Yoon Jae-gook (Jang Ki-yong) é um fotógrafo freelance de sucesso."
+      },
+      {
+        "language": {
+          "id": 18,
+          "name": "Portuguese"
+        },
+        "title": "Agora Terminamos",
+        "overview": "A série é uma história de amor e separações no mundo romântico. Ele ilustra o cenário atual no contexto da indústria da moda. Ha Yeong-eun (Song Hye-kyo) é uma linda e moderna líder do departamento de design de uma empresa de moda chamada 'The One'. Yoon Jae-gook (Jang Ki-yong) é um fotógrafo freelance de sucesso."
+      },
+      {
+        "language": {
+          "id": 11,
+          "name": "Russian"
+        },
+        "title": "А теперь мы расстаёмся",
+        "overview": "Дорама о любви и расставании руководительницы модной дизайнерской компании и обаятельного внештатного фотографа. Начальнице придется расставить приоритеты и разобраться, действительно ли карьера — единственная цель в ее жизни."
+      },
+      {
+        "language": {
+          "id": 32,
+          "name": "Thai"
+        },
+        "title": "เลิกรา แต่ไม่เลิกรัก",
+        "overview": "แม้ว่าแฟชั่นดีไซเนอร์จะหวังอยากสร้างผลงานคลาสสิกที่จะคงอยู่ตลอดกาล พวกเขาก็ยังต้องตามเทรนด์ที่เปลี่ยนอยู่เรื่อย ๆ ความรักก็เหมือนกัน คนเรานัดพบและออกเดตหลายครั้งเพื่อตามหารักยั่งยืนหนึ่งครั้ง แต่ทั้งโชคชะตาและความรักกลับไม่มีอะไรคงอยู่ตลอดไป ข้ออ้างอย่างเช่น \"ไม่ได้เกิดมาคู่กัน\" หรือ \"เวลาของเราหมดแล้ว\" มักจะถูกยกมาใช้บอกเลิกอีกฝ่ายเสมอ และนี่ก็อาจจะแค่เป็นวิถีชีวิตก็ได้ แฟชั่นดีไซเนอร์ฮายองอึนคือผู้ที่อยู่กับความเป็นจริงและเย็นชา เธอหน้าตาสะสวยและมีหน้าที่การงานดี สำหรับเธอแล้ว ผู้ชายก็แค่แรงกระตุ้น ในอดีตเธอเคยทุ่มเทให้กับความรัก แต่ตอนนี้เธอตั้งใจจะไม่ทำแบบนั้นอีกแล้ว อย่างไรก็ตาม ยุนแจกุก ช่างภาพแฟชั่นชื่อดังผู้ซื่อตรงและซื่อสัตย์กับความรัก กลับมาปรากฏตัวอยู่ต่อหน้ายองอึน ละครเรื่องนี้จะเล่าว่ายองอึนและแจกุกส่งผลต่อคำนิยามของความรักของแต่อีกฝ่ายอย่างไร ทุกคนต่างก็มีคำนิยามของใครของมัน ทั้งแจกุก ยองอึน และเพื่อน ๆ ของเธอจะมาบอกเล่าถึงคำนิยามนั้นด้วยเรื่องราวของตัวเอง"
+      },
+      {
+        "language": {
+          "id": 10,
+          "name": "Chinese"
+        },
+        "title": "现在正在分手中",
+        "overview": "该剧是通过写“离别”，呈现出既是离别又可以理解为是爱的夹杂着酸甜苦辣的离别故事。"
+      },
+      {
+        "language": {
+          "id": 26,
+          "name": "Arabic"
+        },
+        "title": "الآن نحن نفترق",
+        "overview": "مسلسل درامي رومانسي يدور حول قصص الحب والانفصال في عالم رومانسي، حيث تأتي أحداث السيناريو الحالي في سياق صناعة الأزياء."
+      }
+    ],
+    "year": 2021,
+    "qualityProfileId": 0,
+    "seasonFolder": false,
+    "monitored": true,
+    "monitorNewItems": "all",
+    "useSceneNumbering": false,
+    "runtime": 64,
+    "tvdbId": 398219,
+    "tvRageId": 0,
+    "tvMazeId": 54178,
+    "tmdbId": 129887,
+    "firstAired": "2021-11-12T00:00:00Z",
+    "lastAired": "2022-01-08T00:00:00Z",
+    "seriesType": "standard",
+    "cleanTitle": "nowwearebreakingup",
+    "originalTitle": "지금 헤어지는 중입니다",
+    "cleanOriginalTitle": "지금헤어지는중입니다",
+    "imdbId": "tt14408016",
+    "titleSlug": "398219-",
+    "folder": "Now, We Are Breaking Up",
+    "folders": [
+      {
+        "language": {
+          "id": 21,
+          "name": "Korean"
+        },
+        "folder": "지금 헤어지는 중입니다"
+      },
+      {
+        "language": {
+          "id": 1,
+          "name": "English"
+        },
+        "folder": "Now, We Are Breaking Up"
+      },
+      {
+        "language": {
+          "id": 2,
+          "name": "French"
+        },
+        "folder": "Now, We Are Breaking Up"
+      },
+      {
+        "language": {
+          "id": 10,
+          "name": "Chinese"
+        },
+        "folder": "現正分手中"
+      },
+      {
+        "language": {
+          "id": 18,
+          "name": "Portuguese"
+        },
+        "folder": "Agora Terminamos"
+      },
+      {
+        "language": {
+          "id": 18,
+          "name": "Portuguese"
+        },
+        "folder": "Agora Terminamos"
+      },
+      {
+        "language": {
+          "id": 11,
+          "name": "Russian"
+        },
+        "folder": "А теперь мы расстаёмся"
+      },
+      {
+        "language": {
+          "id": 32,
+          "name": "Thai"
+        },
+        "folder": "เลิกรา แต่ไม่เลิกรัก"
+      },
+      {
+        "language": {
+          "id": 10,
+          "name": "Chinese"
+        },
+        "folder": "现在正在分手中"
+      },
+      {
+        "language": {
+          "id": 26,
+          "name": "Arabic"
+        },
+        "folder": "الآن نحن نفترق"
+      }
+    ],
+    "certification": "14",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "tags": [],
+    "added": "0001-01-01T00:00:00Z",
+    "ratings": {
+      "votes": 1955,
+      "value": 6.4
+    },
+    "statistics": {
+      "seasonCount": 1,
+      "episodeFileCount": 0,
+      "episodeCount": 0,
+      "totalEpisodeCount": 0,
+      "sizeOnDisk": 0,
+      "percentOfEpisodes": 0
+    },
+    "languageProfileId": 1
+  },
+  {
     "title": "Breaking In",
     "sortTitle": "breaking in",
     "status": "ended",
@@ -1009,252 +1255,6 @@
     },
     "statistics": {
       "seasonCount": 2,
-      "episodeFileCount": 0,
-      "episodeCount": 0,
-      "totalEpisodeCount": 0,
-      "sizeOnDisk": 0,
-      "percentOfEpisodes": 0
-    },
-    "languageProfileId": 1
-  },
-  {
-    "title": "Now, We Are Breaking Up",
-    "sortTitle": "now we are breaking up",
-    "status": "ended",
-    "ended": true,
-    "overview": "Successful but pragmatic to a fault, a fashion designer becomes entangled with a charming photographer — forcing her to challenge her entire worldview.",
-    "network": "SBS",
-    "airTime": "22:00",
-    "images": [
-      {
-        "coverType": "banner",
-        "url": "/MediaCoverProxy/ff783aebb9b38ace18d446252fa9be39006bac77e1ab08186df3c3033fb4b0c8/627e8f50e58c4.jpg",
-        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/398219/banners/627e8f50e58c4.jpg"
-      },
-      {
-        "coverType": "poster",
-        "url": "/MediaCoverProxy/b3b42b8354db30e4485de5ed7418e4c05c413a93133bf73e0747086ff562f3f4/6182cedd04097.jpg",
-        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/398219/posters/6182cedd04097.jpg"
-      },
-      {
-        "coverType": "fanart",
-        "url": "/MediaCoverProxy/fd17f13adac930a0da746681a43a78b48d8e366809a359ec282cb67b9ee2d828/6453bf4ac3186.jpg",
-        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/398219/backgrounds/6453bf4ac3186.jpg"
-      }
-    ],
-    "originalLanguage": {
-      "id": 21,
-      "name": "Korean"
-    },
-    "remotePoster": "https://artworks.thetvdb.com/banners/v4/series/398219/posters/6182cedd04097.jpg",
-    "seasons": [
-      {
-        "seasonNumber": 0,
-        "monitored": false
-      },
-      {
-        "seasonNumber": 1,
-        "monitored": true
-      }
-    ],
-    "seasonTypes": [
-      {
-        "name": "Aired Order",
-        "type": "official",
-        "seasonNumbers": [
-          0,
-          1
-        ],
-        "episodeCount": 16
-      }
-    ],
-    "translations": [
-      {
-        "language": {
-          "id": 21,
-          "name": "Korean"
-        },
-        "title": "지금 헤어지는 중입니다",
-        "overview": "이별이라 쓰고 사랑이라 읽는 달고 짜고 맵고 시고 쓴 진짜 이별 이야기를 다룬 로맨틱 코미디 드라마."
-      },
-      {
-        "language": {
-          "id": 1,
-          "name": "English"
-        },
-        "title": "Now, We Are Breaking Up",
-        "overview": "Successful but pragmatic to a fault, a fashion designer becomes entangled with a charming photographer — forcing her to challenge her entire worldview."
-      },
-      {
-        "language": {
-          "id": 2,
-          "name": "French"
-        },
-        "title": "Now, We Are Breaking Up",
-        "overview": "Plusieurs histoires d’amour et de rupture émotionnelles, impliquant le monde de la mode, de la photographie et des relations publiques."
-      },
-      {
-        "language": {
-          "id": 10,
-          "name": "Chinese"
-        },
-        "title": "現正分手中",
-        "overview": "此劇講述寫作「離別」、讀成「愛情」的酸甜苦辣離別真實故事。"
-      },
-      {
-        "language": {
-          "id": 18,
-          "name": "Portuguese"
-        },
-        "title": "Agora Terminamos",
-        "overview": "A série é uma história de amor e separações no mundo romântico.  Ele ilustra o cenário atual no contexto da indústria da moda.  Ha Yeong-eun (Song Hye-kyo) é uma linda e moderna líder do departamento de design de uma empresa de moda chamada 'The One'.  Yoon Jae-gook (Jang Ki-yong) é um fotógrafo freelance de sucesso."
-      },
-      {
-        "language": {
-          "id": 18,
-          "name": "Portuguese"
-        },
-        "title": "Agora Terminamos",
-        "overview": "A série é uma história de amor e separações no mundo romântico. Ele ilustra o cenário atual no contexto da indústria da moda. Ha Yeong-eun (Song Hye-kyo) é uma linda e moderna líder do departamento de design de uma empresa de moda chamada 'The One'. Yoon Jae-gook (Jang Ki-yong) é um fotógrafo freelance de sucesso."
-      },
-      {
-        "language": {
-          "id": 11,
-          "name": "Russian"
-        },
-        "title": "А теперь мы расстаёмся",
-        "overview": "Дорама о любви и расставании руководительницы модной дизайнерской компании и обаятельного внештатного фотографа. Начальнице придется расставить приоритеты и разобраться, действительно ли карьера — единственная цель в ее жизни."
-      },
-      {
-        "language": {
-          "id": 32,
-          "name": "Thai"
-        },
-        "title": "เลิกรา แต่ไม่เลิกรัก",
-        "overview": "แม้ว่าแฟชั่นดีไซเนอร์จะหวังอยากสร้างผลงานคลาสสิกที่จะคงอยู่ตลอดกาล พวกเขาก็ยังต้องตามเทรนด์ที่เปลี่ยนอยู่เรื่อย ๆ ความรักก็เหมือนกัน คนเรานัดพบและออกเดตหลายครั้งเพื่อตามหารักยั่งยืนหนึ่งครั้ง แต่ทั้งโชคชะตาและความรักกลับไม่มีอะไรคงอยู่ตลอดไป ข้ออ้างอย่างเช่น \"ไม่ได้เกิดมาคู่กัน\" หรือ \"เวลาของเราหมดแล้ว\" มักจะถูกยกมาใช้บอกเลิกอีกฝ่ายเสมอ และนี่ก็อาจจะแค่เป็นวิถีชีวิตก็ได้ แฟชั่นดีไซเนอร์ฮายองอึนคือผู้ที่อยู่กับความเป็นจริงและเย็นชา เธอหน้าตาสะสวยและมีหน้าที่การงานดี สำหรับเธอแล้ว ผู้ชายก็แค่แรงกระตุ้น ในอดีตเธอเคยทุ่มเทให้กับความรัก แต่ตอนนี้เธอตั้งใจจะไม่ทำแบบนั้นอีกแล้ว อย่างไรก็ตาม ยุนแจกุก ช่างภาพแฟชั่นชื่อดังผู้ซื่อตรงและซื่อสัตย์กับความรัก กลับมาปรากฏตัวอยู่ต่อหน้ายองอึน ละครเรื่องนี้จะเล่าว่ายองอึนและแจกุกส่งผลต่อคำนิยามของความรักของแต่อีกฝ่ายอย่างไร ทุกคนต่างก็มีคำนิยามของใครของมัน ทั้งแจกุก ยองอึน และเพื่อน ๆ ของเธอจะมาบอกเล่าถึงคำนิยามนั้นด้วยเรื่องราวของตัวเอง"
-      },
-      {
-        "language": {
-          "id": 10,
-          "name": "Chinese"
-        },
-        "title": "现在正在分手中",
-        "overview": "该剧是通过写“离别”，呈现出既是离别又可以理解为是爱的夹杂着酸甜苦辣的离别故事。"
-      },
-      {
-        "language": {
-          "id": 26,
-          "name": "Arabic"
-        },
-        "title": "الآن نحن نفترق",
-        "overview": "مسلسل درامي رومانسي يدور حول قصص الحب والانفصال في عالم رومانسي، حيث تأتي أحداث السيناريو الحالي في سياق صناعة الأزياء."
-      }
-    ],
-    "year": 2021,
-    "qualityProfileId": 0,
-    "seasonFolder": false,
-    "monitored": true,
-    "monitorNewItems": "all",
-    "useSceneNumbering": false,
-    "runtime": 64,
-    "tvdbId": 398219,
-    "tvRageId": 0,
-    "tvMazeId": 54178,
-    "tmdbId": 129887,
-    "firstAired": "2021-11-12T00:00:00Z",
-    "lastAired": "2022-01-08T00:00:00Z",
-    "seriesType": "standard",
-    "cleanTitle": "nowwearebreakingup",
-    "originalTitle": "지금 헤어지는 중입니다",
-    "cleanOriginalTitle": "지금헤어지는중입니다",
-    "imdbId": "tt14408016",
-    "titleSlug": "398219-",
-    "folder": "Now, We Are Breaking Up",
-    "folders": [
-      {
-        "language": {
-          "id": 21,
-          "name": "Korean"
-        },
-        "folder": "지금 헤어지는 중입니다"
-      },
-      {
-        "language": {
-          "id": 1,
-          "name": "English"
-        },
-        "folder": "Now, We Are Breaking Up"
-      },
-      {
-        "language": {
-          "id": 2,
-          "name": "French"
-        },
-        "folder": "Now, We Are Breaking Up"
-      },
-      {
-        "language": {
-          "id": 10,
-          "name": "Chinese"
-        },
-        "folder": "現正分手中"
-      },
-      {
-        "language": {
-          "id": 18,
-          "name": "Portuguese"
-        },
-        "folder": "Agora Terminamos"
-      },
-      {
-        "language": {
-          "id": 18,
-          "name": "Portuguese"
-        },
-        "folder": "Agora Terminamos"
-      },
-      {
-        "language": {
-          "id": 11,
-          "name": "Russian"
-        },
-        "folder": "А теперь мы расстаёмся"
-      },
-      {
-        "language": {
-          "id": 32,
-          "name": "Thai"
-        },
-        "folder": "เลิกรา แต่ไม่เลิกรัก"
-      },
-      {
-        "language": {
-          "id": 10,
-          "name": "Chinese"
-        },
-        "folder": "现在正在分手中"
-      },
-      {
-        "language": {
-          "id": 26,
-          "name": "Arabic"
-        },
-        "folder": "الآن نحن نفترق"
-      }
-    ],
-    "certification": "14",
-    "genres": [
-      "Drama",
-      "Romance"
-    ],
-    "tags": [],
-    "added": "0001-01-01T00:00:00Z",
-    "ratings": {
-      "votes": 1955,
-      "value": 6.4
-    },
-    "statistics": {
-      "seasonCount": 1,
       "episodeFileCount": 0,
       "episodeCount": 0,
       "totalEpisodeCount": 0,
@@ -2147,133 +2147,6 @@
     "languageProfileId": 1
   },
   {
-    "title": "Break It Down",
-    "sortTitle": "break it down",
-    "status": "ended",
-    "ended": true,
-    "overview": "Mankind has created monuments of engineering that have withstood the tests of time. This series is about the monuments that weren’t so lucky. It’s an all-new season of precision demolitions featuring highly skilled salvage teams that put as much care into tearing down manmade marvels as the architects did building them up.",
-    "network": "National Geographic",
-    "images": [
-      {
-        "coverType": "banner",
-        "url": "/MediaCoverProxy/4e540614e1ce2f1c5b1c619fa7c9a890e1fdc7914101f2266017f00780942d79/179711.jpg",
-        "remoteUrl": "https://artworks.thetvdb.com/banners/text/179711.jpg"
-      },
-      {
-        "coverType": "poster",
-        "url": "/MediaCoverProxy/1f647cbdb6a831b4fbaa8f7645b39d327d3224654ef37c3eb8bc6e1d19965dfd/179711-1.jpg",
-        "remoteUrl": "https://artworks.thetvdb.com/banners/posters/179711-1.jpg"
-      },
-      {
-        "coverType": "fanart",
-        "url": "/MediaCoverProxy/a12c7d9dfec16faccef96df8f712ed8b2ef64af2538168ec938712416ba67336/5b37277f9d388.jpg",
-        "remoteUrl": "https://artworks.thetvdb.com/banners/fanart/original/5b37277f9d388.jpg"
-      }
-    ],
-    "originalLanguage": {
-      "id": 1,
-      "name": "English"
-    },
-    "remotePoster": "https://artworks.thetvdb.com/banners/posters/179711-1.jpg",
-    "seasons": [
-      {
-        "seasonNumber": 0,
-        "monitored": false
-      },
-      {
-        "seasonNumber": 1,
-        "monitored": true
-      },
-      {
-        "seasonNumber": 2,
-        "monitored": true
-      }
-    ],
-    "seasonTypes": [
-      {
-        "name": "Aired Order",
-        "type": "official",
-        "seasonNumbers": [
-          0,
-          1,
-          2
-        ],
-        "episodeCount": 14
-      }
-    ],
-    "translations": [
-      {
-        "language": {
-          "id": 4,
-          "name": "German"
-        },
-        "title": "Mega Breakdown – Recycling XXL",
-        "overview": "Schon der Bau von übergroßen Gebäuden, Maschinen und Fahrzeugen stellt eine gewaltige Herausforderung dar. Noch schwieriger wird es, wenn eine Brücke, ein Kampfjet oder ein Öltanker ausgedient haben. Wohin dann mit ihnen? Die Dokumentarserie zeigt, wie auch der größte Schrott fachgerecht entsorgt und recycelt wird."
-      },
-      {
-        "language": {
-          "id": 1,
-          "name": "English"
-        },
-        "title": "Break It Down",
-        "overview": "Mankind has created monuments of engineering that have withstood the tests of time. This series is about the monuments that weren’t so lucky. It’s an all-new season of precision demolitions featuring highly skilled salvage teams that put as much care into tearing down manmade marvels as the architects did building them up."
-      }
-    ],
-    "year": 2008,
-    "qualityProfileId": 0,
-    "seasonFolder": false,
-    "monitored": true,
-    "monitorNewItems": "all",
-    "useSceneNumbering": false,
-    "runtime": 30,
-    "tvdbId": 179711,
-    "tvRageId": 26172,
-    "tvMazeId": 32633,
-    "tmdbId": 0,
-    "firstAired": "2008-05-01T00:00:00Z",
-    "lastAired": "2011-06-02T00:00:00Z",
-    "seriesType": "standard",
-    "cleanTitle": "breakitdown",
-    "originalTitle": "Break It Down",
-    "cleanOriginalTitle": "breakitdown",
-    "titleSlug": "break-it-down",
-    "folder": "Break It Down",
-    "folders": [
-      {
-        "language": {
-          "id": 4,
-          "name": "German"
-        },
-        "folder": "Mega Breakdown – Recycling XXL"
-      },
-      {
-        "language": {
-          "id": 1,
-          "name": "English"
-        },
-        "folder": "Break It Down"
-      }
-    ],
-    "genres": [
-      "Documentary"
-    ],
-    "tags": [],
-    "added": "0001-01-01T00:00:00Z",
-    "ratings": {
-      "votes": 0,
-      "value": 0
-    },
-    "statistics": {
-      "seasonCount": 2,
-      "episodeFileCount": 0,
-      "episodeCount": 0,
-      "totalEpisodeCount": 0,
-      "sizeOnDisk": 0,
-      "percentOfEpisodes": 0
-    },
-    "languageProfileId": 1
-  },
-  {
     "title": "Break Point (2023)",
     "sortTitle": "break point 2023",
     "status": "ended",
@@ -2505,6 +2378,7 @@
     "sortTitle": "break up",
     "status": "ended",
     "ended": true,
+    "overview": "Sara, une jeune scénariste, peine à oublier son ex-petit ami, Benoît. C’est d’autant plus difficile que ce dernier est une star de cinéma et que son visage s’affiche sur tous les murs autour d’elle. Lorsqu’une nouvelle opportunité professionnelle se présente, Sara replonge alors dans les tourments qui sont les siens.",
     "images": [
       {
         "coverType": "fanart",
@@ -2762,240 +2636,6 @@
     },
     "statistics": {
       "seasonCount": 8,
-      "episodeFileCount": 0,
-      "episodeCount": 0,
-      "totalEpisodeCount": 0,
-      "sizeOnDisk": 0,
-      "percentOfEpisodes": 0
-    },
-    "languageProfileId": 1
-  },
-  {
-    "title": "Bangkok Breaking",
-    "sortTitle": "bangkok breaking",
-    "status": "ended",
-    "ended": true,
-    "overview": "Newly arrived in Bangkok, Wanchai joins the road rescue service and unravels a city-wide conspiracy with the help of a journalist.",
-    "network": "Netflix",
-    "airTime": "14:00",
-    "images": [
-      {
-        "coverType": "banner",
-        "url": "/MediaCoverProxy/6070ea1b7d4bcbb5098a8250617c78b4e5f36f76721fda0227cfbfefc61759d5/614da1d272d7c.jpg",
-        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/404462/banners/614da1d272d7c.jpg"
-      },
-      {
-        "coverType": "poster",
-        "url": "/MediaCoverProxy/75ff558bbd51f1ef4a0e2b585523b762a9328ef0b21b4b292f538411da14fe1f/61423ac3ac6a0.jpg",
-        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/404462/posters/61423ac3ac6a0.jpg"
-      },
-      {
-        "coverType": "fanart",
-        "url": "/MediaCoverProxy/ef1ff7b844e777421fd8a49fe769bdb059ecffb7e3911626c65dedef36871bfa/61423aedaa330.jpg",
-        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/404462/backgrounds/61423aedaa330.jpg"
-      }
-    ],
-    "originalLanguage": {
-      "id": 32,
-      "name": "Thai"
-    },
-    "remotePoster": "https://artworks.thetvdb.com/banners/v4/series/404462/posters/61423ac3ac6a0.jpg",
-    "seasons": [
-      {
-        "seasonNumber": 0,
-        "monitored": false
-      },
-      {
-        "seasonNumber": 1,
-        "monitored": true
-      }
-    ],
-    "seasonTypes": [
-      {
-        "name": "Aired Order",
-        "type": "official",
-        "seasonNumbers": [
-          0,
-          1
-        ],
-        "episodeCount": 6
-      }
-    ],
-    "translations": [
-      {
-        "language": {
-          "id": 32,
-          "name": "Thai"
-        },
-        "title": "Bangkok Breaking มหานครเมืองลวง",
-        "overview": "ใหม่มาถึงกรุงเทพฯ วันชัยเข้าร่วมบริการกู้ภัยทางถนนและคลี่คลายการสมคบคิดทั่วเมืองด้วยความช่วยเหลือของนักข่าว"
-      },
-      {
-        "language": {
-          "id": 1,
-          "name": "English"
-        },
-        "title": "Bangkok Breaking",
-        "overview": "Newly arrived in Bangkok, Wanchai joins the road rescue service and unravels a city-wide conspiracy with the help of a journalist."
-      },
-      {
-        "language": {
-          "id": 3,
-          "name": "Spanish"
-        },
-        "title": "Corrupción en Bangkok",
-        "overview": "Mientras lucha por ganarse la vida en Bangkok, un hombre entra a un servicio de rescate de emergencia y descubre que debe desentrañar una conspiración."
-      },
-      {
-        "language": {
-          "id": 18,
-          "name": "Portuguese"
-        },
-        "title": "Bangkok no Limite",
-        "overview": "Recém-chegado a Bangkok, Wanchai se junta à equipe de resgate de vítimas de acidentes de trânsito e revela uma grande conspiração com a ajuda de uma jornalista."
-      },
-      {
-        "language": {
-          "id": 20,
-          "name": "Greek"
-        },
-        "title": "Διαφθορά στην Μπανγκόκ",
-        "overview": "Πασχίζοντας να επιβιώσει στην Μπανγκόκ, ένας άντρας πιάνει δουλειά στη βοήθεια ατυχημάτων και συνειδητοποιεί ότι πρέπει να αποκαλύψει μια μεγάλη συνωμοσία στην πόλη."
-      },
-      {
-        "language": {
-          "id": 2,
-          "name": "French"
-        },
-        "title": "Bangkok Breaking",
-        "overview": "Peinant à gagner correctement sa vie à Bangkok, un homme rejoint un service de secours. Il réalise alors qu'il devra déjouer une vaste conspiration."
-      },
-      {
-        "language": {
-          "id": 17,
-          "name": "Turkish"
-        },
-        "title": "Bangkok Breaking",
-        "overview": "Bangkok'ta hayatını kazanmaya çalışan bir adam acil yardım ve kurtarma hizmetlerinde işe girer ve tüm şehri saran bir komployu ortaya çıkarması gerektiğini fark eder."
-      },
-      {
-        "language": {
-          "id": 10,
-          "name": "Chinese"
-        },
-        "title": "曼谷危情",
-        "overview": "這名努力在曼谷討生活的男子加入了一支緊急救援隊，卻意識到自己必須揭開一樁殃及全曼谷的陰謀。"
-      },
-      {
-        "language": {
-          "id": 16,
-          "name": "Finnish"
-        },
-        "title": "Bangkok Breaking",
-        "overview": "Bangkokissa kituuttava mies ryhtyy pelastustyöntekijäksi ja alkaa selvittää kaupunginlaajuista salaliittoa."
-      }
-    ],
-    "year": 2021,
-    "qualityProfileId": 0,
-    "seasonFolder": false,
-    "monitored": true,
-    "monitorNewItems": "all",
-    "useSceneNumbering": false,
-    "runtime": 60,
-    "tvdbId": 404462,
-    "tvRageId": 0,
-    "tvMazeId": 57880,
-    "tmdbId": 132158,
-    "firstAired": "2021-09-23T00:00:00Z",
-    "lastAired": "2021-09-23T00:00:00Z",
-    "seriesType": "standard",
-    "cleanTitle": "bangkokbreaking",
-    "originalTitle": "Bangkok Breaking มหานครเมืองลวง",
-    "cleanOriginalTitle": "bangkokbreakingมหานครเมืองลวง",
-    "imdbId": "tt14202282",
-    "titleSlug": "bangkok-breaking",
-    "folder": "Bangkok Breaking",
-    "folders": [
-      {
-        "language": {
-          "id": 32,
-          "name": "Thai"
-        },
-        "folder": "Bangkok Breaking มหานครเมืองลวง"
-      },
-      {
-        "language": {
-          "id": 1,
-          "name": "English"
-        },
-        "folder": "Bangkok Breaking"
-      },
-      {
-        "language": {
-          "id": 3,
-          "name": "Spanish"
-        },
-        "folder": "Corrupción en Bangkok"
-      },
-      {
-        "language": {
-          "id": 18,
-          "name": "Portuguese"
-        },
-        "folder": "Bangkok no Limite"
-      },
-      {
-        "language": {
-          "id": 20,
-          "name": "Greek"
-        },
-        "folder": "Διαφθορά στην Μπανγκόκ"
-      },
-      {
-        "language": {
-          "id": 2,
-          "name": "French"
-        },
-        "folder": "Bangkok Breaking"
-      },
-      {
-        "language": {
-          "id": 17,
-          "name": "Turkish"
-        },
-        "folder": "Bangkok Breaking"
-      },
-      {
-        "language": {
-          "id": 10,
-          "name": "Chinese"
-        },
-        "folder": "曼谷危情"
-      },
-      {
-        "language": {
-          "id": 16,
-          "name": "Finnish"
-        },
-        "folder": "Bangkok Breaking"
-      }
-    ],
-    "certification": "TV-MA",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Crime",
-      "Drama",
-      "Thriller"
-    ],
-    "tags": [],
-    "added": "0001-01-01T00:00:00Z",
-    "ratings": {
-      "votes": 477,
-      "value": 5.9
-    },
-    "statistics": {
-      "seasonCount": 1,
       "episodeFileCount": 0,
       "episodeCount": 0,
       "totalEpisodeCount": 0,
@@ -3501,11 +3141,353 @@
     "tags": [],
     "added": "0001-01-01T00:00:00Z",
     "ratings": {
-      "votes": 685380,
+      "votes": 685880,
       "value": 8.3
     },
     "statistics": {
       "seasonCount": 5,
+      "episodeFileCount": 0,
+      "episodeCount": 0,
+      "totalEpisodeCount": 0,
+      "sizeOnDisk": 0,
+      "percentOfEpisodes": 0
+    },
+    "languageProfileId": 1
+  },
+  {
+    "title": "Bangkok Breaking",
+    "sortTitle": "bangkok breaking",
+    "status": "ended",
+    "ended": true,
+    "overview": "Newly arrived in Bangkok, Wanchai joins the road rescue service and unravels a city-wide conspiracy with the help of a journalist.",
+    "network": "Netflix",
+    "airTime": "14:00",
+    "images": [
+      {
+        "coverType": "banner",
+        "url": "/MediaCoverProxy/6070ea1b7d4bcbb5098a8250617c78b4e5f36f76721fda0227cfbfefc61759d5/614da1d272d7c.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/404462/banners/614da1d272d7c.jpg"
+      },
+      {
+        "coverType": "poster",
+        "url": "/MediaCoverProxy/75ff558bbd51f1ef4a0e2b585523b762a9328ef0b21b4b292f538411da14fe1f/61423ac3ac6a0.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/404462/posters/61423ac3ac6a0.jpg"
+      },
+      {
+        "coverType": "fanart",
+        "url": "/MediaCoverProxy/ef1ff7b844e777421fd8a49fe769bdb059ecffb7e3911626c65dedef36871bfa/61423aedaa330.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/404462/backgrounds/61423aedaa330.jpg"
+      }
+    ],
+    "originalLanguage": {
+      "id": 32,
+      "name": "Thai"
+    },
+    "remotePoster": "https://artworks.thetvdb.com/banners/v4/series/404462/posters/61423ac3ac6a0.jpg",
+    "seasons": [
+      {
+        "seasonNumber": 0,
+        "monitored": false
+      },
+      {
+        "seasonNumber": 1,
+        "monitored": true
+      }
+    ],
+    "seasonTypes": [
+      {
+        "name": "Aired Order",
+        "type": "official",
+        "seasonNumbers": [
+          0,
+          1
+        ],
+        "episodeCount": 6
+      }
+    ],
+    "translations": [
+      {
+        "language": {
+          "id": 32,
+          "name": "Thai"
+        },
+        "title": "Bangkok Breaking มหานครเมืองลวง",
+        "overview": "ใหม่มาถึงกรุงเทพฯ วันชัยเข้าร่วมบริการกู้ภัยทางถนนและคลี่คลายการสมคบคิดทั่วเมืองด้วยความช่วยเหลือของนักข่าว"
+      },
+      {
+        "language": {
+          "id": 1,
+          "name": "English"
+        },
+        "title": "Bangkok Breaking",
+        "overview": "Newly arrived in Bangkok, Wanchai joins the road rescue service and unravels a city-wide conspiracy with the help of a journalist."
+      },
+      {
+        "language": {
+          "id": 3,
+          "name": "Spanish"
+        },
+        "title": "Corrupción en Bangkok",
+        "overview": "Mientras lucha por ganarse la vida en Bangkok, un hombre entra a un servicio de rescate de emergencia y descubre que debe desentrañar una conspiración."
+      },
+      {
+        "language": {
+          "id": 18,
+          "name": "Portuguese"
+        },
+        "title": "Bangkok no Limite",
+        "overview": "Recém-chegado a Bangkok, Wanchai se junta à equipe de resgate de vítimas de acidentes de trânsito e revela uma grande conspiração com a ajuda de uma jornalista."
+      },
+      {
+        "language": {
+          "id": 20,
+          "name": "Greek"
+        },
+        "title": "Διαφθορά στην Μπανγκόκ",
+        "overview": "Πασχίζοντας να επιβιώσει στην Μπανγκόκ, ένας άντρας πιάνει δουλειά στη βοήθεια ατυχημάτων και συνειδητοποιεί ότι πρέπει να αποκαλύψει μια μεγάλη συνωμοσία στην πόλη."
+      },
+      {
+        "language": {
+          "id": 2,
+          "name": "French"
+        },
+        "title": "Bangkok Breaking",
+        "overview": "Peinant à gagner correctement sa vie à Bangkok, un homme rejoint un service de secours. Il réalise alors qu'il devra déjouer une vaste conspiration."
+      },
+      {
+        "language": {
+          "id": 17,
+          "name": "Turkish"
+        },
+        "title": "Bangkok Breaking",
+        "overview": "Bangkok'ta hayatını kazanmaya çalışan bir adam acil yardım ve kurtarma hizmetlerinde işe girer ve tüm şehri saran bir komployu ortaya çıkarması gerektiğini fark eder."
+      },
+      {
+        "language": {
+          "id": 10,
+          "name": "Chinese"
+        },
+        "title": "曼谷危情",
+        "overview": "這名努力在曼谷討生活的男子加入了一支緊急救援隊，卻意識到自己必須揭開一樁殃及全曼谷的陰謀。"
+      },
+      {
+        "language": {
+          "id": 16,
+          "name": "Finnish"
+        },
+        "title": "Bangkok Breaking",
+        "overview": "Bangkokissa kituuttava mies ryhtyy pelastustyöntekijäksi ja alkaa selvittää kaupunginlaajuista salaliittoa."
+      }
+    ],
+    "year": 2021,
+    "qualityProfileId": 0,
+    "seasonFolder": false,
+    "monitored": true,
+    "monitorNewItems": "all",
+    "useSceneNumbering": false,
+    "runtime": 60,
+    "tvdbId": 404462,
+    "tvRageId": 0,
+    "tvMazeId": 57880,
+    "tmdbId": 132158,
+    "firstAired": "2021-09-23T00:00:00Z",
+    "lastAired": "2021-09-23T00:00:00Z",
+    "seriesType": "standard",
+    "cleanTitle": "bangkokbreaking",
+    "originalTitle": "Bangkok Breaking มหานครเมืองลวง",
+    "cleanOriginalTitle": "bangkokbreakingมหานครเมืองลวง",
+    "imdbId": "tt14202282",
+    "titleSlug": "bangkok-breaking",
+    "folder": "Bangkok Breaking",
+    "folders": [
+      {
+        "language": {
+          "id": 32,
+          "name": "Thai"
+        },
+        "folder": "Bangkok Breaking มหานครเมืองลวง"
+      },
+      {
+        "language": {
+          "id": 1,
+          "name": "English"
+        },
+        "folder": "Bangkok Breaking"
+      },
+      {
+        "language": {
+          "id": 3,
+          "name": "Spanish"
+        },
+        "folder": "Corrupción en Bangkok"
+      },
+      {
+        "language": {
+          "id": 18,
+          "name": "Portuguese"
+        },
+        "folder": "Bangkok no Limite"
+      },
+      {
+        "language": {
+          "id": 20,
+          "name": "Greek"
+        },
+        "folder": "Διαφθορά στην Μπανγκόκ"
+      },
+      {
+        "language": {
+          "id": 2,
+          "name": "French"
+        },
+        "folder": "Bangkok Breaking"
+      },
+      {
+        "language": {
+          "id": 17,
+          "name": "Turkish"
+        },
+        "folder": "Bangkok Breaking"
+      },
+      {
+        "language": {
+          "id": 10,
+          "name": "Chinese"
+        },
+        "folder": "曼谷危情"
+      },
+      {
+        "language": {
+          "id": 16,
+          "name": "Finnish"
+        },
+        "folder": "Bangkok Breaking"
+      }
+    ],
+    "certification": "TV-MA",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "tags": [],
+    "added": "0001-01-01T00:00:00Z",
+    "ratings": {
+      "votes": 477,
+      "value": 5.9
+    },
+    "statistics": {
+      "seasonCount": 1,
+      "episodeFileCount": 0,
+      "episodeCount": 0,
+      "totalEpisodeCount": 0,
+      "sizeOnDisk": 0,
+      "percentOfEpisodes": 0
+    },
+    "languageProfileId": 1
+  },
+  {
+    "title": "Down Bad",
+    "sortTitle": "down bad",
+    "status": "ended",
+    "ended": true,
+    "overview": "Follows three childhood friends with their own trials and tribulations as they navigate life in small town America.",
+    "airTime": "00:00",
+    "images": [
+      {
+        "coverType": "banner",
+        "url": "/MediaCoverProxy/8ee9ac8d20883176665ea0c61735172be7d5a21c367b0df383c9f0bf8e5238e9/66174f4fdca27.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/415437/banners/66174f4fdca27.jpg"
+      },
+      {
+        "coverType": "poster",
+        "url": "/MediaCoverProxy/a9d63dbb7e7c4fd46275d182ed2cb029f0bdbd6121f11fa520bc250d38e3728d/61f6f7bdeed3f.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/415437/posters/61f6f7bdeed3f.jpg"
+      },
+      {
+        "coverType": "fanart",
+        "url": "/MediaCoverProxy/6042b71bd3cc2fce22809c0b45729964a7f0a40c93a5aa036d2e96e190fd7251/620600feaa265.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/415437/backgrounds/620600feaa265.jpg"
+      }
+    ],
+    "originalLanguage": {
+      "id": 1,
+      "name": "English"
+    },
+    "remotePoster": "https://artworks.thetvdb.com/banners/v4/series/415437/posters/61f6f7bdeed3f.jpg",
+    "seasons": [
+      {
+        "seasonNumber": 0,
+        "monitored": false
+      },
+      {
+        "seasonNumber": 1,
+        "monitored": true
+      }
+    ],
+    "seasonTypes": [
+      {
+        "name": "Aired Order",
+        "type": "official",
+        "seasonNumbers": [
+          0,
+          1
+        ],
+        "episodeCount": 9
+      }
+    ],
+    "translations": [
+      {
+        "language": {
+          "id": 1,
+          "name": "English"
+        },
+        "title": "Down Bad",
+        "overview": "Follows three childhood friends with their own trials and tribulations as they navigate life in small town America."
+      }
+    ],
+    "year": 2021,
+    "qualityProfileId": 0,
+    "seasonFolder": false,
+    "monitored": true,
+    "monitorNewItems": "all",
+    "useSceneNumbering": false,
+    "runtime": 29,
+    "tvdbId": 415437,
+    "tvRageId": 0,
+    "tvMazeId": 0,
+    "tmdbId": 156773,
+    "firstAired": "2021-10-01T00:00:00Z",
+    "lastAired": "2021-10-28T00:00:00Z",
+    "seriesType": "standard",
+    "cleanTitle": "downbad",
+    "originalTitle": "Down Bad",
+    "cleanOriginalTitle": "downbad",
+    "imdbId": "tt13814546",
+    "titleSlug": "down-bad",
+    "folder": "Down Bad",
+    "folders": [
+      {
+        "language": {
+          "id": 1,
+          "name": "English"
+        },
+        "folder": "Down Bad"
+      }
+    ],
+    "genres": [
+      "Drama"
+    ],
+    "tags": [],
+    "added": "0001-01-01T00:00:00Z",
+    "ratings": {
+      "votes": 46,
+      "value": 7.0
+    },
+    "statistics": {
+      "seasonCount": 1,
       "episodeFileCount": 0,
       "episodeCount": 0,
       "totalEpisodeCount": 0,
