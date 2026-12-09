@@ -121,7 +121,12 @@ def cmd_previous(args):
 
 
 def pull_request(repo, number):
-    return json.loads(run("gh", "pr", "view", number, "-R", repo, "--json", "number,title,labels,body,author"))
+    try:
+        return json.loads(run("gh", "pr", "view", number, "-R", repo, "--json", "number,title,labels,body,author"))
+    except subprocess.CalledProcessError:
+        # A fork does not carry every upstream PR number; skip those sections
+        # instead of failing the nightly notes.
+        return None
 
 
 def cmd_sweep(args):
@@ -136,6 +141,8 @@ def cmd_sweep(args):
         if not match:
             continue
         pr = pull_request(repo, match[1])
+        if pr is None:
+            continue
         labels = [label["name"] for label in pr["labels"]]
         breaking = "BREAKING CHANGE" in labels or BREAKING_SUBJECT.match(subject)
         if not breaking and ("no-ui-yet" in labels or HIDDEN_TYPE.match(subject)):
