@@ -54,6 +54,12 @@
         "movieMetadataId": 1,
         "title": "The Matrix 1",
         "id": 8
+      },
+      {
+        "sourceType": "tmdb",
+        "movieMetadataId": 1,
+        "title": "Matrix 1",
+        "id": 9
       }
     ],
     "secondaryYearSourceId": 0,
@@ -310,8 +316,8 @@
         "type": "user"
       },
       "tmdb": {
-        "votes": 12629,
-        "value": 7.1,
+        "votes": 12642,
+        "value": 7.088,
         "type": "user"
       },
       "metacritic": {
@@ -334,7 +340,7 @@
       "title": "The Matrix Collection",
       "tmdbId": 2344
     },
-    "popularity": 16.6281
+    "popularity": 17.1854
   },
   {
     "title": "The Matrix Resurrections",
@@ -438,6 +444,11 @@
         "sourceType": "tmdb",
         "movieMetadataId": 0,
         "title": "廿二世紀殺人網絡4：復活次元"
+      },
+      {
+        "sourceType": "tmdb",
+        "movieMetadataId": 0,
+        "title": "Matrix 4"
       }
     ],
     "secondaryYearSourceId": 0,
@@ -509,7 +520,7 @@
         "type": "user"
       },
       "tmdb": {
-        "votes": 6933,
+        "votes": 6947,
         "value": 6.297,
         "type": "user"
       },
@@ -533,7 +544,7 @@
       "title": "The Matrix Collection",
       "tmdbId": 2344
     },
-    "popularity": 13.3996
+    "popularity": 14.6504
   },
   {
     "title": "The Matrix Revolutions",
@@ -597,6 +608,11 @@
         "sourceType": "tmdb",
         "movieMetadataId": 0,
         "title": "Matrix Revolutions"
+      },
+      {
+        "sourceType": "tmdb",
+        "movieMetadataId": 0,
+        "title": "Matrix 3"
       }
     ],
     "secondaryYearSourceId": 0,
@@ -697,8 +713,8 @@
         "type": "user"
       },
       "tmdb": {
-        "votes": 11403,
-        "value": 6.764,
+        "votes": 11431,
+        "value": 6.765,
         "type": "user"
       },
       "metacritic": {
@@ -721,7 +737,7 @@
       "title": "The Matrix Collection",
       "tmdbId": 2344
     },
-    "popularity": 12.1303
+    "popularity": 12.8607
   },
   {
     "title": "The Matrix Revisited",
@@ -815,13 +831,13 @@
     "added": "0001-01-01T00:00:00Z",
     "ratings": {
       "imdb": {
-        "votes": 4248,
+        "votes": 4251,
         "value": 7.4,
         "type": "user"
       },
       "tmdb": {
-        "votes": 215,
-        "value": 6.9,
+        "votes": 218,
+        "value": 6.954,
         "type": "user"
       },
       "rottenTomatoes": {
@@ -835,7 +851,7 @@
         "type": "user"
       }
     },
-    "popularity": 1.1385
+    "popularity": 2.5367
   },
   {
     "title": "Making \"The Matrix\"",
@@ -1107,8 +1123,8 @@
         "type": "user"
       },
       "tmdb": {
-        "votes": 9,
-        "value": 6.7,
+        "votes": 10,
+        "value": 6.8,
         "type": "user"
       },
       "trakt": {
@@ -1117,7 +1133,7 @@
         "type": "user"
       }
     },
-    "popularity": 1.1402
+    "popularity": 1.7682
   },
   {
     "title": "The Matrix",

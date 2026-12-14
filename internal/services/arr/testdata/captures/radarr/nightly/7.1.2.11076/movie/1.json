@@ -53,6 +53,12 @@
       "movieMetadataId": 1,
       "title": "The Matrix 1",
       "id": 8
+    },
+    {
+      "sourceType": "tmdb",
+      "movieMetadataId": 1,
+      "title": "Matrix 1",
+      "id": 9
     }
   ],
   "secondaryYearSourceId": 0,
