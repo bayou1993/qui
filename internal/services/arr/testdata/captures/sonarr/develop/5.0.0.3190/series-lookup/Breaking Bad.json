@@ -126,7 +126,7 @@
     "tags": [],
     "added": "2000-01-01T00:00:00Z",
     "ratings": {
-      "votes": 2713040,
+      "votes": 2713171,
       "value": 9.5
     },
     "statistics": {
@@ -139,99 +139,6 @@
     },
     "languageProfileId": 1,
     "id": 1
-  },
-  {
-    "title": "Breaking Band",
-    "sortTitle": "breaking band",
-    "status": "ended",
-    "ended": true,
-    "overview": "Six emerging musicians are each paired with one rock legend, who provides guidance to help the up and comers work to achieve their dreams of stardom. Mentors Dave Navarro, Moby, Sebastian Bach, Robin Zander, Belinda Carlisle, and Mark McGrath share invaluable advice and collaborate with their proteges before deciding whether to join them on stage for a live performance at YouTube Space LA.",
-    "network": "AXS TV",
-    "airTime": "21:30",
-    "images": [],
-    "originalLanguage": {
-      "id": 1,
-      "name": "English"
-    },
-    "seasons": [
-      {
-        "seasonNumber": 0,
-        "monitored": false
-      },
-      {
-        "seasonNumber": 1,
-        "monitored": true
-      }
-    ],
-    "seasonTypes": [
-      {
-        "name": "Aired Order",
-        "type": "official",
-        "seasonNumbers": [
-          0,
-          1
-        ],
-        "episodeCount": 6
-      }
-    ],
-    "translations": [
-      {
-        "language": {
-          "id": 1,
-          "name": "English"
-        },
-        "title": "Breaking Band",
-        "overview": "Six emerging musicians are each paired with one rock legend, who provides guidance to help the up and comers work to achieve their dreams of stardom. Mentors Dave Navarro, Moby, Sebastian Bach, Robin Zander, Belinda Carlisle, and Mark McGrath share invaluable advice and collaborate with their proteges before deciding whether to join them on stage for a live performance at YouTube Space LA."
-      }
-    ],
-    "year": 2016,
-    "qualityProfileId": 0,
-    "seasonFolder": false,
-    "monitored": true,
-    "monitorNewItems": "all",
-    "useSceneNumbering": false,
-    "runtime": 30,
-    "tvdbId": 306432,
-    "tvRageId": 0,
-    "tvMazeId": 6101,
-    "tmdbId": 0,
-    "firstAired": "2016-01-24T00:00:00Z",
-    "lastAired": "2016-02-28T00:00:00Z",
-    "seriesType": "standard",
-    "cleanTitle": "breakingband",
-    "originalTitle": "Breaking Band",
-    "cleanOriginalTitle": "breakingband",
-    "imdbId": "tt4854852",
-    "titleSlug": "breaking-band",
-    "folder": "Breaking Band",
-    "folders": [
-      {
-        "language": {
-          "id": 1,
-          "name": "English"
-        },
-        "folder": "Breaking Band"
-      }
-    ],
-    "genres": [
-      "Musical",
-      "Reality"
-    ],
-    "tags": [],
-    "added": "0001-01-01T00:00:00Z",
-    "ratings": {
-      "votes": 11,
-      "value": 6.4
-    },
-    "statistics": {
-      "seasonCount": 1,
-      "episodeFileCount": 0,
-      "episodeCount": 0,
-      "totalEpisodeCount": 0,
-      "sizeOnDisk": 0,
-      "percentOfEpisodes": 0
-    },
-    "languageProfileId": 1
   },
   {
     "title": "Bradley & Barney Walsh: Breaking Dad",
@@ -381,368 +288,6 @@
     },
     "statistics": {
       "seasonCount": 7,
-      "episodeFileCount": 0,
-      "episodeCount": 0,
-      "totalEpisodeCount": 0,
-      "sizeOnDisk": 0,
-      "percentOfEpisodes": 0
-    },
-    "languageProfileId": 1
-  },
-  {
-    "title": "Breaking The Band",
-    "sortTitle": "breaking the band",
-    "status": "ended",
-    "ended": true,
-    "overview": "Sold out tours, chart-topping hits, and runaway world domination can all mean nothing when you’re in a band on the brink of collapse. Tempers flare, arguments erupt and the sweet sound of musical success comes to an abrupt end. Breaking the Band shows the battling egos, power struggles and inter-band rivalries that split up The Beatles, The Supremes, Fleetwood Mac, The Eagles, The Beach Boys, N.W.A, Van Halen and Sonny and Cher. From crippling drug addictions to scandalous affairs Breaking the Band uncovers the incredible true stories by recreating the key moments the cameras missed in addition to using rare band interviews and off-stage footage to piece together each dramatic tale.",
-    "network": "ReelzChannel",
-    "images": [
-      {
-        "coverType": "banner",
-        "url": "/MediaCoverProxy/4de2a6e8b5bfa24f25e573de4e0307ce189d0c3e3b984a80aa8252e1af8e4b71/660afb96c91f7.jpg",
-        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/348998/banners/660afb96c91f7.jpg"
-      },
-      {
-        "coverType": "poster",
-        "url": "/MediaCoverProxy/fa16a4562288719dd39b3c9bcfa95d6d1e1fd2c9820cc1dd0bd4fde2c061a584/5b22b772b154b.jpg",
-        "remoteUrl": "https://artworks.thetvdb.com/banners/posters/5b22b772b154b.jpg"
-      },
-      {
-        "coverType": "fanart",
-        "url": "/MediaCoverProxy/1bc62b08640557c7df385d99262510e9ddc73b372509e1ce2f084ca9c9bcf608/5b379ec3483d2.jpg",
-        "remoteUrl": "https://artworks.thetvdb.com/banners/fanart/original/5b379ec3483d2.jpg"
-      }
-    ],
-    "originalLanguage": {
-      "id": 1,
-      "name": "English"
-    },
-    "remotePoster": "https://artworks.thetvdb.com/banners/posters/5b22b772b154b.jpg",
-    "seasons": [
-      {
-        "seasonNumber": 0,
-        "monitored": false
-      },
-      {
-        "seasonNumber": 1,
-        "monitored": true
-      },
-      {
-        "seasonNumber": 2,
-        "monitored": true
-      },
-      {
-        "seasonNumber": 3,
-        "monitored": true
-      },
-      {
-        "seasonNumber": 4,
-        "monitored": true
-      }
-    ],
-    "seasonTypes": [
-      {
-        "name": "Aired Order",
-        "type": "official",
-        "seasonNumbers": [
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "episodeCount": 42
-      },
-      {
-        "name": "DVD Order",
-        "type": "dvd",
-        "seasonNumbers": [
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "episodeCount": 42
-      }
-    ],
-    "translations": [
-      {
-        "language": {
-          "id": 1,
-          "name": "English"
-        },
-        "title": "Breaking The Band",
-        "overview": "Sold out tours, chart-topping hits, and runaway world domination can all mean nothing when you’re in a band on the brink of collapse. Tempers flare, arguments erupt and the sweet sound of musical success comes to an abrupt end. Breaking the Band shows the battling egos, power struggles and inter-band rivalries that split up The Beatles, The Supremes, Fleetwood Mac, The Eagles, The Beach Boys, N.W.A, Van Halen and Sonny and Cher. From crippling drug addictions to scandalous affairs Breaking the Band uncovers the incredible true stories by recreating the key moments the cameras missed in addition to using rare band interviews and off-stage footage to piece together each dramatic tale."
-      }
-    ],
-    "year": 2018,
-    "qualityProfileId": 0,
-    "seasonFolder": false,
-    "monitored": true,
-    "monitorNewItems": "all",
-    "useSceneNumbering": false,
-    "runtime": 47,
-    "tvdbId": 348998,
-    "tvRageId": 0,
-    "tvMazeId": 37136,
-    "tmdbId": 80106,
-    "firstAired": "2018-06-10T00:00:00Z",
-    "lastAired": "2022-06-26T00:00:00Z",
-    "seriesType": "standard",
-    "cleanTitle": "breakingband",
-    "originalTitle": "Breaking The Band",
-    "cleanOriginalTitle": "breakingband",
-    "imdbId": "tt8068670",
-    "titleSlug": "breaking-the-band",
-    "folder": "Breaking The Band",
-    "folders": [
-      {
-        "language": {
-          "id": 1,
-          "name": "English"
-        },
-        "folder": "Breaking The Band"
-      }
-    ],
-    "certification": "TV-PG",
-    "genres": [
-      "Documentary"
-    ],
-    "tags": [],
-    "added": "0001-01-01T00:00:00Z",
-    "ratings": {
-      "votes": 100,
-      "value": 6.9
-    },
-    "statistics": {
-      "seasonCount": 4,
-      "episodeFileCount": 0,
-      "episodeCount": 0,
-      "totalEpisodeCount": 0,
-      "sizeOnDisk": 0,
-      "percentOfEpisodes": 0
-    },
-    "languageProfileId": 1
-  },
-  {
-    "title": "Metástasis",
-    "sortTitle": "metástasis",
-    "status": "ended",
-    "ended": true,
-    "overview": "“Metástasis” is the story of a struggling high school chemistry teacher who is diagnosed with inoperable lung cancer. He turns to a life of crime, producing and selling meth with a former student in order to secure his family’s financial future before he passes away.",
-    "network": "Univision",
-    "airTime": "22:00",
-    "images": [
-      {
-        "coverType": "banner",
-        "url": "/MediaCoverProxy/413cfdc2d243a20fce16f1d0dbc43f01cc9974dbf21b0befb03c104044a9480f/6632efedb1a6e.jpg",
-        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/273859/banners/6632efedb1a6e.jpg"
-      },
-      {
-        "coverType": "poster",
-        "url": "/MediaCoverProxy/b98be65901b95b7389834ef35ac5c26cb29d3de99d0c112622f4848c61f24dd2/273859-1.jpg",
-        "remoteUrl": "https://artworks.thetvdb.com/banners/posters/273859-1.jpg"
-      },
-      {
-        "coverType": "fanart",
-        "url": "/MediaCoverProxy/d31b93ac8c2919692e2bdab934c46ba0686dd5ad12a70e2eff398c9abff09ce2/273859-1.jpg",
-        "remoteUrl": "https://artworks.thetvdb.com/banners/fanart/original/273859-1.jpg"
-      }
-    ],
-    "originalLanguage": {
-      "id": 3,
-      "name": "Spanish"
-    },
-    "remotePoster": "https://artworks.thetvdb.com/banners/posters/273859-1.jpg",
-    "seasons": [
-      {
-        "seasonNumber": 0,
-        "monitored": false
-      },
-      {
-        "seasonNumber": 1,
-        "monitored": true
-      }
-    ],
-    "seasonTypes": [
-      {
-        "name": "Aired Order",
-        "type": "official",
-        "seasonNumbers": [
-          0,
-          1
-        ],
-        "episodeCount": 62
-      },
-      {
-        "name": "DVD Order",
-        "type": "dvd",
-        "seasonNumbers": [
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "episodeCount": 62
-      }
-    ],
-    "translations": [
-      {
-        "language": {
-          "id": 1,
-          "name": "English"
-        },
-        "title": "Metástasis",
-        "overview": "“Metástasis” is the story of a struggling high school chemistry teacher who is diagnosed with inoperable lung cancer. He turns to a life of crime, producing and selling meth with a former student in order to secure his family’s financial future before he passes away."
-      },
-      {
-        "language": {
-          "id": 3,
-          "name": "Spanish"
-        },
-        "title": "Metástasis",
-        "overview": "Metástasis Se centra en Walter Blanco (Diego Trujillo), un profesor de 50 años que enseña química en el colegio \"Los Monarcas\". Walter se convierte en criminal después de que le diagnostiquen un cáncer pulmonar y comienza a cocinar metanfetamina junto con su antiguo alumno Jose Miguel (Roberto Urbina) con el fin de asegurar el futuro de su familia."
-      }
-    ],
-    "year": 2014,
-    "qualityProfileId": 0,
-    "seasonFolder": false,
-    "monitored": true,
-    "monitorNewItems": "all",
-    "useSceneNumbering": false,
-    "runtime": 60,
-    "tvdbId": 273859,
-    "tvRageId": 42983,
-    "tvMazeId": 0,
-    "tmdbId": 72812,
-    "firstAired": "2014-06-08T00:00:00Z",
-    "lastAired": "2014-09-18T00:00:00Z",
-    "seriesType": "standard",
-    "cleanTitle": "metastasis",
-    "originalTitle": "Metástasis",
-    "cleanOriginalTitle": "metastasis",
-    "imdbId": "tt3190448",
-    "titleSlug": "metastasis",
-    "folder": "Metástasis",
-    "folders": [
-      {
-        "language": {
-          "id": 1,
-          "name": "English"
-        },
-        "folder": "Metástasis"
-      },
-      {
-        "language": {
-          "id": 3,
-          "name": "Spanish"
-        },
-        "folder": "Metástasis"
-      }
-    ],
-    "certification": "TV-14",
-    "genres": [
-      "Crime",
-      "Drama",
-      "Thriller"
-    ],
-    "tags": [],
-    "added": "0001-01-01T00:00:00Z",
-    "ratings": {
-      "votes": 5457,
-      "value": 2.5
-    },
-    "statistics": {
-      "seasonCount": 1,
-      "episodeFileCount": 0,
-      "episodeCount": 0,
-      "totalEpisodeCount": 0,
-      "sizeOnDisk": 0,
-      "percentOfEpisodes": 0
-    },
-    "languageProfileId": 1
-  },
-  {
-    "title": "Baking Bad",
-    "sortTitle": "baking bad",
-    "status": "ended",
-    "ended": true,
-    "network": "Twitch",
-    "images": [],
-    "originalLanguage": {
-      "id": 4,
-      "name": "German"
-    },
-    "seasons": [
-      {
-        "seasonNumber": 0,
-        "monitored": false
-      },
-      {
-        "seasonNumber": 1,
-        "monitored": true
-      }
-    ],
-    "seasonTypes": [
-      {
-        "name": "Aired Order",
-        "type": "official",
-        "seasonNumbers": [
-          0,
-          1
-        ],
-        "episodeCount": 5
-      }
-    ],
-    "translations": [
-      {
-        "language": {
-          "id": 4,
-          "name": "German"
-        },
-        "title": "Baking Bad"
-      }
-    ],
-    "year": 0,
-    "qualityProfileId": 0,
-    "seasonFolder": false,
-    "monitored": true,
-    "monitorNewItems": "all",
-    "useSceneNumbering": false,
-    "runtime": 0,
-    "tvdbId": 357407,
-    "tvRageId": 0,
-    "tvMazeId": 0,
-    "tmdbId": 0,
-    "seriesType": "standard",
-    "cleanTitle": "bakingbad",
-    "originalTitle": "Baking Bad",
-    "cleanOriginalTitle": "bakingbad",
-    "imdbId": "tt3808074",
-    "titleSlug": "baking-bad",
-    "folder": "Baking Bad",
-    "folders": [
-      {
-        "language": {
-          "id": 4,
-          "name": "German"
-        },
-        "folder": "Baking Bad"
-      }
-    ],
-    "genres": [
-      "Food"
-    ],
-    "tags": [],
-    "added": "0001-01-01T00:00:00Z",
-    "ratings": {
-      "votes": 27,
-      "value": 5.2
-    },
-    "statistics": {
-      "seasonCount": 1,
       "episodeFileCount": 0,
       "episodeCount": 0,
       "totalEpisodeCount": 0,
@@ -989,6 +534,272 @@
     },
     "statistics": {
       "seasonCount": 1,
+      "episodeFileCount": 0,
+      "episodeCount": 0,
+      "totalEpisodeCount": 0,
+      "sizeOnDisk": 0,
+      "percentOfEpisodes": 0
+    },
+    "languageProfileId": 1
+  },
+  {
+    "title": "Breaking In",
+    "sortTitle": "breaking in",
+    "status": "ended",
+    "ended": true,
+    "overview": "Contra Security, corporate America's answer to \"The A-Team\", gives clients a sense of security by first ripping it away. The firm is led by OZ, a larger-than-life head honcho who is a man of mystery and master of manipulation. The members of the odd squad include alluring bad girl Melanie, who is in charge of lock-picking, safe-cracking and heart-breaking; and Cash, a fanboy who specializes in strategy, logistics and office pranks only a mad genius could think up.\r\n\r\nOz's newest recruit, plucked right out of college, is lovable and charming computer hacker Cameron Price. Unfortunately for Cameron, cracking into state-of-the-art security systems is a lot easier than dealing with his co-workers. Between Melanie's sex appeal and Cash's hazing, Cameron has more than a few obstacles to overcome if he wants to cement his status as part of the team and become Oz's go-to guy.",
+    "network": "FOX",
+    "airTime": "21:30",
+    "images": [
+      {
+        "coverType": "banner",
+        "url": "/MediaCoverProxy/c89796ce37dcd65c442560879ba2d76a59bc12f571581dd58adf20362f0c998b/206751-g.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/graphical/206751-g.jpg"
+      },
+      {
+        "coverType": "poster",
+        "url": "/MediaCoverProxy/a42a71bc808eef530ddd17329610736073e05875cd8c259d357b87cd7be5253e/206751-1.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/posters/206751-1.jpg"
+      },
+      {
+        "coverType": "fanart",
+        "url": "/MediaCoverProxy/20472af5db7c4a616d98d7220a17445be0477af48ceb7390929a3a445e2fc1b1/206751-5.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/fanart/original/206751-5.jpg"
+      },
+      {
+        "coverType": "clearlogo",
+        "url": "/MediaCoverProxy/1806b494c1c9912c1d3cde5bb7928a41689106f435be79a43839597f398058fb/611b8ff2df330.png",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/206751/clearlogo/611b8ff2df330.png"
+      }
+    ],
+    "originalLanguage": {
+      "id": 1,
+      "name": "English"
+    },
+    "remotePoster": "https://artworks.thetvdb.com/banners/posters/206751-1.jpg",
+    "seasons": [
+      {
+        "seasonNumber": 0,
+        "monitored": false
+      },
+      {
+        "seasonNumber": 1,
+        "monitored": true
+      },
+      {
+        "seasonNumber": 2,
+        "monitored": true
+      }
+    ],
+    "seasonTypes": [
+      {
+        "name": "Aired Order",
+        "type": "official",
+        "seasonNumbers": [
+          0,
+          1,
+          2
+        ],
+        "episodeCount": 20
+      },
+      {
+        "name": "DVD Order",
+        "type": "dvd",
+        "seasonNumbers": [
+          1,
+          2
+        ],
+        "episodeCount": 20
+      }
+    ],
+    "translations": [
+      {
+        "language": {
+          "id": 25,
+          "name": "Czech"
+        },
+        "title": "Breaking In",
+        "overview": "Skupinka mladých géniů je zaměstnána ve firmě, která se specializuje na profesionální zabezpečení systémů. Jejich úkol je však lehce neortodoxní - vždy se mají k zákazníkovi \"nabořit\", aby ten zjistil, jak proniknutelná či neproniknutelná je jeho bezpečnostní síť."
+      },
+      {
+        "language": {
+          "id": 4,
+          "name": "German"
+        },
+        "title": "Breaking In",
+        "overview": "„Breaking In“ ist eine unkonventionelle Workplace-Comedy über eine High-Tech-Sicherheitsfirma, die extreme und oft fragliche Maßnahmen ergreift um ihre Dienstleistung zu verkaufen. Im Mittelpunkt steht eine Gruppe von Genies, die in der Firma für Computer-Sicherheit arbeiten - und sich damit brüsten, jedes Sicherheitssystem knacken zu können. Sie wurden handverlesen von ihrem manipulativen Chef, dem Superhirn hinter der Firma, ausgesucht.\r\n\r\n Contra Security gibt ihren Klienten ein Gefühl der Sicherheit nachdem sie es ihnen genommen haben. Die Firma wird von Oz (Christian Slater) geführt, der ein Meister der Geheimnisse und Manipulation ist. Die Mitglieder seiner sonderbaren Truppe sind: das verführerisches Bad-Girl Melanie (Odette Yustman), die für das Knacken von Schlössern und Safes zuständig ist und auch mal das eine oder andere Herz bricht und dann gibt es noch Cash (Alphonso McAuley), ein selbsternannter Experte spezialisiert in Sachen Strategie, Logistik und Bürostreiche, die sich nur ein verrücktes Genie ausdenken könnte.\r\n\r\n Oz' taufrischer Neuzugang, den er direkt vom College abgefangen hat, ist der liebenswerte und charmante Computer-Hacker Cameron Price (Bret Harrison). Zu Camerons Leid muss er erfahren, dass das Hacken in hochmodernste Sicherheitssysteme einfacher ist, als mit seinen Kollegen auszukommen. Melanies Sexappeal und Cashs Schikane sind nur die kleinen Hürden, die Cameron überwinden muss, wenn er seinen Status als Teil des Teams und Oz' Experte festigen will."
+      },
+      {
+        "language": {
+          "id": 1,
+          "name": "English"
+        },
+        "title": "Breaking In",
+        "overview": "Contra Security, corporate America's answer to \"The A-Team\", gives clients a sense of security by first ripping it away. The firm is led by OZ, a larger-than-life head honcho who is a man of mystery and master of manipulation. The members of the odd squad include alluring bad girl Melanie, who is in charge of lock-picking, safe-cracking and heart-breaking; and Cash, a fanboy who specializes in strategy, logistics and office pranks only a mad genius could think up.\r\n\r\nOz's newest recruit, plucked right out of college, is lovable and charming computer hacker Cameron Price. Unfortunately for Cameron, cracking into state-of-the-art security systems is a lot easier than dealing with his co-workers. Between Melanie's sex appeal and Cash's hazing, Cameron has more than a few obstacles to overcome if he wants to cement his status as part of the team and become Oz's go-to guy."
+      },
+      {
+        "language": {
+          "id": 2,
+          "name": "French"
+        },
+        "title": "Breaking In",
+        "overview": "Le quotidien d'une équipe de brillants informaticiens, qui travaillent au sein d'un firme spécialisée dans la sécurité high tech. Tous officient pour un chef manipulateur et sont parfois amenés à prendre des mesures - très douteuses - pour vendre leurs systèmes de sécurité."
+      },
+      {
+        "language": {
+          "id": 23,
+          "name": "Hebrew"
+        },
+        "title": "הפורצים",
+        "overview": "חברת קונטרה אבטחה היא התשובה העסקית ל-צוות לעניין אשר נותנת ללקוחותיה תחושת ביטחון ע\"י גרימת חוסר ביטחון. החברה מנוהלת ע\"י המנהיג הכריזמטי אוז, אדם מיסתורי ומומחה מניפולציה. הקבוצה כוללת את מלני, ילדה רעה ויפהפיה האחראית על פריצת מנעולים, קש, יפיוף המתמחה בלוגיסטיקה ותכנון אסטרטגי. האחרון בקבוצה, בחור שנשלף ישירות מתעלוליו באוניברסיטה המתמחה בפריצות מחשב."
+      },
+      {
+        "language": {
+          "id": 22,
+          "name": "Hungarian"
+        },
+        "title": "Simlisek",
+        "overview": "Cameron az egyetem legnagyobb számítógépzsenije és pénzért bármit megold a rászorulóknak. Oz cégét pedig azért bérelték fel, hogy ellenőrizzék az egyetem biztonsági rendszerét, így aztán Cameron-ra bukkantak. Cameron kényszerhelyzetbe kerül és végül beáll Oz csapatába..."
+      },
+      {
+        "language": {
+          "id": 5,
+          "name": "Italian"
+        },
+        "title": "Breaking In",
+        "overview": "Un eclettico team di geni ventenni che lavorano in un'azienda specializzata in sicurezza di alta tecnologia hanno il compito di entrare nei sistemi informatici di sicurezza per verificarne l'effettiva validità."
+      },
+      {
+        "language": {
+          "id": 21,
+          "name": "Korean"
+        },
+        "title": "브레이킹 인",
+        "overview": "\"A-Team\"에 대한 미국 기업의 답변 인 Contra Security는 고객에게 먼저 그것을 제거함으로써 보안 의식을 제공합니다. 이 회사는 수수께끼와 조작의 주인 인 사람보다 큰 생명력을 가진 오초 (OZ)가 이끌고 있습니다. 홀수 분대원들은 자물쇠 따기, 안전 균열 및 심장 파괴를 담당하는 매혹적인 나쁜 소녀 멜라니를 포함합니다. Cash는 전략, 물류 및 사무실 장난을 전문으로하는 fanboy만이 생각할 수있는 미친 천재입니다. 오즈의 최신 채용 정보는 대학 밖에서 뽑아 내고 사랑스럽고 매력적인 컴퓨터 해커 카메론 프라이스입니다. 불행하게도 카메론의 경우 최첨단 보안 시스템을 사용하는 것이 동료 직원을 다루는 것보다 훨씬 쉽습니다. 멜라니의 성적 매력과 현금의 괴롭힘 사이에서, 카메론은 팀의 일원으로 자신의 지위를 확고히하고 오즈의 가녀가되기를 원한다면 극복해야 할 몇 가지 장애물이 있습니다."
+      },
+      {
+        "language": {
+          "id": 11,
+          "name": "Russian"
+        },
+        "title": "Взлом",
+        "overview": "Не совсем обычная комедия про высококачественую техническую фирму по обеспечению безопасности, которая принимает экстремальные и очень часто сомнительные меры для того что бы их услуги продавались успешнее.\r\nКоманда талантливых чудаков-гениев, работает на мастера манипуляции по имени Оз. Команда фирмы включает в себя: Мэлани, которая специализируется на вскрывании замков, безопасном взломе и разбивании сердец."
+      },
+      {
+        "language": {
+          "id": 3,
+          "name": "Spanish"
+        },
+        "title": "Breaking In",
+        "overview": "Un variopinto equipo de jóvenes genios, empleados en una empresa de seguridad de alta tecnología, se dedica a irrumpir en los sistemas de seguridad informática de otras compañías."
+      }
+    ],
+    "year": 2011,
+    "qualityProfileId": 0,
+    "seasonFolder": false,
+    "monitored": true,
+    "monitorNewItems": "all",
+    "useSceneNumbering": false,
+    "runtime": 25,
+    "tvdbId": 206751,
+    "tvRageId": 26082,
+    "tvMazeId": 510,
+    "tmdbId": 34541,
+    "firstAired": "2011-04-06T00:00:00Z",
+    "lastAired": "2012-08-22T00:00:00Z",
+    "seriesType": "standard",
+    "cleanTitle": "breakingin",
+    "originalTitle": "Breaking In",
+    "cleanOriginalTitle": "breakingin",
+    "imdbId": "tt1630574",
+    "titleSlug": "breaking-in",
+    "folder": "Breaking In",
+    "folders": [
+      {
+        "language": {
+          "id": 25,
+          "name": "Czech"
+        },
+        "folder": "Breaking In"
+      },
+      {
+        "language": {
+          "id": 4,
+          "name": "German"
+        },
+        "folder": "Breaking In"
+      },
+      {
+        "language": {
+          "id": 1,
+          "name": "English"
+        },
+        "folder": "Breaking In"
+      },
+      {
+        "language": {
+          "id": 2,
+          "name": "French"
+        },
+        "folder": "Breaking In"
+      },
+      {
+        "language": {
+          "id": 23,
+          "name": "Hebrew"
+        },
+        "folder": "הפורצים"
+      },
+      {
+        "language": {
+          "id": 22,
+          "name": "Hungarian"
+        },
+        "folder": "Simlisek"
+      },
+      {
+        "language": {
+          "id": 5,
+          "name": "Italian"
+        },
+        "folder": "Breaking In"
+      },
+      {
+        "language": {
+          "id": 21,
+          "name": "Korean"
+        },
+        "folder": "브레이킹 인"
+      },
+      {
+        "language": {
+          "id": 11,
+          "name": "Russian"
+        },
+        "folder": "Взлом"
+      },
+      {
+        "language": {
+          "id": 3,
+          "name": "Spanish"
+        },
+        "folder": "Breaking In"
+      }
+    ],
+    "certification": "TV-14",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Crime"
+    ],
+    "tags": [],
+    "added": "0001-01-01T00:00:00Z",
+    "ratings": {
+      "votes": 7758,
+      "value": 7.1
+    },
+    "statistics": {
+      "seasonCount": 2,
       "episodeFileCount": 0,
       "episodeCount": 0,
       "totalEpisodeCount": 0,
@@ -1405,145 +1216,6 @@
     "languageProfileId": 1
   },
   {
-    "title": "Breaking Italy Podcast",
-    "sortTitle": "breaking italy podcast",
-    "status": "ended",
-    "ended": true,
-    "overview": "Breaking Italy, Alessandro Masala's show, debuts even in a podcast version, where our Shy will discuss various topics with his guests.",
-    "network": "YouTube",
-    "airTime": "15:00",
-    "images": [
-      {
-        "coverType": "banner",
-        "url": "/MediaCoverProxy/ab66d8135c89eb1b5b61edae13c0cf17470556f0f1537eba961faa118f02cca0/5ce2a13d1eb1c.jpg",
-        "remoteUrl": "https://artworks.thetvdb.com/banners/graphical/5ce2a13d1eb1c.jpg"
-      },
-      {
-        "coverType": "poster",
-        "url": "/MediaCoverProxy/bde3b4db0a1c048b387ff2b6fd726d193cada2808bed6611e92e0c177acaa1ef/62092654.jpg",
-        "remoteUrl": "https://artworks.thetvdb.com/banners/series/364224/posters/62092654.jpg"
-      },
-      {
-        "coverType": "fanart",
-        "url": "/MediaCoverProxy/8259d22d87897dd0a49eb7b458a3de74bfb573d02fddb611d91aaef5db122679/5ce2a1b50f5d3.jpg",
-        "remoteUrl": "https://artworks.thetvdb.com/banners/fanart/original/5ce2a1b50f5d3.jpg"
-      }
-    ],
-    "originalLanguage": {
-      "id": 5,
-      "name": "Italian"
-    },
-    "remotePoster": "https://artworks.thetvdb.com/banners/series/364224/posters/62092654.jpg",
-    "seasons": [
-      {
-        "seasonNumber": 0,
-        "monitored": false
-      },
-      {
-        "seasonNumber": 1,
-        "monitored": true
-      },
-      {
-        "seasonNumber": 2,
-        "monitored": true
-      },
-      {
-        "seasonNumber": 3,
-        "monitored": true
-      },
-      {
-        "seasonNumber": 4,
-        "monitored": true
-      }
-    ],
-    "seasonTypes": [
-      {
-        "name": "Aired Order",
-        "type": "official",
-        "seasonNumbers": [
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "episodeCount": 32
-      }
-    ],
-    "translations": [
-      {
-        "language": {
-          "id": 1,
-          "name": "English"
-        },
-        "title": "Breaking Italy Podcast",
-        "overview": "Breaking Italy, Alessandro Masala's show, debuts even in a podcast version, where our Shy will discuss various topics with his guests."
-      },
-      {
-        "language": {
-          "id": 5,
-          "name": "Italian"
-        },
-        "title": "Breaking Italy Night",
-        "overview": "Breaking Italy, il programma di Alessandro Masala, debutta anche in versione podcast, dove il nostro Shy discuterà di vari argomenti con i suoi ospiti."
-      }
-    ],
-    "year": 2019,
-    "qualityProfileId": 0,
-    "seasonFolder": false,
-    "monitored": true,
-    "monitorNewItems": "all",
-    "useSceneNumbering": false,
-    "runtime": 134,
-    "tvdbId": 364224,
-    "tvRageId": 0,
-    "tvMazeId": 0,
-    "tmdbId": 0,
-    "firstAired": "2019-05-18T00:00:00Z",
-    "lastAired": "2024-06-01T00:00:00Z",
-    "seriesType": "standard",
-    "cleanTitle": "breakingitalypodcast",
-    "originalTitle": "Breaking Italy Night",
-    "cleanOriginalTitle": "breakingitalynight",
-    "titleSlug": "breaking-italy-podcast",
-    "folder": "Breaking Italy Podcast",
-    "folders": [
-      {
-        "language": {
-          "id": 1,
-          "name": "English"
-        },
-        "folder": "Breaking Italy Podcast"
-      },
-      {
-        "language": {
-          "id": 5,
-          "name": "Italian"
-        },
-        "folder": "Breaking Italy Night"
-      }
-    ],
-    "genres": [
-      "Podcast",
-      "Talk Show"
-    ],
-    "tags": [],
-    "added": "0001-01-01T00:00:00Z",
-    "ratings": {
-      "votes": 0,
-      "value": 0
-    },
-    "statistics": {
-      "seasonCount": 4,
-      "episodeFileCount": 0,
-      "episodeCount": 0,
-      "totalEpisodeCount": 0,
-      "sizeOnDisk": 0,
-      "percentOfEpisodes": 0
-    },
-    "languageProfileId": 1
-  },
-  {
     "title": "Breaking the News (2018)",
     "sortTitle": "breaking the news 2018",
     "status": "continuing",
@@ -1636,7 +1308,7 @@
     "tvMazeId": 45575,
     "tmdbId": 0,
     "firstAired": "2019-03-01T00:00:00Z",
-    "lastAired": "2000-01-01T00:00:00Z",
+    "lastAired": "2026-12-11T00:00:00Z",
     "seriesType": "standard",
     "cleanTitle": "breakingnews2018",
     "originalTitle": "Breaking the News (2018)",
@@ -1666,120 +1338,6 @@
     },
     "statistics": {
       "seasonCount": 5,
-      "episodeFileCount": 0,
-      "episodeCount": 0,
-      "totalEpisodeCount": 0,
-      "sizeOnDisk": 0,
-      "percentOfEpisodes": 0
-    },
-    "languageProfileId": 1
-  },
-  {
-    "title": "Breaking Bad Fortune Teller",
-    "sortTitle": "breaking bad fortune teller",
-    "status": "ended",
-    "ended": true,
-    "overview": "During the Ming Dynasty, the emperor sets out for Xinjiang to advocate peace. Shortly after his absence, mysterious occurrences plague the palace and Daoist Tian Mu Tong (Zhang Xiao Chen) is called to cast out demons. Together with eunuch Xiao Mo Gu (Zhang Hao Ran) and Jin Yi Wei leader Yun Xiang Rong (Lu Qing), Mu Tong uncovers deep dark secrets and conspiracies hidden within conspiracies.",
-    "airTime": "00:00",
-    "images": [
-      {
-        "coverType": "poster",
-        "url": "/MediaCoverProxy/ac63a8f9c142a5dd242a56cd258947aca22f2d4e4a67f8ee33f03395aa978727/61f834ad1d22d.jpg",
-        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/415491/posters/61f834ad1d22d.jpg"
-      }
-    ],
-    "originalLanguage": {
-      "id": 10,
-      "name": "Chinese"
-    },
-    "remotePoster": "https://artworks.thetvdb.com/banners/v4/series/415491/posters/61f834ad1d22d.jpg",
-    "seasons": [
-      {
-        "seasonNumber": 0,
-        "monitored": false
-      },
-      {
-        "seasonNumber": 1,
-        "monitored": true
-      }
-    ],
-    "seasonTypes": [
-      {
-        "name": "Aired Order",
-        "type": "official",
-        "seasonNumbers": [
-          0,
-          1
-        ],
-        "episodeCount": 40
-      }
-    ],
-    "translations": [
-      {
-        "language": {
-          "id": 10,
-          "name": "Chinese"
-        },
-        "title": "绝命卦师",
-        "overview": "明朝时，皇帝出征新疆，主张和平。 在他离开后不久，宫中发生了神秘事件，天目童道人（张晓晨饰）被召去赶鬼。 穆童与太监萧墨古（张浩然饰）和锦衣卫首领云想容（陆清饰）一起揭开了隐藏在阴谋中的深刻黑暗秘密和阴谋。"
-      },
-      {
-        "language": {
-          "id": 1,
-          "name": "English"
-        },
-        "title": "Breaking Bad Fortune Teller",
-        "overview": "During the Ming Dynasty, the emperor sets out for Xinjiang to advocate peace. Shortly after his absence, mysterious occurrences plague the palace and Daoist Tian Mu Tong (Zhang Xiao Chen) is called to cast out demons. Together with eunuch Xiao Mo Gu (Zhang Hao Ran) and Jin Yi Wei leader Yun Xiang Rong (Lu Qing), Mu Tong uncovers deep dark secrets and conspiracies hidden within conspiracies."
-      }
-    ],
-    "year": 2016,
-    "qualityProfileId": 0,
-    "seasonFolder": false,
-    "monitored": true,
-    "monitorNewItems": "all",
-    "useSceneNumbering": false,
-    "runtime": 25,
-    "tvdbId": 415491,
-    "tvRageId": 0,
-    "tvMazeId": 0,
-    "tmdbId": 232533,
-    "firstAired": "2016-04-11T00:00:00Z",
-    "lastAired": "2016-04-11T00:00:00Z",
-    "seriesType": "standard",
-    "cleanTitle": "breakingbadfortuneteller",
-    "originalTitle": "绝命卦师",
-    "cleanOriginalTitle": "绝命卦师",
-    "titleSlug": "415491-",
-    "folder": "Breaking Bad Fortune Teller",
-    "folders": [
-      {
-        "language": {
-          "id": 10,
-          "name": "Chinese"
-        },
-        "folder": "绝命卦师"
-      },
-      {
-        "language": {
-          "id": 1,
-          "name": "English"
-        },
-        "folder": "Breaking Bad Fortune Teller"
-      }
-    ],
-    "genres": [
-      "Fantasy",
-      "History",
-      "Mystery"
-    ],
-    "tags": [],
-    "added": "0001-01-01T00:00:00Z",
-    "ratings": {
-      "votes": 0,
-      "value": 0
-    },
-    "statistics": {
-      "seasonCount": 1,
       "episodeFileCount": 0,
       "episodeCount": 0,
       "totalEpisodeCount": 0,
@@ -3235,7 +2793,7 @@
     "tags": [],
     "added": "0001-01-01T00:00:00Z",
     "ratings": {
-      "votes": 685880,
+      "votes": 685904,
       "value": 8.3
     },
     "statistics": {
@@ -3348,6 +2906,902 @@
     },
     "statistics": {
       "seasonCount": 1,
+      "episodeFileCount": 0,
+      "episodeCount": 0,
+      "totalEpisodeCount": 0,
+      "sizeOnDisk": 0,
+      "percentOfEpisodes": 0
+    },
+    "languageProfileId": 1
+  },
+  {
+    "title": "Spring Break With Grandad",
+    "sortTitle": "spring break with grandad",
+    "status": "ended",
+    "ended": true,
+    "overview": "Sun, sand, scorching hot bodies…and senior citizens? Spring Break with Grandad sees Six sexy singles heading to spring break to prove that they are the biggest party animals on the planet. To survive, the spring breakers must follow one rule – party hard or go home – and judging them is the ultimate party boy, Geordie Shore’s Gary Beadle. Can our spring breakers really party hard when their grandparents are watching their every move, or will the grandparents themselves turn from mild to wild? Tune in to find out.",
+    "network": "MTV (UK)",
+    "airTime": "22:00",
+    "images": [
+      {
+        "coverType": "banner",
+        "url": "/MediaCoverProxy/789aca34fe7c9d88d21f4d6052556f26118f70ceeba8d1e01cfbc591f7bfc536/324364-g.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/graphical/324364-g.jpg"
+      },
+      {
+        "coverType": "poster",
+        "url": "/MediaCoverProxy/5c0af4316e8880f9362e6d24c2a8412ea1e973c0ed3bb1a525e6ce23b3ecc79b/62229bf28387e.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/324364/posters/62229bf28387e.jpg"
+      },
+      {
+        "coverType": "fanart",
+        "url": "/MediaCoverProxy/6e5b5bbb02ce80acbe173bc4f7d7270f4f345312f9a03f44eeca7a8f13a46730/324364-1.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/fanart/original/324364-1.jpg"
+      }
+    ],
+    "originalLanguage": {
+      "id": 1,
+      "name": "English"
+    },
+    "remotePoster": "https://artworks.thetvdb.com/banners/v4/series/324364/posters/62229bf28387e.jpg",
+    "seasons": [
+      {
+        "seasonNumber": 0,
+        "monitored": false
+      },
+      {
+        "seasonNumber": 1,
+        "monitored": true
+      }
+    ],
+    "seasonTypes": [
+      {
+        "name": "Aired Order",
+        "type": "official",
+        "seasonNumbers": [
+          0,
+          1
+        ],
+        "episodeCount": 8
+      }
+    ],
+    "translations": [
+      {
+        "language": {
+          "id": 1,
+          "name": "English"
+        },
+        "title": "Spring Break With Grandad",
+        "overview": "Sun, sand, scorching hot bodies…and senior citizens? Spring Break with Grandad sees Six sexy singles heading to spring break to prove that they are the biggest party animals on the planet. To survive, the spring breakers must follow one rule – party hard or go home – and judging them is the ultimate party boy, Geordie Shore’s Gary Beadle. Can our spring breakers really party hard when their grandparents are watching their every move, or will the grandparents themselves turn from mild to wild? Tune in to find out."
+      },
+      {
+        "language": {
+          "id": 2,
+          "name": "French"
+        },
+        "title": "Spring Break avec Papy",
+        "overview": "Dans Spring Break avec Papy, direction Cancun, élue destination officielle du springbreak, en compagnie de six célibataires prêts à faire la fête, chacun flanqué de son aïeul. Sous la houlette de Gary Beadle de Geordie Shore, chaque candidat devra prouver qu'il est le roi de la fiesta avec ses grands-parents ou bien ils seront tous sommés de rentrer chez eux…"
+      },
+      {
+        "language": {
+          "id": 18,
+          "name": "Portuguese"
+        },
+        "title": "De Férias com os Avós",
+        "overview": "Em De Férias Com os Avós os participantes terão que provar que são bons de festa e quem não se divertir o suficiente volta pra casa! O único problema é: o quanto você conseguiria cair na farra tendo como companhia os seus Avós?"
+      },
+      {
+        "language": {
+          "id": 16,
+          "name": "Finnish"
+        },
+        "title": "Spring Break with Grandad",
+        "overview": "Nuorten täytyy juhlia saadakseen jäädä kevätlomalle. Ainut ongelma on, että isovanhemmat tulevat mukaan! Tuomarina toimii Geordie Shoren Gary Beadle. Kuka bilettää täysillä ja kuka lähtee kotiin?"
+      }
+    ],
+    "year": 2017,
+    "qualityProfileId": 0,
+    "seasonFolder": false,
+    "monitored": true,
+    "monitorNewItems": "all",
+    "useSceneNumbering": false,
+    "runtime": 45,
+    "tvdbId": 324364,
+    "tvRageId": 0,
+    "tvMazeId": 24528,
+    "tmdbId": 157802,
+    "firstAired": "2017-02-06T00:00:00Z",
+    "lastAired": "2017-03-27T00:00:00Z",
+    "seriesType": "standard",
+    "cleanTitle": "springbreakwithgrandad",
+    "originalTitle": "Spring Break With Grandad",
+    "cleanOriginalTitle": "springbreakwithgrandad",
+    "imdbId": "tt6740326",
+    "titleSlug": "spring-break-with-grandad",
+    "folder": "Spring Break With Grandad",
+    "folders": [
+      {
+        "language": {
+          "id": 1,
+          "name": "English"
+        },
+        "folder": "Spring Break With Grandad"
+      },
+      {
+        "language": {
+          "id": 2,
+          "name": "French"
+        },
+        "folder": "Spring Break avec Papy"
+      },
+      {
+        "language": {
+          "id": 18,
+          "name": "Portuguese"
+        },
+        "folder": "De Férias com os Avós"
+      },
+      {
+        "language": {
+          "id": 16,
+          "name": "Finnish"
+        },
+        "folder": "Spring Break with Grandad"
+      }
+    ],
+    "genres": [
+      "Reality"
+    ],
+    "tags": [],
+    "added": "0001-01-01T00:00:00Z",
+    "ratings": {
+      "votes": 17,
+      "value": 6.8
+    },
+    "statistics": {
+      "seasonCount": 1,
+      "episodeFileCount": 0,
+      "episodeCount": 0,
+      "totalEpisodeCount": 0,
+      "sizeOnDisk": 0,
+      "percentOfEpisodes": 0
+    },
+    "languageProfileId": 1
+  },
+  {
+    "title": "Break Up Service",
+    "sortTitle": "break up service",
+    "status": "ended",
+    "ended": true,
+    "overview": "Broke, Jued will do anything for money, even work with Boss, a man who makes his living breaking relationships. After they meet under unfortunate circumstances, Boss, a pro who prefers to work solo, takes every opportunity to pick on Jued. Jued is resilient, though, and proves to be better at the job than either of them thought.",
+    "network": "GMM25",
+    "airTime": "20:30",
+    "images": [
+      {
+        "coverType": "banner",
+        "url": "/MediaCoverProxy/be3fdf6f99ae3505a61c917c0192e159a77301ab683f6a1b082e45663ef268c2/680b65ca95c92.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/449319/banners/680b65ca95c92.jpg"
+      },
+      {
+        "coverType": "poster",
+        "url": "/MediaCoverProxy/09b16318cc4a00beb85e6514b6f8051ba3a45f077c2d54afae06ce2548b08f44/67ea50f744fde.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/449319/posters/67ea50f744fde.jpg"
+      },
+      {
+        "coverType": "fanart",
+        "url": "/MediaCoverProxy/ad321276841ca9f261697f7ca7a762382727ff4f65b77f0d3f5f32b6fe326ba4/67ea55192837b.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/449319/backgrounds/67ea55192837b.jpg"
+      }
+    ],
+    "originalLanguage": {
+      "id": 32,
+      "name": "Thai"
+    },
+    "remotePoster": "https://artworks.thetvdb.com/banners/v4/series/449319/posters/67ea50f744fde.jpg",
+    "seasons": [
+      {
+        "seasonNumber": 0,
+        "monitored": false
+      },
+      {
+        "seasonNumber": 1,
+        "monitored": true
+      }
+    ],
+    "seasonTypes": [
+      {
+        "name": "Aired Order",
+        "type": "official",
+        "seasonNumbers": [
+          0,
+          1
+        ],
+        "episodeCount": 12
+      }
+    ],
+    "translations": [
+      {
+        "language": {
+          "id": 32,
+          "name": "Thai"
+        },
+        "title": "Break up service บริษัทลดรักเลิก",
+        "overview": "บอสและจืดเปิดบริษัทรับจ้างทำให้คู่รักเลิกรากัน โดยวางแผนให้ลูกค้าหลุดพ้นจากความสัมพันธ์ที่ไม่ต้องการ แต่ภารกิจแต่ละครั้งกลับทำให้ทั้งคู่ต้องเผชิญกับความรู้สึกของตัวเอง"
+      },
+      {
+        "language": {
+          "id": 1,
+          "name": "English"
+        },
+        "title": "Break Up Service",
+        "overview": "Broke, Jued will do anything for money, even work with Boss, a man who makes his living breaking relationships. After they meet under unfortunate circumstances, Boss, a pro who prefers to work solo, takes every opportunity to pick on Jued. Jued is resilient, though, and proves to be better at the job than either of them thought."
+      },
+      {
+        "language": {
+          "id": 18,
+          "name": "Portuguese"
+        },
+        "title": "Break Up Service",
+        "overview": "Falido, Jued fará qualquer coisa por dinheiro, até mesmo trabalhar com Boss, um homem que ganha a vida destruindo relacionamentos. Depois de se conhecerem em circunstâncias infelizes, Boss, um profissional que prefere trabalhar sozinho, aproveita todas as oportunidades para implicar com Jued. No entanto, Jued é resiliente e prova ser melhor no trabalho do que ambos imaginavam."
+      },
+      {
+        "language": {
+          "id": 2,
+          "name": "French"
+        },
+        "title": "Break Up Service",
+        "overview": "Fauchée, Jued ferait n'importe quoi pour l'argent, même travailler avec Boss, un homme gagnant sa vie en détruisant des couples. Suite à leur rencontre inattendue, Boss, de nature solitaire, se retrouve contraint de travailler en équipe avec Jued. Malgré les méthodes questionnables de Jued, Boss doit reconnaître qu'elle est plus efficace que prévu."
+      }
+    ],
+    "year": 2025,
+    "qualityProfileId": 0,
+    "seasonFolder": false,
+    "monitored": true,
+    "monitorNewItems": "all",
+    "useSceneNumbering": false,
+    "runtime": 48,
+    "tvdbId": 449319,
+    "tvRageId": 0,
+    "tvMazeId": 76336,
+    "tmdbId": 252887,
+    "firstAired": "2025-03-31T00:00:00Z",
+    "lastAired": "2025-06-23T00:00:00Z",
+    "seriesType": "standard",
+    "cleanTitle": "breakupservice",
+    "originalTitle": "Break up service บริษัทลดรักเลิก",
+    "cleanOriginalTitle": "breakupserviceบริษัทลดรักเลิก",
+    "imdbId": "tt32207426",
+    "titleSlug": "break-up-service-brisathldrakelik",
+    "folder": "Break Up Service",
+    "folders": [
+      {
+        "language": {
+          "id": 32,
+          "name": "Thai"
+        },
+        "folder": "Break up service บริษัทลดรักเลิก"
+      },
+      {
+        "language": {
+          "id": 1,
+          "name": "English"
+        },
+        "folder": "Break Up Service"
+      },
+      {
+        "language": {
+          "id": 18,
+          "name": "Portuguese"
+        },
+        "folder": "Break Up Service"
+      },
+      {
+        "language": {
+          "id": 2,
+          "name": "French"
+        },
+        "folder": "Break Up Service"
+      }
+    ],
+    "genres": [
+      "Comedy",
+      "Romance"
+    ],
+    "tags": [],
+    "added": "0001-01-01T00:00:00Z",
+    "ratings": {
+      "votes": 66,
+      "value": 7.3
+    },
+    "statistics": {
+      "seasonCount": 1,
+      "episodeFileCount": 0,
+      "episodeCount": 0,
+      "totalEpisodeCount": 0,
+      "sizeOnDisk": 0,
+      "percentOfEpisodes": 0
+    },
+    "languageProfileId": 1
+  },
+  {
+    "title": "Bad Buddy",
+    "sortTitle": "bad buddy",
+    "status": "ended",
+    "ended": true,
+    "overview": "At university, two young men raised to hate each other find music and love instead, forcing them to question family legacies and choose their own path.",
+    "network": "GMM25",
+    "airTime": "20:30",
+    "images": [
+      {
+        "coverType": "banner",
+        "url": "/MediaCoverProxy/5973dac5e079069a93065acd47f0b8b92f6df2dc68855cf15bb69652ac35399c/61c12c9223e22.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/392790/banners/61c12c9223e22.jpg"
+      },
+      {
+        "coverType": "poster",
+        "url": "/MediaCoverProxy/211a6e668ccb4e39d89f6dd430f3780ab634c8d342df00b4d17ead3cccb1e0c3/62abc26ba4f9b.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/392790/posters/62abc26ba4f9b.jpg"
+      },
+      {
+        "coverType": "fanart",
+        "url": "/MediaCoverProxy/2422cf12c9f954f038563b6a2940a060a9c51cd94d48a0c0cc2e4b6ba017eded/616aada2487d1.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/392790/backgrounds/616aada2487d1.jpg"
+      }
+    ],
+    "originalLanguage": {
+      "id": 32,
+      "name": "Thai"
+    },
+    "remotePoster": "https://artworks.thetvdb.com/banners/v4/series/392790/posters/62abc26ba4f9b.jpg",
+    "seasons": [
+      {
+        "seasonNumber": 0,
+        "monitored": false
+      },
+      {
+        "seasonNumber": 1,
+        "monitored": true
+      }
+    ],
+    "seasonTypes": [
+      {
+        "name": "Aired Order",
+        "type": "official",
+        "seasonNumbers": [
+          0,
+          1
+        ],
+        "episodeCount": 12
+      }
+    ],
+    "translations": [
+      {
+        "language": {
+          "id": 32,
+          "name": "Thai"
+        },
+        "title": "แค่เพื่อนครับเพื่อน"
+      },
+      {
+        "language": {
+          "id": 1,
+          "name": "English"
+        },
+        "title": "Bad Buddy",
+        "overview": "At university, two young men raised to hate each other find music and love instead, forcing them to question family legacies and choose their own path."
+      },
+      {
+        "language": {
+          "id": 2,
+          "name": "French"
+        },
+        "title": "Bad Buddy",
+        "overview": "Pat et Pran sont deux étudiants que tout sépare : leur personnalité, leur bande d’amis mais surtout une rivalité qui remonte à la génération de leurs parents. Fatigués d’être mis en compétition par leurs familles, ils s’entraident en secret mais continuent en public de faire semblant de se détester pour donner le change à leurs parents. Il leur est interdit de devenir amis mais que se passerait-il s’ils pouvaient enfin suivre leur cœur…?  (source :BL France)"
+      },
+      {
+        "language": {
+          "id": 18,
+          "name": "Portuguese"
+        },
+        "title": "Bad Buddy",
+        "overview": "Bad Buddy contará a história de Pat e Pran, dois vizinhos que tem uma rivalidade por conta dos pais que vem desde a infância, porém o que ninguém imagina é que na verdade eles são bons amigos quando não tem ninguém por perto. O que acontecerá quando essa amizade evoluir para outro sentimento? Terão de lidar com essa rivalidade entre famílias enquanto entendem esses sentimentos!"
+      },
+      {
+        "language": {
+          "id": 18,
+          "name": "Portuguese"
+        },
+        "title": "Bad Buddy",
+        "overview": "Bad Buddy contará a história de Pat e Pran, dois vizinhos que tem uma rivalidade por conta dos pais que vem desde a infância, porém o que ninguém imagina é que na verdade eles são bons amigos quando não tem ninguém por perto. O que acontecerá quando essa amizade evoluir para outro sentimento? Terão de lidar com essa rivalidade entre famílias enquanto entendem esses sentimentos!"
+      },
+      {
+        "language": {
+          "id": 10,
+          "name": "Chinese"
+        },
+        "title": "两小无拆",
+        "overview": "讲述门对门两家“世仇”的儿子，一个是玩世不恭的混世魔王，一个是精致完美的学霸小子。他们俩从小到大一直都是冤家，不仅在学校里比拼，在生活中也较着劲，以为会成为一辈子对手的两个人却在争来争去的过程中萌发了少男情愫......"
+      },
+      {
+        "language": {
+          "id": 11,
+          "name": "Russian"
+        },
+        "title": "Заклятые друзья",
+        "overview": "История двух парней: Пхата – неряшливого парня, и Прана – перфекциониста. Из-за их семей, которые всегда враждовали, им приходится делать вид, что они являются врагами. Но вскоре, они оба понимают, что не могут быть просто друзьями."
+      }
+    ],
+    "year": 2021,
+    "qualityProfileId": 0,
+    "seasonFolder": false,
+    "monitored": true,
+    "monitorNewItems": "all",
+    "useSceneNumbering": false,
+    "runtime": 58,
+    "tvdbId": 392790,
+    "tvRageId": 0,
+    "tvMazeId": 52237,
+    "tmdbId": 122009,
+    "firstAired": "2021-10-29T00:00:00Z",
+    "lastAired": "2022-01-21T00:00:00Z",
+    "seriesType": "standard",
+    "cleanTitle": "badbuddy",
+    "originalTitle": "แค่เพื่อนครับเพื่อน",
+    "cleanOriginalTitle": "แค่เพื่อนครับเพื่อน",
+    "imdbId": "tt13660938",
+    "titleSlug": "bad-buddy",
+    "folder": "Bad Buddy",
+    "folders": [
+      {
+        "language": {
+          "id": 32,
+          "name": "Thai"
+        },
+        "folder": "แค่เพื่อนครับเพื่อน"
+      },
+      {
+        "language": {
+          "id": 1,
+          "name": "English"
+        },
+        "folder": "Bad Buddy"
+      },
+      {
+        "language": {
+          "id": 2,
+          "name": "French"
+        },
+        "folder": "Bad Buddy"
+      },
+      {
+        "language": {
+          "id": 18,
+          "name": "Portuguese"
+        },
+        "folder": "Bad Buddy"
+      },
+      {
+        "language": {
+          "id": 18,
+          "name": "Portuguese"
+        },
+        "folder": "Bad Buddy"
+      },
+      {
+        "language": {
+          "id": 10,
+          "name": "Chinese"
+        },
+        "folder": "两小无拆"
+      },
+      {
+        "language": {
+          "id": 11,
+          "name": "Russian"
+        },
+        "folder": "Заклятые друзья"
+      }
+    ],
+    "certification": "16",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "tags": [],
+    "added": "0001-01-01T00:00:00Z",
+    "ratings": {
+      "votes": 8551,
+      "value": 8.7
+    },
+    "statistics": {
+      "seasonCount": 1,
+      "episodeFileCount": 0,
+      "episodeCount": 0,
+      "totalEpisodeCount": 0,
+      "sizeOnDisk": 0,
+      "percentOfEpisodes": 0
+    },
+    "languageProfileId": 1
+  },
+  {
+    "title": "Bad Dog Academy",
+    "sortTitle": "bad dog academy",
+    "status": "continuing",
+    "ended": false,
+    "overview": "School's in session as expert trainers take on some of Britain's naughtiest dogs - and their owners.",
+    "network": "Channel 4",
+    "airTime": "20:00",
+    "images": [
+      {
+        "coverType": "banner",
+        "url": "/MediaCoverProxy/9a3ae387c9b1c3b087df0f66901ebfef0b09810103b9a75d05640cada0e6d883/661177c727063.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/433125/banners/661177c727063.jpg"
+      },
+      {
+        "coverType": "poster",
+        "url": "/MediaCoverProxy/acc8d82abcf059cf4ba0536e8750c1391eb14e4b44588bc564dee1ae9ec9bc2c/6814f3e911b5f.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/433125/posters/6814f3e911b5f.jpg"
+      },
+      {
+        "coverType": "fanart",
+        "url": "/MediaCoverProxy/3421469e13cc75b0127bfd12cada6d79003a3cf4a5f8f7b235a8eaabc7fa6517/680b4a003b286.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/433125/backgrounds/680b4a003b286.jpg"
+      }
+    ],
+    "originalLanguage": {
+      "id": 1,
+      "name": "English"
+    },
+    "remotePoster": "https://artworks.thetvdb.com/banners/v4/series/433125/posters/6814f3e911b5f.jpg",
+    "seasons": [
+      {
+        "seasonNumber": 0,
+        "monitored": false
+      },
+      {
+        "seasonNumber": 1,
+        "monitored": true
+      },
+      {
+        "seasonNumber": 2,
+        "monitored": true
+      }
+    ],
+    "seasonTypes": [
+      {
+        "name": "Aired Order",
+        "type": "official",
+        "seasonNumbers": [
+          0,
+          1,
+          2
+        ],
+        "episodeCount": 16
+      }
+    ],
+    "translations": [
+      {
+        "language": {
+          "id": 1,
+          "name": "English"
+        },
+        "title": "Bad Dog Academy",
+        "overview": "School's in session as expert trainers take on some of Britain's naughtiest dogs - and their owners."
+      }
+    ],
+    "year": 2023,
+    "qualityProfileId": 0,
+    "seasonFolder": false,
+    "monitored": true,
+    "monitorNewItems": "all",
+    "useSceneNumbering": false,
+    "runtime": 47,
+    "tvdbId": 433125,
+    "tvRageId": 0,
+    "tvMazeId": 67651,
+    "tmdbId": 223545,
+    "firstAired": "2023-03-30T00:00:00Z",
+    "lastAired": "2025-05-22T00:00:00Z",
+    "seriesType": "standard",
+    "cleanTitle": "baddogacademy",
+    "originalTitle": "Bad Dog Academy",
+    "cleanOriginalTitle": "baddogacademy",
+    "imdbId": "tt31613115",
+    "titleSlug": "the-dog-academy",
+    "folder": "Bad Dog Academy",
+    "folders": [
+      {
+        "language": {
+          "id": 1,
+          "name": "English"
+        },
+        "folder": "Bad Dog Academy"
+      }
+    ],
+    "genres": [
+      "Reality"
+    ],
+    "tags": [],
+    "added": "0001-01-01T00:00:00Z",
+    "ratings": {
+      "votes": 16,
+      "value": 8.1
+    },
+    "statistics": {
+      "seasonCount": 2,
+      "episodeFileCount": 0,
+      "episodeCount": 0,
+      "totalEpisodeCount": 0,
+      "sizeOnDisk": 0,
+      "percentOfEpisodes": 0
+    },
+    "languageProfileId": 1
+  },
+  {
+    "title": "The Bad Guys: The Series",
+    "sortTitle": "bad guys the series",
+    "status": "continuing",
+    "ended": false,
+    "overview": "How did the Bad Guys break into the bad guy business in the first place? Find out in this hilarious prequel series set before the hit films.",
+    "network": "Netflix",
+    "airTime": "03:00",
+    "images": [
+      {
+        "coverType": "banner",
+        "url": "/MediaCoverProxy/59e8046b1d8566117126708a739c1cacdaaf2cb517ab5b26faa49dccf15a645d/690c830d31236.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/469095/banners/690c830d31236.jpg"
+      },
+      {
+        "coverType": "poster",
+        "url": "/MediaCoverProxy/59668c080c9ea3cb237d2827e19105e835cf16527ea79a347d40cd55eea3da73/6a2b613ee096a.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/469095/posters/6a2b613ee096a.jpg"
+      },
+      {
+        "coverType": "fanart",
+        "url": "/MediaCoverProxy/38b2c0402cdf6d833cdbcf3342ee546a6ad60918430a10a3a837022c20498c95/690c8a5f23676.jpg",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/469095/backgrounds/690c8a5f23676.jpg"
+      },
+      {
+        "coverType": "clearlogo",
+        "url": "/MediaCoverProxy/a36eb00b8a807e8a2db3e7e896f57ab50782c8d79926f050de5162e84c166f77/690c8b01b4297.png",
+        "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/469095/clearlogo/690c8b01b4297.png"
+      }
+    ],
+    "originalLanguage": {
+      "id": 1,
+      "name": "English"
+    },
+    "remotePoster": "https://artworks.thetvdb.com/banners/v4/series/469095/posters/6a2b613ee096a.jpg",
+    "seasons": [
+      {
+        "seasonNumber": 0,
+        "monitored": false
+      },
+      {
+        "seasonNumber": 1,
+        "monitored": true,
+        "title": "Breaking In"
+      },
+      {
+        "seasonNumber": 2,
+        "monitored": true,
+        "title": "Bad for Business"
+      }
+    ],
+    "seasonTypes": [
+      {
+        "name": "Aired Order",
+        "type": "official",
+        "seasonNumbers": [
+          0,
+          1,
+          2
+        ],
+        "episodeCount": 19
+      }
+    ],
+    "translations": [
+      {
+        "language": {
+          "id": 1,
+          "name": "English"
+        },
+        "title": "The Bad Guys: The Series",
+        "overview": "How did the Bad Guys break into the bad guy business in the first place? Find out in this hilarious prequel series set before the hit films."
+      },
+      {
+        "language": {
+          "id": 18,
+          "name": "Portuguese"
+        },
+        "title": "Os Mauzões Entram em Ação",
+        "overview": "Como é que os Mauzões se meteram no ramo das patifarias? Descobre a história toda nesta hilariante série passada antes dos filmes de êxito."
+      },
+      {
+        "language": {
+          "id": 18,
+          "name": "Portuguese"
+        },
+        "title": "Os Caras Malvados No Pedaço",
+        "overview": "Como é que os Caras Malvados acabaram ficando malvados? Esta série hilária ambientada antes dos filmes conta a história inteira."
+      },
+      {
+        "language": {
+          "id": 22,
+          "name": "Hungarian"
+        },
+        "title": "A rosszfiúk betörnek",
+        "overview": "Hogyan törtek be a Rosszfiúk a rosszfiú bizniszbe? A nagy sikerű filmek fergeteges előzménysorozatából megtudhatod."
+      },
+      {
+        "language": {
+          "id": 4,
+          "name": "German"
+        },
+        "title": "Die Gangster Gang: Aller Anfang ist böse",
+        "overview": "Wie ist die Gangster Gang überhaupt ins Gaunergeschäft eingestiegen? Diese amüsante Prequelserie, die vor den erfolgreichen Filmen spielt, liefert die Antwort."
+      },
+      {
+        "language": {
+          "id": 23,
+          "name": "Hebrew"
+        },
+        "title": "לא רעים בכלל: הפריצה הגדולה",
+        "overview": "איך בכלל נכנסו החבר'ה הרעים לעסקי הפשע? עכשיו אפשר לגלות. סדרת פריקוול מצחיקה שמתרחשת לפני הסרטים המצליחים."
+      },
+      {
+        "language": {
+          "id": 5,
+          "name": "Italian"
+        },
+        "title": "Troppo cattivi: Pronti all'azione!",
+        "overview": "In che modo i cattivi sono entrati nel business dei cattivi in primo luogo? Scoprilo in questa esilarante serie prequel ambientata prima dei film di successo."
+      },
+      {
+        "language": {
+          "id": 3,
+          "name": "Spanish"
+        },
+        "title": "Los tipos malos: La serie",
+        "overview": "Como precuela de las exitosas películas, la serie sigue a Lobo y su equipo en sus primeros días como aspirantes a cerebros criminales, mucho antes de que se convirtieran en los delincuentes reformados favoritos del mundo. Decidido a encabezar la lista de \"Lo peor de lo peor\" de 6 News Nightly, Lobo empuja al equipo a realizar atracos más audaces, aunque, como se ha demostrado en las anteriores entregas de la franquicia, no son precisamente buenos siendo malos."
+      },
+      {
+        "language": {
+          "id": 2,
+          "name": "French"
+        },
+        "title": "Les Bad Guys cassent la baraque",
+        "overview": "Comment les Bad Guys sont-ils devenus les Bad Guys ? Située avant les événements des deux longs métrages, la série dévoile comment M. Loup, M. Serpent, M. Requin, M. Piranha et Mlle Tarantula ont fait leurs premières armes dans le “métier”. Ce préquel revient sur les débuts chaotiques de la bande avant qu’elle ne devienne la crème du crime stylé."
+      },
+      {
+        "language": {
+          "id": 12,
+          "name": "Polish"
+        },
+        "title": "Pan Wilk i spółka: Włamanie",
+        "overview": "W jaki sposób ci źli weszli do złodziejskiego biznesu? Dowiedz się w tym prześmiesznym serialowym prequelu, osadzonym przed akcją hitowych filmów."
+      },
+      {
+        "language": {
+          "id": 17,
+          "name": "Turkish"
+        },
+        "title": "Kim Demiş Kötüyüz Diye? - Dizi",
+        "overview": "Kötüler, en başta bu kötülük işine nasıl bulaştı? Bu sorunun yanıtı, popüler film serisinin öncesini anlatan bu eğlenceli dizide saklı."
+      }
+    ],
+    "year": 2025,
+    "qualityProfileId": 0,
+    "seasonFolder": false,
+    "monitored": true,
+    "monitorNewItems": "all",
+    "useSceneNumbering": false,
+    "runtime": 25,
+    "tvdbId": 469095,
+    "tvRageId": 0,
+    "tvMazeId": 87555,
+    "tmdbId": 302540,
+    "firstAired": "2025-11-06T00:00:00Z",
+    "lastAired": "2026-04-02T00:00:00Z",
+    "seriesType": "standard",
+    "cleanTitle": "thebadguysseries",
+    "originalTitle": "The Bad Guys: The Series",
+    "cleanOriginalTitle": "thebadguysseries",
+    "imdbId": "tt31392119",
+    "titleSlug": "the-bad-guys-breaking-in",
+    "folder": "The Bad Guys - The Series",
+    "folders": [
+      {
+        "language": {
+          "id": 1,
+          "name": "English"
+        },
+        "folder": "The Bad Guys - The Series"
+      },
+      {
+        "language": {
+          "id": 18,
+          "name": "Portuguese"
+        },
+        "folder": "Os Mauzões Entram em Ação"
+      },
+      {
+        "language": {
+          "id": 18,
+          "name": "Portuguese"
+        },
+        "folder": "Os Caras Malvados No Pedaço"
+      },
+      {
+        "language": {
+          "id": 22,
+          "name": "Hungarian"
+        },
+        "folder": "A rosszfiúk betörnek"
+      },
+      {
+        "language": {
+          "id": 4,
+          "name": "German"
+        },
+        "folder": "Die Gangster Gang - Aller Anfang ist böse"
+      },
+      {
+        "language": {
+          "id": 23,
+          "name": "Hebrew"
+        },
+        "folder": "לא רעים בכלל - הפריצה הגדולה"
+      },
+      {
+        "language": {
+          "id": 5,
+          "name": "Italian"
+        },
+        "folder": "Troppo cattivi - Pronti all'azione!"
+      },
+      {
+        "language": {
+          "id": 3,
+          "name": "Spanish"
+        },
+        "folder": "Los tipos malos - La serie"
+      },
+      {
+        "language": {
+          "id": 2,
+          "name": "French"
+        },
+        "folder": "Les Bad Guys cassent la baraque"
+      },
+      {
+        "language": {
+          "id": 12,
+          "name": "Polish"
+        },
+        "folder": "Pan Wilk i spółka - Włamanie"
+      },
+      {
+        "language": {
+          "id": 17,
+          "name": "Turkish"
+        },
+        "folder": "Kim Demiş Kötüyüz Diye! - Dizi"
+      }
+    ],
+    "genres": [
+      "Animation",
+      "Family"
+    ],
+    "tags": [],
+    "added": "0001-01-01T00:00:00Z",
+    "ratings": {
+      "votes": 718,
+      "value": 6.3
+    },
+    "statistics": {
+      "seasonCount": 2,
       "episodeFileCount": 0,
       "episodeCount": 0,
       "totalEpisodeCount": 0,
