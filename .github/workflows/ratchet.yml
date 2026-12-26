@@ -240,7 +240,7 @@ jobs:
         id: app-token
         # Forks do not inherit RATCHET_APP_* ; fall back to GITHUB_TOKEN below.
         continue-on-error: true
-        uses: actions/create-github-app-token@v3.4.0
+        uses: actions/create-github-app-token@v3.5.0
         with:
           app-id: ${{ vars.RATCHET_APP_ID }}
           private-key: ${{ secrets.RATCHET_APP_PRIVATE_KEY }}
