@@ -54,6 +54,12 @@
         "movieMetadataId": 1,
         "title": "The Matrix 1",
         "id": 8
+      },
+      {
+        "sourceType": "tmdb",
+        "movieMetadataId": 1,
+        "title": "Matrix 1",
+        "id": 9
       }
     ],
     "secondaryYearSourceId": 0,
@@ -74,12 +80,18 @@
         "coverType": "fanart",
         "url": "/MediaCover/1/fanart.jpg?h=b5e2693ff477100dabb9",
         "remoteUrl": "https://image.tmdb.org/t/p/original/tlm8UkiQsitc8rSuIAscQDCnP8d.jpg"
+      },
+      {
+        "coverType": "clearlogo",
+        "url": "/MediaCover/1/clearlogo.png",
+        "remoteUrl": "https://image.tmdb.org/t/p/w500/xslT5YyQOaqcVKAZxcoq2YbcbEf.svg"
       }
     ],
     "website": "http://www.warnerbros.com/matrix",
     "remotePoster": "https://image.tmdb.org/t/p/original/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg",
     "year": 1999,
     "youTubeTrailerId": "FVI84Dfx2-I",
+    "wikidataId": null,
     "studio": "Village Roadshow Pictures",
     "path": "/data/movies/The Matrix (1999)",
     "qualityProfileId": 1,
@@ -124,12 +136,12 @@
     "added": "2000-01-01T00:00:00Z",
     "ratings": {
       "imdb": {
-        "votes": 2297996,
+        "votes": 2300263,
         "value": 8.7,
         "type": "user"
       },
       "tmdb": {
-        "votes": 29441,
+        "votes": 29538,
         "value": 8.267,
         "type": "user"
       },
@@ -153,7 +165,7 @@
       "title": "The Matrix Collection",
       "tmdbId": 2344
     },
-    "popularity": 43.4351,
+    "popularity": 49.7522,
     "id": 1
   },
   {
@@ -164,11 +176,6 @@
       "name": "English"
     },
     "alternateTitles": [
-      {
-        "sourceType": "tmdb",
-        "movieMetadataId": 0,
-        "title": "The Matrix 2"
-      },
       {
         "sourceType": "tmdb",
         "movieMetadataId": 0,
@@ -213,6 +220,11 @@
         "sourceType": "tmdb",
         "movieMetadataId": 0,
         "title": "廿二世紀殺人網絡2：決戰未來"
+      },
+      {
+        "sourceType": "tmdb",
+        "movieMetadataId": 0,
+        "title": "Matrix 2"
       }
     ],
     "secondaryYearSourceId": 0,
@@ -233,12 +245,18 @@
         "coverType": "fanart",
         "url": "/MediaCoverProxy/a1af350b473f2558866e3b9df5b134c828a9a05e6d69b4d31db05b2d1dc86e5c/ihOJcrorpDQtHTzIOrobbOhpJsj.jpg",
         "remoteUrl": "https://image.tmdb.org/t/p/original/ihOJcrorpDQtHTzIOrobbOhpJsj.jpg"
+      },
+      {
+        "coverType": "clearlogo",
+        "url": "/MediaCoverProxy/9aec591bf9a4032c743053092b6a66b499708eff984457a4a459125708f32f86/77AxkB2i2L9cI87LFGP0PncDN6j.png",
+        "remoteUrl": "https://image.tmdb.org/t/p/w500/77AxkB2i2L9cI87LFGP0PncDN6j.png"
       }
     ],
     "website": "https://www.warnerbros.com/movies/matrix-reloaded",
     "remotePoster": "https://image.tmdb.org/t/p/original/8xEVAe84zlL9rkfYT6dZXero4KK.jpg",
     "year": 2003,
     "youTubeTrailerId": "zmYE3tg26Qc",
+    "wikidataId": "Q189600",
     "studio": "Village Roadshow Pictures",
     "qualityProfileId": 0,
     "movieFileId": 0,
@@ -305,13 +323,13 @@
     "added": "0001-01-01T00:00:00Z",
     "ratings": {
       "imdb": {
-        "votes": 679155,
+        "votes": 681727,
         "value": 7.2,
         "type": "user"
       },
       "tmdb": {
-        "votes": 12522,
-        "value": 7.087,
+        "votes": 12725,
+        "value": 7.09,
         "type": "user"
       },
       "metacritic": {
@@ -321,7 +339,7 @@
       },
       "rottenTomatoes": {
         "votes": 0,
-        "value": 74,
+        "value": 73,
         "type": "user"
       },
       "trakt": {
@@ -334,190 +352,7 @@
       "title": "The Matrix Collection",
       "tmdbId": 2344
     },
-    "popularity": 15.5403
-  },
-  {
-    "title": "The Matrix Revolutions",
-    "originalTitle": "The Matrix Revolutions",
-    "originalLanguage": {
-      "id": 1,
-      "name": "English"
-    },
-    "alternateTitles": [
-      {
-        "sourceType": "tmdb",
-        "movieMetadataId": 0,
-        "title": "The Matrix 3"
-      },
-      {
-        "sourceType": "tmdb",
-        "movieMetadataId": 0,
-        "title": "The Matrix Revolutions: The IMAX Experience"
-      },
-      {
-        "sourceType": "tmdb",
-        "movieMetadataId": 0,
-        "title": "Матрица: Революция"
-      },
-      {
-        "sourceType": "tmdb",
-        "movieMetadataId": 0,
-        "title": "黑客帝国3"
-      },
-      {
-        "sourceType": "tmdb",
-        "movieMetadataId": 0,
-        "title": "Matrix 3"
-      },
-      {
-        "sourceType": "tmdb",
-        "movieMetadataId": 0,
-        "title": "Μάτριξ 3"
-      },
-      {
-        "sourceType": "tmdb",
-        "movieMetadataId": 0,
-        "title": "매트릭스 3: 레볼루션"
-      },
-      {
-        "sourceType": "tmdb",
-        "movieMetadataId": 0,
-        "title": "22世紀殺人網絡3：驚變世紀"
-      },
-      {
-        "sourceType": "tmdb",
-        "movieMetadataId": 0,
-        "title": "22世紀殺人網絡：驚變世紀"
-      },
-      {
-        "sourceType": "tmdb",
-        "movieMetadataId": 0,
-        "title": "廿二世紀殺人網絡3：驚變世紀"
-      },
-      {
-        "sourceType": "tmdb",
-        "movieMetadataId": 0,
-        "title": "Matrix Revolutions"
-      }
-    ],
-    "secondaryYearSourceId": 0,
-    "sortTitle": "matrix revolutions",
-    "status": "released",
-    "overview": "The human city of Zion defends itself against the massive invasion of the machines as Neo fights to end the war at another front while also opposing the rogue Agent Smith.",
-    "inCinemas": "2003-11-05T00:00:00Z",
-    "physicalRelease": "2004-04-02T00:00:00Z",
-    "digitalRelease": "2003-11-05T00:00:00Z",
-    "releaseDate": "2003-11-05T00:00:00Z",
-    "images": [
-      {
-        "coverType": "poster",
-        "url": "/MediaCoverProxy/04ff9795c359ffa8d605c87290a642b03a98c0f1c7b9cb9e6ab04254ae13cf55/qEWiBXJGXK28jGBAm8oFKKTB0WD.jpg",
-        "remoteUrl": "https://image.tmdb.org/t/p/original/qEWiBXJGXK28jGBAm8oFKKTB0WD.jpg"
-      },
-      {
-        "coverType": "fanart",
-        "url": "/MediaCoverProxy/143f2d4991f42b014bcd5c53089d1b9dab18483c7f193143a7e333cc6ed2ca66/533xAMhhVyjTy8hwMUFEt5TuDfR.jpg",
-        "remoteUrl": "https://image.tmdb.org/t/p/original/533xAMhhVyjTy8hwMUFEt5TuDfR.jpg"
-      }
-    ],
-    "website": "",
-    "remotePoster": "https://image.tmdb.org/t/p/original/qEWiBXJGXK28jGBAm8oFKKTB0WD.jpg",
-    "year": 2003,
-    "youTubeTrailerId": "hMbexEPAOQI",
-    "studio": "Village Roadshow Pictures",
-    "qualityProfileId": 0,
-    "movieFileId": 0,
-    "monitored": false,
-    "minimumAvailability": "tba",
-    "isAvailable": true,
-    "folderName": "",
-    "runtime": 129,
-    "cleanTitle": "thematrixrevolutions",
-    "imdbId": "tt0242653",
-    "tmdbId": 605,
-    "titleSlug": "605",
-    "folder": "The Matrix Revolutions (2003)",
-    "certification": "R",
-    "genres": [
-      "Action",
-      "Thriller",
-      "Science Fiction"
-    ],
-    "keywords": [
-      "action hero",
-      "allegory",
-      "artificial intelligence (a.i.)",
-      "christ allegory",
-      "christ figure",
-      "christian allegory",
-      "christianity",
-      "computer",
-      "computer virus",
-      "cyberpunk",
-      "dreams",
-      "dying and death",
-      "dystopia",
-      "excited",
-      "faith",
-      "fight",
-      "flying",
-      "fortune teller",
-      "future",
-      "gnosticism",
-      "hero",
-      "key",
-      "killer robot",
-      "kung fu",
-      "machine town",
-      "man vs machine",
-      "martial arts",
-      "mission",
-      "philosophical",
-      "philosophy",
-      "precognition",
-      "rescue",
-      "saving the world",
-      "sequel",
-      "subway",
-      "sun",
-      "sunlight",
-      "super computer",
-      "temple",
-      "truth",
-      "underground world",
-      "virtual reality",
-      "woman director",
-      "ying yang"
-    ],
-    "tags": [],
-    "added": "0001-01-01T00:00:00Z",
-    "ratings": {
-      "imdb": {
-        "votes": 582845,
-        "value": 6.8,
-        "type": "user"
-      },
-      "tmdb": {
-        "votes": 11360,
-        "value": 6.764,
-        "type": "user"
-      },
-      "metacritic": {
-        "votes": 0,
-        "value": 47,
-        "type": "user"
-      },
-      "trakt": {
-        "votes": 20870,
-        "value": 7.16703,
-        "type": "user"
-      }
-    },
-    "collection": {
-      "title": "The Matrix Collection",
-      "tmdbId": 2344
-    },
-    "popularity": 11.575
+    "popularity": 17.6386
   },
   {
     "title": "The Matrix Resurrections",
@@ -621,6 +456,11 @@
         "sourceType": "tmdb",
         "movieMetadataId": 0,
         "title": "廿二世紀殺人網絡4：復活次元"
+      },
+      {
+        "sourceType": "tmdb",
+        "movieMetadataId": 0,
+        "title": "Matrix 4"
       }
     ],
     "secondaryYearSourceId": 0,
@@ -647,7 +487,8 @@
     "remotePoster": "https://image.tmdb.org/t/p/original/8c4a8kE7PizaGQQnditMmI1xbRp.jpg",
     "year": 2021,
     "youTubeTrailerId": "nNpvWBuTfrc",
-    "studio": "Warner Bros. Pictures",
+    "wikidataId": null,
+    "studio": "",
     "qualityProfileId": 0,
     "movieFileId": 0,
     "monitored": false,
@@ -687,16 +528,21 @@
     "added": "0001-01-01T00:00:00Z",
     "ratings": {
       "imdb": {
-        "votes": 309163,
+        "votes": 309211,
         "value": 5.6,
         "type": "user"
       },
       "tmdb": {
-        "votes": 6919,
+        "votes": 6947,
         "value": 6.297,
         "type": "user"
       },
       "metacritic": {
+        "votes": 0,
+        "value": 63,
+        "type": "user"
+      },
+      "rottenTomatoes": {
         "votes": 0,
         "value": 63,
         "type": "user"
@@ -711,7 +557,201 @@
       "title": "The Matrix Collection",
       "tmdbId": 2344
     },
-    "popularity": 11.1134
+    "popularity": 14.6504
+  },
+  {
+    "title": "The Matrix Revolutions",
+    "originalTitle": "The Matrix Revolutions",
+    "originalLanguage": {
+      "id": 1,
+      "name": "English"
+    },
+    "alternateTitles": [
+      {
+        "sourceType": "tmdb",
+        "movieMetadataId": 0,
+        "title": "The Matrix Revolutions: The IMAX Experience"
+      },
+      {
+        "sourceType": "tmdb",
+        "movieMetadataId": 0,
+        "title": "Матрица: Революция"
+      },
+      {
+        "sourceType": "tmdb",
+        "movieMetadataId": 0,
+        "title": "黑客帝国3"
+      },
+      {
+        "sourceType": "tmdb",
+        "movieMetadataId": 0,
+        "title": "Matrix 3"
+      },
+      {
+        "sourceType": "tmdb",
+        "movieMetadataId": 0,
+        "title": "Μάτριξ 3"
+      },
+      {
+        "sourceType": "tmdb",
+        "movieMetadataId": 0,
+        "title": "매트릭스 3: 레볼루션"
+      },
+      {
+        "sourceType": "tmdb",
+        "movieMetadataId": 0,
+        "title": "22世紀殺人網絡3：驚變世紀"
+      },
+      {
+        "sourceType": "tmdb",
+        "movieMetadataId": 0,
+        "title": "22世紀殺人網絡：驚變世紀"
+      },
+      {
+        "sourceType": "tmdb",
+        "movieMetadataId": 0,
+        "title": "廿二世紀殺人網絡3：驚變世紀"
+      },
+      {
+        "sourceType": "tmdb",
+        "movieMetadataId": 0,
+        "title": "Matrix Revolutions"
+      },
+      {
+        "sourceType": "tmdb",
+        "movieMetadataId": 0,
+        "title": "Matrix 3"
+      }
+    ],
+    "secondaryYearSourceId": 0,
+    "sortTitle": "matrix revolutions",
+    "status": "released",
+    "overview": "The human city of Zion defends itself against the massive invasion of the machines as Neo fights to end the war at another front while also opposing the rogue Agent Smith.",
+    "inCinemas": "2003-11-05T00:00:00Z",
+    "physicalRelease": "2004-04-02T00:00:00Z",
+    "digitalRelease": "2003-11-05T00:00:00Z",
+    "releaseDate": "2003-11-05T00:00:00Z",
+    "images": [
+      {
+        "coverType": "poster",
+        "url": "/MediaCoverProxy/04ff9795c359ffa8d605c87290a642b03a98c0f1c7b9cb9e6ab04254ae13cf55/qEWiBXJGXK28jGBAm8oFKKTB0WD.jpg",
+        "remoteUrl": "https://image.tmdb.org/t/p/original/qEWiBXJGXK28jGBAm8oFKKTB0WD.jpg"
+      },
+      {
+        "coverType": "fanart",
+        "url": "/MediaCoverProxy/143f2d4991f42b014bcd5c53089d1b9dab18483c7f193143a7e333cc6ed2ca66/533xAMhhVyjTy8hwMUFEt5TuDfR.jpg",
+        "remoteUrl": "https://image.tmdb.org/t/p/original/533xAMhhVyjTy8hwMUFEt5TuDfR.jpg"
+      },
+      {
+        "coverType": "clearlogo",
+        "url": "/MediaCoverProxy/1d33e9d2816b82b8d6184889a6be0212950c1bf5e4bbe2f99bfec37109548eb0/4rDr2YbPGhNDRd6qfL6fjhOIQJJ.png",
+        "remoteUrl": "https://image.tmdb.org/t/p/w500/4rDr2YbPGhNDRd6qfL6fjhOIQJJ.png"
+      }
+    ],
+    "website": "",
+    "remotePoster": "https://image.tmdb.org/t/p/original/qEWiBXJGXK28jGBAm8oFKKTB0WD.jpg",
+    "year": 2003,
+    "youTubeTrailerId": "hMbexEPAOQI",
+    "wikidataId": "Q207536",
+    "studio": "Village Roadshow Pictures",
+    "qualityProfileId": 0,
+    "movieFileId": 0,
+    "monitored": false,
+    "minimumAvailability": "tba",
+    "isAvailable": true,
+    "folderName": "",
+    "runtime": 129,
+    "cleanTitle": "thematrixrevolutions",
+    "imdbId": "tt0242653",
+    "tmdbId": 605,
+    "titleSlug": "605",
+    "folder": "The Matrix Revolutions (2003)",
+    "certification": "R",
+    "genres": [
+      "Action",
+      "Thriller",
+      "Science Fiction"
+    ],
+    "keywords": [
+      "action hero",
+      "allegory",
+      "artificial intelligence (a.i.)",
+      "christ allegory",
+      "christ figure",
+      "christian allegory",
+      "christianity",
+      "computer",
+      "computer virus",
+      "cyberpunk",
+      "dreams",
+      "dying and death",
+      "dystopia",
+      "excited",
+      "faith",
+      "fight",
+      "flying",
+      "fortune teller",
+      "future",
+      "gnosticism",
+      "hero",
+      "key",
+      "killer robot",
+      "kung fu",
+      "machine town",
+      "man vs machine",
+      "martial arts",
+      "mission",
+      "philosophical",
+      "philosophy",
+      "precognition",
+      "rescue",
+      "saving the world",
+      "sequel",
+      "subway",
+      "sun",
+      "sunlight",
+      "super computer",
+      "temple",
+      "truth",
+      "underground world",
+      "virtual reality",
+      "woman director",
+      "ying yang"
+    ],
+    "tags": [],
+    "added": "0001-01-01T00:00:00Z",
+    "ratings": {
+      "imdb": {
+        "votes": 584298,
+        "value": 6.8,
+        "type": "user"
+      },
+      "tmdb": {
+        "votes": 11491,
+        "value": 6.767,
+        "type": "user"
+      },
+      "metacritic": {
+        "votes": 0,
+        "value": 47,
+        "type": "user"
+      },
+      "rottenTomatoes": {
+        "votes": 0,
+        "value": 34,
+        "type": "user"
+      },
+      "trakt": {
+        "votes": 20870,
+        "value": 7.16703,
+        "type": "user"
+      }
+    },
+    "collection": {
+      "title": "The Matrix Collection",
+      "tmdbId": 2344
+    },
+    "popularity": 12.0267
   },
   {
     "title": "The Matrix Revisited",
@@ -779,6 +819,7 @@
     "remotePoster": "https://image.tmdb.org/t/p/original/fNG2JOskhQnttmAaj2knM5h59Io.jpg",
     "year": 2001,
     "youTubeTrailerId": "52GlGQkt3NM",
+    "wikidataId": "Q7750682",
     "studio": "Warner Bros. Pictures",
     "qualityProfileId": 0,
     "movieFileId": 0,
@@ -805,13 +846,13 @@
     "added": "0001-01-01T00:00:00Z",
     "ratings": {
       "imdb": {
-        "votes": 4248,
+        "votes": 4252,
         "value": 7.4,
         "type": "user"
       },
       "tmdb": {
-        "votes": 215,
-        "value": 6.9,
+        "votes": 218,
+        "value": 6.954,
         "type": "user"
       },
       "rottenTomatoes": {
@@ -825,7 +866,7 @@
         "type": "user"
       }
     },
-    "popularity": 1.1385
+    "popularity": 1.4725
   },
   {
     "title": "Making \"The Matrix\"",
@@ -857,6 +898,7 @@
     "remotePoster": "https://image.tmdb.org/t/p/original/m2yIfRJYwpCgHON1Ig1pNKMWTxp.jpg",
     "year": 1999,
     "youTubeTrailerId": "",
+    "wikidataId": "Q142707288",
     "studio": "Eric Matthies Productions",
     "qualityProfileId": 0,
     "movieFileId": 0,
@@ -878,13 +920,13 @@
     "added": "0001-01-01T00:00:00Z",
     "ratings": {
       "imdb": {
-        "votes": 14461,
+        "votes": 14477,
         "value": 8.6,
         "type": "user"
       },
       "tmdb": {
-        "votes": 59,
-        "value": 7.441,
+        "votes": 60,
+        "value": 7.483,
         "type": "user"
       },
       "trakt": {
@@ -893,7 +935,7 @@
         "type": "user"
       }
     },
-    "popularity": 0.7983
+    "popularity": 0.8354
   },
   {
     "title": "The Matrix Recalibrated",
@@ -920,6 +962,7 @@
     "remotePoster": "https://image.tmdb.org/t/p/original/gRni1Q651AZPnLqZczmahiIxG0s.jpg",
     "year": 2004,
     "youTubeTrailerId": "",
+    "wikidataId": null,
     "studio": "Warner Bros. Pictures",
     "qualityProfileId": 0,
     "movieFileId": 0,
@@ -943,7 +986,7 @@
     "added": "0001-01-01T00:00:00Z",
     "ratings": {
       "imdb": {
-        "votes": 5055,
+        "votes": 5063,
         "value": 7.5,
         "type": "user"
       },
@@ -958,7 +1001,7 @@
         "type": "user"
       }
     },
-    "popularity": 0.8868
+    "popularity": 0.68
   },
   {
     "title": "The Matrix: Generation",
@@ -990,7 +1033,8 @@
     "remotePoster": "https://image.tmdb.org/t/p/original/53McB8R9RUBxfINRxWaPwUMtL5Q.jpg",
     "year": 2023,
     "youTubeTrailerId": "",
-    "studio": "Bellota Films",
+    "wikidataId": null,
+    "studio": "",
     "qualityProfileId": 0,
     "movieFileId": 0,
     "monitored": false,
@@ -1071,6 +1115,7 @@
     "remotePoster": "https://image.tmdb.org/t/p/original/oCYKLcutQzMIeeonk8xhXxlDmq.jpg",
     "year": 2000,
     "youTubeTrailerId": "",
+    "wikidataId": null,
     "studio": "",
     "qualityProfileId": 0,
     "movieFileId": 0,
@@ -1097,8 +1142,8 @@
         "type": "user"
       },
       "tmdb": {
-        "votes": 9,
-        "value": 6.7,
+        "votes": 10,
+        "value": 6.8,
         "type": "user"
       },
       "trakt": {
@@ -1107,7 +1152,7 @@
         "type": "user"
       }
     },
-    "popularity": 1.1402
+    "popularity": 1.7682
   },
   {
     "title": "The Matrix",
@@ -1134,6 +1179,7 @@
     "remotePoster": "https://image.tmdb.org/t/p/original/u9Mt7yFDTEqtZ9R6O5Cu3ECSiBV.jpg",
     "year": 2004,
     "youTubeTrailerId": "",
+    "wikidataId": null,
     "studio": "",
     "qualityProfileId": 0,
     "movieFileId": 0,
@@ -1157,7 +1203,7 @@
         "type": "user"
       }
     },
-    "popularity": 0.0897
+    "popularity": 0.269
   },
   {
     "title": "Exit the matrix",
@@ -1189,6 +1235,7 @@
     "remotePoster": "https://image.tmdb.org/t/p/original/fVgzuNUOmsJUYpCmvmMQjNtL3ZZ.jpg",
     "year": 2026,
     "youTubeTrailerId": "",
+    "wikidataId": null,
     "studio": "",
     "qualityProfileId": 0,
     "movieFileId": 0,
@@ -1214,7 +1261,7 @@
         "type": "user"
       }
     },
-    "popularity": 0.471
+    "popularity": 0.1599
   },
   {
     "title": "The Matrix Reloaded Revisited",
@@ -1247,6 +1294,7 @@
     "remotePoster": "https://image.tmdb.org/t/p/original/gb7C4oRzYWXWCuZMR1cwtHa53Pz.jpg",
     "year": 2004,
     "youTubeTrailerId": "",
+    "wikidataId": null,
     "studio": "",
     "qualityProfileId": 0,
     "movieFileId": 0,
@@ -1268,7 +1316,7 @@
     "added": "0001-01-01T00:00:00Z",
     "ratings": {
       "imdb": {
-        "votes": 486,
+        "votes": 487,
         "value": 7.7,
         "type": "user"
       },
@@ -1283,7 +1331,7 @@
         "type": "user"
       }
     },
-    "popularity": 0.7316
+    "popularity": 0.6686
   },
   {
     "title": "The Matrix Revolutions Revisited",
@@ -1310,6 +1358,7 @@
     "remotePoster": "https://image.tmdb.org/t/p/original/61ASnmqvzpuz9VEfFElo3e2nIft.jpg",
     "year": 2004,
     "youTubeTrailerId": "",
+    "wikidataId": null,
     "studio": "",
     "qualityProfileId": 0,
     "movieFileId": 0,
@@ -1346,7 +1395,7 @@
         "type": "user"
       }
     },
-    "popularity": 0.7751
+    "popularity": 0.5272
   },
   {
     "title": "Making 'Enter the Matrix'",
@@ -1378,6 +1427,7 @@
     "remotePoster": "https://image.tmdb.org/t/p/original/9dYkNzrjfVpgABgssYUReQTXGsz.jpg",
     "year": 2003,
     "youTubeTrailerId": "",
+    "wikidataId": "Q142708920",
     "studio": "",
     "qualityProfileId": 0,
     "movieFileId": 0,
@@ -1414,7 +1464,7 @@
         "type": "user"
       }
     },
-    "popularity": 1.2383
+    "popularity": 0.6134
   },
   {
     "title": "A Glitch in the Matrix",
@@ -1453,7 +1503,8 @@
     "remotePoster": "https://image.tmdb.org/t/p/original/bn0BLVadmvzq6MmJ0n97MLxGpNQ.jpg",
     "year": 2021,
     "youTubeTrailerId": "au8eT79WUJ0",
-    "studio": "Campfire Studios",
+    "wikidataId": null,
+    "studio": "",
     "qualityProfileId": 0,
     "movieFileId": 0,
     "monitored": false,
@@ -1519,6 +1570,7 @@
     "remotePoster": "https://image.tmdb.org/t/p/original/6MYvRQnzeiTFoa628YC9IPEZBIv.jpg",
     "year": 0,
     "youTubeTrailerId": "",
+    "wikidataId": null,
     "studio": "",
     "qualityProfileId": 0,
     "movieFileId": 0,
@@ -1545,7 +1597,7 @@
         "type": "user"
       }
     },
-    "popularity": 0.1041
+    "popularity": 0.1985
   },
   {
     "title": "The Religion Matrix",
@@ -1572,6 +1624,7 @@
     "remotePoster": "https://image.tmdb.org/t/p/original/leFJDPvLoJKuzWY8iXFgHuyazgN.jpg",
     "year": 2021,
     "youTubeTrailerId": "",
+    "wikidataId": null,
     "studio": "FilmHub",
     "qualityProfileId": 0,
     "movieFileId": 0,
@@ -1597,7 +1650,7 @@
         "type": "user"
       }
     },
-    "popularity": 0.058
+    "popularity": 0.1254
   },
   {
     "title": "The Living Matrix",
@@ -1624,6 +1677,7 @@
     "remotePoster": "https://image.tmdb.org/t/p/original/ydEBvI3tAp719EbHvhBDUcU3k3V.jpg",
     "year": 2009,
     "youTubeTrailerId": "ne-I7JTXCbo",
+    "wikidataId": null,
     "studio": "",
     "qualityProfileId": 0,
     "movieFileId": 0,
@@ -1698,6 +1752,7 @@
     "remotePoster": "https://image.tmdb.org/t/p/original/qtbYBuXIYKRaajfrjTR3zp4TuBf.jpg",
     "year": 2018,
     "youTubeTrailerId": "",
+    "wikidataId": null,
     "studio": "",
     "qualityProfileId": 0,
     "movieFileId": 0,
@@ -1723,7 +1778,7 @@
         "type": "user"
       }
     },
-    "popularity": 0.6447
+    "popularity": 0.2159
   },
   {
     "title": "The Matrix REdeZIONized",
@@ -1750,6 +1805,7 @@
     "remotePoster": "https://image.tmdb.org/t/p/original/6MA2V52jvL89cFE1kjkw4B2gdTx.jpg",
     "year": 2022,
     "youTubeTrailerId": "",
+    "wikidataId": null,
     "studio": "",
     "qualityProfileId": 0,
     "movieFileId": 0,
@@ -1773,6 +1829,6 @@
         "type": "user"
       }
     },
-    "popularity": 0
+    "popularity": 0.0174
   }
 ]
